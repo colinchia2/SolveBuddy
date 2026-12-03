@@ -1,5 +1,6 @@
 # SolveBuddy — project status
 
+**2026-12-03:** Streak pop-up before the Solved card on the week's first 3 puzzles ("1 of 3", "2 of 3", "Streak kept!") (pages only, pushed). Build log 12/3.
 **2026-12-03:** Three tabs (Library · Stats · Import): Packs tab and "Get more packs" gone (pages pushed + app OTA). Build log 12/3.
 **2026-12-03:** Five Letters: buttons on top + settings gear, Rapid fire setting, Hint gives a letter you don't have (pages only, pushed). Build log 12/3.
 **2026-12-03:** Tapping the streak on Library opens the streak screen on Stats (pages only, pushed). Build log 12/3.

@@ -2,8 +2,8 @@
 // - celebrate(): the Solved! card (medal, star burst, badges, Next / View puzzle / Home) with a buzz.
 // - openWipe(): the blue wipe as a game opens.
 // - shootingStar(): a star arcs from one spot into another (Star Battle's counter).
-import { goHome, haptic, hintAmount, hintThirds, openSolve, pageGame, solves } from "./bridge.js";
-import { streaks } from "./screens.js";
+import { allSolves, goHome, haptic, hintAmount, hintThirds, openSolve, pageGame, solves } from "./bridge.js";
+import { WEEK_GOAL, streaks, weekCounts, weekKey } from "./screens.js";
 
 const STAR = "M12 2.5l2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.3l-5.9 3.2 1.3-6.6-4.9-4.5 6.6-.8z";
 const star = (size, fill, style = "") => `<svg width="${size}" height="${size}" viewBox="0 0 24 24" style="${style}" aria-hidden="true"><path d="${STAR}" fill="${fill}"/></svg>`;
@@ -61,7 +61,10 @@ export function celebrate({ title, level, facts, hasNext, onNext, delay = 1000, 
       ${hasNext ? `<button class="won-go" data-act="next">Next<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14 M13 6l6 6-6 6"/></svg></button>` : ""}
     </div>`;
   document.querySelector(".phone").appendChild(el);
-  setTimeout(() => haptic("thud"), delay + 350); // the medal lands
+  // The first three solves of a week show the streak pop-up first; the Solved card rises once it's closed.
+  const popped = streakPop({ delay, onDone: () => { el.style.setProperty("--wait", "0s"); el.hidden = false; setTimeout(() => haptic("thud"), 350); } });
+  if (popped) el.hidden = true;
+  else setTimeout(() => haptic("thud"), delay + 350); // the medal lands
 
   const bar = el.querySelector(".won-bar");
   const show = (card) => {
@@ -78,6 +81,50 @@ export function celebrate({ title, level, facts, hasNext, onNext, delay = 1000, 
     else if (act === "view") show(false);
     else if (act === "again") { el.style.setProperty("--wait", "0s"); show(true); }
   };
+}
+
+// Streak pop-up (Colin 12/3, mockup https://claude.ai/artifact/NsU1paGUWNuftCuj83ETQv): the 1st, 2nd and 3rd puzzle
+// you finish in a week (any game) shows the week's three-part ring filling, before the Solved card. The 3rd closes it:
+// "Streak kept!". From the 4th on, nothing. Keep going, or a tap outside the card, closes it (no ×). Only right after a
+// solve went into the log (a replay logs nothing). Returns whether it showed. Five Letters misses and Block Drop call it
+// on their own (they have no Solved card).
+export function streakPop({ delay = 600, onDone } = {}) {
+  if (globalThis.SB_NO_STREAK_POP) return false; // the page checks written before it
+  const all = allSolves(), last = all.at(-1), now = Date.now();
+  if (!last || now - last.at > 15000) return false;
+  const n = weekCounts(all)[weekKey(now)] ?? 0;
+  if (n < 1 || n > WEEK_GOAL) return false;
+  const { current } = streaks(all, now), done = n === WEEK_GOAL;
+  const arcs = Array.from({ length: 3 }, (_, i) => {
+    const a0 = (i * 2 * Math.PI) / 3 + 0.16 - Math.PI / 2, a1 = ((i + 1) * 2 * Math.PI) / 3 - 0.16 - Math.PI / 2;
+    const pt = (a) => `${(60 + 46 * Math.cos(a)).toFixed(1)} ${(60 + 46 * Math.sin(a)).toFixed(1)}`;
+    return `<path${i === n - 1 ? ' class="sp-new"' : ""} d="M${pt(a0)}A46 46 0 0 1 ${pt(a1)}" fill="none" stroke="${i < n ? "#E8743F" : "rgba(42,33,27,0.12)"}" stroke-width="12" stroke-linecap="round"/>`;
+  }).join("");
+  const mid = done ? `<path d="M42 61l12 12 24-26" fill="none" stroke="#E8743F" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>`
+    : `<text x="60" y="72" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="34" fill="#2A211B">${n}</text>`;
+  const more = n === 1 ? "Two more" : "One more", verb = n === 1 ? "" : "s";
+  const title = done ? (current > 1 ? "Streak kept!" : "Streak started!") : `${n} of ${WEEK_GOAL} this week`;
+  const text = done ? (current > 1 ? `Three puzzles this week. That makes it <b>${current} weeks</b> in a row.` : "Three puzzles this week. That's week one.")
+    : current ? `${more} keep${verb} your <b>${current}-week</b> streak alive.` : `${more} start${verb} a streak.`;
+  const flame = `<svg width="14" height="14" viewBox="0 0 24 24" fill="#E8743F" aria-hidden="true"><path d="M12 2c1.2 3.4 5 5.2 5 10a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5.2 1.6 1 2.6 2 3 0-3.5.3-6 1-8.5z"/></svg>`;
+  const burst = done ? Array.from({ length: 10 }, (_, i) => `<i style="--a:${i * 36}deg;--d:${62 + (i % 3) * 14}px;background:${["#E8743F", "#FFC94D", "#2F6FD6"][i % 3]}"></i>`).join("") : "";
+  const el = document.createElement("div");
+  el.id = "streakPop";
+  el.style.setProperty("--wait", `${delay / 1000}s`);
+  el.innerHTML = `<div class="sp-scrim" data-act="close"></div>
+    <section class="sp-card${done ? " win" : ""}" role="dialog" aria-label="${title}">
+      <div class="sp-medal">${burst}<svg width="120" height="120" viewBox="0 0 120 120" aria-hidden="true">${arcs}${mid}</svg></div>
+      <h2>${title}</h2><p>${text}</p>${current ? `<span class="sp-chip">${flame}${current}-week streak</span>` : ""}
+      <button class="won-next" data-act="close">${done ? "Nice" : "Keep going"}</button>
+    </section>`;
+  document.querySelector(".phone").appendChild(el);
+  setTimeout(() => haptic(done ? "success" : "pick"), delay + 400);
+  el.onclick = (e) => {
+    if (!e.target.closest("[data-act=close]")) return; // a tap on the card itself does nothing
+    el.remove();
+    onDone?.();
+  };
+  return true;
 }
 
 // "View solved puzzle" (from a pack's numbers): the finished board with a small bar, and Play again.

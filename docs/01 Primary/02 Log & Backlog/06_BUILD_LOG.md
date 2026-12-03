@@ -2,6 +2,19 @@
 
 Newest first.
 
+## 2026-12-03 — Streak pop-up for the week's first three puzzles
+- Colin: when a puzzle counts toward this week's streak, show that first. Mockup
+  https://claude.ai/artifact/NsU1paGUWNuftCuj83ETQv (`docs/design/streak_popup_mockup.html`); approved, plus "tap
+  outside closes it, no ×".
+- `streakPop()` in celebrate.js: right after a solve is logged (newest log entry under 15 s old, so replays never show
+  it), if this week's count is 1–3, the week's three-part ring fills a third ("1 of 3 this week" / "2 of 3"); the 3rd
+  closes it with a tick and burst: "Streak kept!" (or "Streak started!" at week one). Keep going / Nice, or a tap on
+  the dimmed screen, closes it; a tap on the card itself does nothing. `celebrate()` keeps the Solved card hidden until
+  then (then it rises with no wait). Five Letters misses and Block Drop game overs call it on their own. 4th+: nothing.
+- Checks: pages_smoke "Streak pop-up: 1 of 3 → Solved · 2 of 3 → Solved · Streak kept! → Solved · none → Solved". Older
+  page checks skip the pop-up (`SB_NO_STREAK_POP`, set by the test's newContext unless `streakPop: true`).
+  run_all all PASS, pages_smoke 186 PASS.
+
 ## 2026-12-03 — Three tabs: Library · Stats · Import (Packs tab gone)
 - Colin: Packs only repeated Library, and "Get more packs" looped back to the same list. Mockup (real screens):
   https://claude.ai/artifact/9WbHxk6tfCnXDQQkNPYxyR (`docs/design/three_tabs_mockup.html`), approved ("good, go").

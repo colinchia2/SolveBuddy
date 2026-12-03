@@ -4,7 +4,7 @@
 // read-only; "Play it again" replays it without changing your record. Saved under WORDS_KEY: results { n: { won, g } }.
 import { LEN, TRIES, hintLetter, keyMarks, score } from "../engine/fiveletters/game.ts";
 import { goHome, haptic, hapticLevel, loadPack, logPlay } from "./bridge.js";
-import { celebrate, openWipe } from "./celebrate.js";
+import { celebrate, openWipe, streakPop } from "./celebrate.js";
 
 const WORDS_KEY = "solvebuddy.fiveletters";
 const words = await loadPack("fiveletters-words.json");
@@ -126,6 +126,7 @@ function lose() {
   }
   say(`The word was ${s.answer.toUpperCase()}`);
   haptic("warn");
+  streakPop({ delay: 900 }); // a missed word still counts toward the week
 }
 
 $("pad").onclick = (e) => { const b = e.target.closest("[data-k]"); if (b) press(b.dataset.k); };

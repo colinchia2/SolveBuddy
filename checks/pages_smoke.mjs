@@ -12,8 +12,13 @@ const noCutoff = () => { window.SB_FRESH_AT = 0; };
 // Web fonts stay out of the test: a slow font download could hang a page load (11/6). Layout checks don't need them.
 const noFonts = (c) => c.route(/fonts\.(googleapis|gstatic)\.com/, (r) => r.abort());
 { const nc = browser.newContext.bind(browser); browser.newContext = async (o) => { const c = await nc(o); await noFonts(c); return c; }; }
+// The streak pop-up (12/3) comes before the Solved card on a week's first 3 solves; checks written before it skip it
+// (SB_NO_STREAK_POP). Its own check asks for it with newContext({ streakPop: true }).
+const noPop = () => { window.SB_NO_STREAK_POP = true; };
+{ const nc = browser.newContext.bind(browser); browser.newContext = async (o = {}) => { const { streakPop, ...rest } = o; const c = await nc(rest); if (!streakPop) await c.addInitScript(noPop); return c; }; }
 const page = await browser.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2 });
 await noFonts(page);
+await page.addInitScript(noPop);
 await page.addInitScript(noCutoff);
 const errors = [];
 page.on("pageerror", (e) => errors.push(`${page.url()}: ${e.message}`));
@@ -1703,6 +1708,36 @@ for (const u of ["starbattle.html?pack=double&p=3", "starbattle.html?pack=triple
   });
   check(`Five Letters Rapid fire: off by default (${off}); on, a guess colours at once (${r.colored} tiles, ${r.flips} flipping) and the next row types straight away (${r.typed})`,
     off === "false" && r.rapid === true && r.colored === 5 && r.flips === 0 && r.typed === 2);
+  await ctx.close();
+}
+
+// Streak pop-up (Colin 12/3, mockup https://claude.ai/artifact/NsU1paGUWNuftCuj83ETQv): last week had 3 (a 1-week
+// streak). This week's 1st and 2nd solves show "1 of 3" / "2 of 3", the 3rd "Streak kept!" (2 weeks); the 4th shows
+// nothing. The Solved card waits until it's closed: by a tap outside (1st, 3rd) or Keep going (2nd).
+{
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, streakPop: true });
+  const p = await ctx.newPage();
+  p.on("pageerror", (e) => errors.push(`${p.url()}: ${e.message}`));
+  const pk = JSON.parse(await (await fetch(`${BASE}../packs/starbattle8-easy-starter.json`)).text()).puzzles;
+  await p.goto(`${BASE}home.html`); await p.waitForTimeout(400);
+  await p.evaluate(() => { const DAY = 864e5; localStorage.clear(); localStorage.setItem("solvebuddy.solves", JSON.stringify([0, 1, 2].map((i) => ({ g: "sudoku", pack: "easy", p: i + 1, ms: 1, hints: 0, at: Date.now() - 7 * DAY - i * 1000 })))); });
+  const tap = async (i) => { for (let t = 0; t < 2; t++) { await p.locator(".cell").nth(i).click(); await p.waitForTimeout(40); } };
+  const seen = [];
+  for (let k = 0; k < 4; k++) {
+    await p.goto(`${BASE}starbattle.html?pack=easy&p=${k + 1}`); await p.waitForTimeout(1200);
+    for (let r = 0; r < 8; r++) await tap(r * 8 + pk[k].solution[r]);
+    await p.waitForTimeout(2200);
+    const st = await p.evaluate(() => ({ t: document.querySelector("#streakPop h2")?.textContent ?? "none", won: !document.getElementById("won")?.hidden }));
+    if (st.t !== "none") {
+      await p.locator(".sp-card h2").click(); await p.waitForTimeout(200); // a tap on the card itself keeps it
+      const kept = await p.evaluate(() => !!document.getElementById("streakPop"));
+      if (k === 1) await p.click(".sp-card .won-next"); else await p.click(".sp-scrim", { position: { x: 40, y: 60 } }); // Keep going, or the dimmed screen outside the card
+      await p.waitForTimeout(300);
+      const after = await p.evaluate(() => !document.getElementById("streakPop") && !document.getElementById("won").hidden);
+      seen.push(`${st.t}${st.won ? " (card too early)" : ""}${kept ? "" : " (closed by its own tap)"}${after ? " → Solved" : " → stuck"}`);
+    } else seen.push(`none${st.won ? " → Solved" : " → no card"}`);
+  }
+  check(`Streak pop-up: ${seen.join(" · ")}`, seen.join("|") === "1 of 3 this week → Solved|2 of 3 this week → Solved|Streak kept! → Solved|none → Solved");
   await ctx.close();
 }
 
