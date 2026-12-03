@@ -136,10 +136,11 @@ export const GAMES = {
       { name: "Killer", levels: ["killer", "killer-expert"] }, { name: "Thermo", levels: ["thermo", "thermo-expert"] }] },
   starbattle: { name: "Star Battle", packs: [
     ["easy", "starbattle8-easy-starter.json", "Easy"], ["hard", "starbattle8-hard.json", "Hard"], ["expert", "starbattle8-expert.json", "Expert"],
-    ["double", "starbattle10-double-expert.json", "Expert"], ["triple", "starbattle12-triple-expert.json", "Hard"]],
+    ["double", "starbattle10-double-expert.json", "Expert"], ["triple", "starbattle12-triple-expert.json", "Hard"],
+    ["triple-expert", "starbattle12-triple-whatif.json", "Expert"]], // Triple Expert: needs What if (Colin 12/2)
     // Single = one star per row on 8×8; Double = two per row on 10×10 (Colin, 10/22).
     sets: [{ name: "Starter – Single", levels: ["easy", "hard", "expert"] }, { name: "Starter – Double", levels: ["double"], note: "Expert" },
-      { name: "Starter – Triple", levels: ["triple"], note: "Hard" }] }, // 12×12, 3 stars (Colin, 10/22)
+      { name: "Starter – Triple", levels: ["triple", "triple-expert"] }] }, // 12×12, 3 stars (Colin, 10/22)
   // Water Sort (Colin, 10/22): pour the colours until every tube holds one colour.
   watersort: { name: "Water Sort", packs: [
     ["easy", "watersort-easy.json", "Easy"], ["medium", "watersort-medium.json", "Medium"], ["hard", "watersort-hard.json", "Hard"]],

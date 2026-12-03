@@ -11,9 +11,13 @@ import { timeLimits } from "../engine/starbattle/techniques.ts";
 timeLimits.whatIfMs = timeLimits.fullMs = Infinity;
 
 const MAX_MS = 600; // picked under 400ms; some room for a busy machine
-const pack = JSON.parse(readFileSync("packs/starbattle12-triple-expert.json", "utf8"));
+// Both Triple packs (Colin 12/2): Hard (no What if, the first file) and Expert (needs What if). Run once per file.
+const FILE = process.argv[2] || "packs/starbattle12-triple-expert.json";
+const pack = JSON.parse(readFileSync(FILE, "utf8"));
 let bad = 0;
-if (pack.puzzles.length !== 10 || pack.stars !== 3) { bad++; console.log("FAIL pack shape"); }
+if (pack.puzzles.length !== 50 || new Set(pack.puzzles.map((p: any) => p.regions.join())).size !== 50 || pack.stars !== 3) { bad++; console.log("FAIL pack shape"); }
+const wantWhatIf = FILE.includes("whatif");
+if (!pack.puzzles.every((p: any) => p.techniquesUsed.includes("What if") === wantWhatIf)) { bad++; console.log(`FAIL level: every puzzle should ${wantWhatIf ? "" : "not "}need What if`); }
 for (const p of pack.puzzles) {
   const n = p.regions.length, regions = withStars(p.regions, 3);
   const found: number[][][] = [];

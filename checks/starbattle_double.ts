@@ -7,6 +7,7 @@ import { hint, EMPTY, CROSS, STAR } from "../engine/starbattle/hint.ts";
 
 const pack = JSON.parse(readFileSync("packs/starbattle10-double-expert.json", "utf8"));
 let bad = 0;
+if (pack.puzzles.length !== 50 || new Set(pack.puzzles.map((p: any) => p.regions.join())).size !== 50) { bad++; console.log("FAIL pack shape: want 50 different"); }
 for (const p of pack.puzzles) {
   const found: number[][][] = [];
   const answers = countDouble(p.regions, 2, found);

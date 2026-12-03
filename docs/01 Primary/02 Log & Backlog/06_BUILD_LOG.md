@@ -2,6 +2,20 @@
 
 Newest first.
 
+## 2026-12-02 — Many more Star Battles
+- Colin: "at least get it up to like 200 … is it crazy to have 100 of each?" Single is now 100 Easy, 100 Hard and
+  100 Expert (was 10/50/10). Double went from 10 to 50 (all Expert).
+- Triple is now two levels, like Single: **Hard** (the original 10 + 40 more, no What if, same file
+  `starbattle12-triple-expert.json` so old saves keep their numbers) and new **Expert** (50, every one needs What if,
+  `starbattle12-triple-whatif.json`, pack key `triple-expert`). The new Expert ones have quick hints (slowest ~45ms), so a
+  phone gets the same hints.
+- How: `fill_pack.ts starbattle easy|hard|expert 100`, `starbattle_make_double.ts 50`, 40 minutes ×6 of
+  `starbattle_triple_candidates.ts` (1735 candidates), then `WANT=50 LEVEL=hard|expert starbattle_make_triple.ts`.
+  The Triple picker now tops up instead of rebuilding, and Hard prefers graded-Hard puzzles with the most tricks.
+- Checks: run_all Easy/Hard/Expert 100 different, one answer, right grade; Double 50 different; Triple Hard + Expert 50
+  each with the right What if rule; route hints now also cover Hard and Triple Expert. pages_smoke: Single 300 tiles,
+  Hard #100, Triple lists Hard, Expert (100), Expert #50 draws 12×12. run_all 73 PASS, pages_smoke 180 PASS.
+
 ## 2026-12-02 — Every game counts toward the week
 - Colin: he finished a game Wednesday but Wednesday showed nothing on Stats. Cause: Five Letters, Groups and Block Drop
   never wrote to the solve log, so the week and streak never saw them. The day maths was fine (phone's local days).

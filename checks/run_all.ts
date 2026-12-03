@@ -239,7 +239,8 @@ function goodSb(p: SbSaved) {
 const sbPackFile = "packs/starbattle8-easy-starter.json";
 if (existsSync(sbPackFile)) {
   const sbPack = JSON.parse(readFileSync(sbPackFile, "utf8"));
-  check("SB saved pack: 10 puzzles, one answer each, even regions, Easy", sbPack.puzzles.length === 10 && sbPack.puzzles.every(goodSb));
+  check("SB saved pack: 100 different puzzles, one answer each, even regions, Easy", sbPack.puzzles.length === 100
+    && new Set(sbPack.puzzles.map((p: SbSaved) => p.regions.join())).size === 100 && sbPack.puzzles.every(goodSb));
 
   // Every trick move must agree with the answer, and "Show me" over and over must finish each puzzle.
   const sbHintsOk = sbPack.puzzles.every((p: SbSaved) => {
@@ -268,7 +269,7 @@ if (existsSync(sbPackFile)) {
   check("SB hint points at a wrong star first", h1.kind === "mistake" && h1.clear![1] === wrongCol);
 }
 
-// One-star Hard (Colin 11/10): 50 puzzles, one answer each, even regions, graded Hard (a group move, never a What if),
+// One-star Hard (Colin 11/10; 100 since 12/2): 100 puzzles, one answer each, even regions, graded Hard (a group move, never a What if),
 // all different, and "Show me" over and over finishes every one with every move right.
 const sbHardFile = "packs/starbattle8-hard.json";
 check("SB Hard pack exists", existsSync(sbHardFile));
@@ -278,8 +279,8 @@ if (existsSync(sbHardFile)) {
     const { min, max } = regionSizes(p.regions);
     return starsOk(p.solution) && min >= MIN_REGION && max <= MAX_REGION && sbCount(p.regions) === 1 && sbGrade(p.regions).level === "Hard";
   };
-  check(`SB Hard pack: 50 different puzzles, one answer each, even regions, graded Hard`,
-    hp.length === 50 && new Set(hp.map((p) => p.regions.join())).size === 50 && hp.every(hardOk));
+  check(`SB Hard pack: 100 different puzzles, one answer each, even regions, graded Hard`,
+    hp.length === 100 && new Set(hp.map((p) => p.regions.join())).size === 100 && hp.every(hardOk));
   const hardHints = hp.every((p) => {
     const b = p.regions.map(() => Array(8).fill(SB_EMPTY));
     for (let i = 0; i < 300; i++) {
@@ -305,7 +306,11 @@ check("SB all tricks: every move in 15 random puzzles matches the answer", sbSou
 
 const sbExpertFile = "packs/starbattle8-expert.json";
 if (existsSync(sbExpertFile)) {
-  const ex = JSON.parse(readFileSync(sbExpertFile, "utf8")).puzzles[0] as SbSaved;
+  const exAll = JSON.parse(readFileSync(sbExpertFile, "utf8")).puzzles as SbSaved[];
+  // Colin 12/2: 100 Experts. Every one: one answer, different, graded Expert.
+  check("SB Expert pack: 100 different puzzles, one answer each, graded Expert", exAll.length === 100
+    && new Set(exAll.map((p) => p.regions.join())).size === 100 && exAll.every((p) => starsOk(p.solution) && sbCount(p.regions) === 1 && sbGrade(p.regions).level === "Expert"));
+  const ex = exAll[0];
   check("SB Expert puzzle: one answer, graded Expert", sbCount(ex.regions) === 1 && sbGrade(ex.regions).level === "Expert");
   const b = ex.regions.map(() => Array(8).fill(SB_EMPTY));
   let ok = true;
@@ -383,7 +388,7 @@ if (existsSync(sbExpertFile)) {
 // Double Star Battle (10/22): every puzzle has one answer and Hint alone finishes it (details: starbattle_double.ts).
 {
   const { spawnSync } = await import("node:child_process");
-  check("Double Star Battle: one answer each, Hint alone solves all 10",
+  check("Double Star Battle: one answer each, Hint alone solves all 50",
     spawnSync(process.execPath, ["checks/starbattle_double.ts"], { encoding: "utf8" }).status === 0);
 }
 
@@ -416,8 +421,9 @@ if (existsSync(sbExpertFile)) {
 // Triple Star Battle (12×12, 3 stars, 10/22): one answer each, Hint alone solves all 10 (details: starbattle_triple.ts).
 {
   const { spawnSync } = await import("node:child_process");
-  check("Triple Star Battle: one answer each, Hint alone solves all 10",
-    spawnSync(process.execPath, ["checks/starbattle_triple.ts"], { encoding: "utf8" }).status === 0);
+  check("Triple Star Battle Hard + Expert: one answer each, Hint alone solves all 50 of each",
+    ["packs/starbattle12-triple-expert.json", "packs/starbattle12-triple-whatif.json"].every((f) =>
+      spawnSync(process.execPath, ["checks/starbattle_triple.ts", f], { encoding: "utf8" }).status === 0));
 }
 
 // Killer and Thermo Sudoku (10/22): one answer each, hints alone solve them, classic packs unchanged (sudoku_variants.ts).

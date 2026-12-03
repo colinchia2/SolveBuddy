@@ -41,7 +41,7 @@ await page.waitForTimeout(400);
 const one = await page.evaluate(() => ({ title: document.querySelector(".c-title h1").textContent, tiles: document.querySelectorAll(".ptile").length,
   badges: document.querySelectorAll(".ptile-star").length, key: [...document.querySelectorAll(".gp-key span")].map((e) => e.textContent) }));
 check(`one pack: "${one.title}", ${one.tiles} puzzles, key ${one.key.join(" / ")}`,
-  one.title === "Single" && one.tiles === 70 && one.badges === 0 && one.key.join() === "Solved, best time,In progress");
+  one.title === "Single" && one.tiles === 300 && one.badges === 0 && one.key.join() === "Solved, best time,In progress");
 
 // Packs tab (Colin 10/23): one block per pack family, named once, totals from the real pack files; nothing that's
 // playable is listed as coming soon (it once listed Killer and Thermo); tapping a block opens that pack.
@@ -2216,7 +2216,7 @@ for (const u of ["starbattle.html?pack=double&p=3", "starbattle.html?pack=triple
   await ctx.close();
 }
 
-// One-star Hard (Colin 11/10): the Single pack lists Easy, Hard, Expert; Hard #50 opens and draws an 8×8 board.
+// One-star Hard (Colin 11/10): the Single pack lists Easy, Hard, Expert; Hard #100 opens (12/2: 100 each) and draws an 8×8 board.
 {
   const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
   const p = await ctx.newPage();
@@ -2224,9 +2224,16 @@ for (const u of ["starbattle.html?pack=double&p=3", "starbattle.html?pack=triple
   await p.goto(`${BASE}packs.html`); await p.waitForTimeout(600);
   await p.click('.btile[data-g="starbattle"][data-set="0"]'); await p.waitForTimeout(900);
   const levels = await p.evaluate(() => [...document.querySelectorAll(".gp-level-head b")].map((e) => e.textContent).join());
-  await p.goto(`${BASE}starbattle.html?pack=hard&p=50`); await p.waitForTimeout(1200);
+  await p.goto(`${BASE}starbattle.html?pack=hard&p=100`); await p.waitForTimeout(1200);
   const cells = await p.evaluate(() => document.querySelectorAll(".cell").length);
-  check(`Star Battle Single lists ${levels}; Hard #50 draws ${cells} cells`, levels === "Easy,Hard,Expert" && cells === 64);
+  check(`Star Battle Single lists ${levels}; Hard #100 draws ${cells} cells`, levels === "Easy,Hard,Expert" && cells === 64);
+  // Triple (Colin 12/2): Hard and Expert, 50 each; Expert #50 opens as a 12×12 three-star board.
+  await p.goto(`${BASE}packs.html`); await p.waitForTimeout(600);
+  await p.click('.btile[data-g="starbattle"][data-set="2"]'); await p.waitForTimeout(900);
+  const tri = await p.evaluate(() => ({ levels: [...document.querySelectorAll(".gp-level-head b")].map((e) => e.textContent).join(), tiles: document.querySelectorAll(".ptile").length }));
+  await p.goto(`${BASE}starbattle.html?pack=triple-expert&p=50`); await p.waitForTimeout(1500);
+  const tcells = await p.evaluate(() => document.querySelectorAll(".cell").length);
+  check(`Star Battle Triple lists ${tri.levels} (${tri.tiles} puzzles); Expert #50 draws ${tcells} cells`, tri.levels === "Hard,Expert" && tri.tiles === 100 && tcells === 144);
   await ctx.close();
 }
 

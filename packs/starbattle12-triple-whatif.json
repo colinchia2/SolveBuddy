@@ -1,0 +1,4517 @@
+{
+ "id": "starbattle12-triple-whatif",
+ "game": "starbattle",
+ "size": 12,
+ "stars": 3,
+ "difficulty": "Expert",
+ "puzzles": [
+  {
+   "id": "starbattle12-triple-whatif-1",
+   "regions": [
+    "AAAAAALLBBBB",
+    "AAAAALLLBBBB",
+    "IIILLLLBBBBB",
+    "IHHHLLCGGGGB",
+    "IHHHHCCCGGGE",
+    "IIIHHCCCCGEE",
+    "DIIIHHCCFGEE",
+    "DIIIKHCFFGEE",
+    "DDIKKFCFFFEE",
+    "DDIKKFFFFEEE",
+    "DKKKKJFFFJJJ",
+    "DDDKKJJJJJJJ"
+   ],
+   "solution": [
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ]
+   ],
+   "techniquesUsed": [
+    "Would block",
+    "Squeeze",
+    "Star rules out",
+    "Last cell in region",
+    "What if",
+    "Last cells in row",
+    "Last cell in row",
+    "Last cell in column",
+    "Last cells in column"
+   ]
+  },
+  {
+   "id": "starbattle12-triple-whatif-2",
+   "regions": [
+    "CCGGFFBBBBBB",
+    "CCGGFFBBJBJB",
+    "CCGGGFFJJJJJ",
+    "CGGGFFFFJJJJ",
+    "CCGEFFEFJJLL",
+    "CCGEEEELLLLL",
+    "DDDEEAEELLLL",
+    "DDDDAAIILLLL",
+    "DDDAAAIIIIII",
+    "DDDAAAHHIIII",
+    "DDDKKKHHHHIH",
+    "DKKKKKHHHHHH"
+   ],
+   "solution": [
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ]
+   ],
+   "techniquesUsed": [
+    "Squeeze",
+    "Star rules out",
+    "Would block",
+    "What if",
+    "Last cell in column",
+    "Last cell in region",
+    "Last cells in row",
+    "Last cell in row",
+    "Last cells in column"
+   ]
+  },
+  {
+   "id": "starbattle12-triple-whatif-3",
+   "regions": [
+    "BBBBBBJJJJJJ",
+    "BBBJBJJCCHHJ",
+    "BIJJJJJACHHH",
+    "IIJJJJAACCHH",
+    "IIIIIAAACCHH",
+    "FIFIIIAACCHH",
+    "FFFEEEACCCCD",
+    "FFFEEEEDDDDD",
+    "FFKKEEDDDDDD",
+    "FKKGGGGDLLLD",
+    "KKKKGGGLLLLD",
+    "KKKGGGGGLLDD"
+   ],
+   "solution": [
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ]
+   ],
+   "techniquesUsed": [
+    "Squeeze",
+    "Would block",
+    "Star rules out",
+    "Last cell in region",
+    "What if",
+    "Last cells in row",
+    "Last cell in row",
+    "Last cell in column",
+    "Last cells in column"
+   ]
+  },
+  {
+   "id": "starbattle12-triple-whatif-4",
+   "regions": [
+    "HHFFFFIIIIII",
+    "HHFFFFDDIIDI",
+    "HHFFCCDDDDDD",
+    "HHFFCJDJLLLL",
+    "HHCCCJJJLLLL",
+    "HCCCCCJJJLLL",
+    "HGGGCCJJJJBL",
+    "GGGGGGGKJJBB",
+    "GGGEEGKKKKBB",
+    "EEEEEEKKKKKB",
+    "EAAAAAKKKBBB",
+    "AAAAAAAAKBBB"
+   ],
+   "solution": [
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ]
+   ],
+   "techniquesUsed": [
+    "Would block",
+    "Confined region",
+    "Squeeze",
+    "Row inside one region",
+    "Star rules out",
+    "Last cell in row",
+    "What if",
+    "Last cells in column",
+    "Last cell in column"
+   ]
+  },
+  {
+   "id": "starbattle12-triple-whatif-5",
+   "regions": [
+    "DDDDDDLLLLLL",
+    "FFFDLDLGGLLL",
+    "FFIILLLGGGLB",
+    "FFFILLGGGGBB",
+    "FFIIIIGJJBBB",
+    "FCIIIJJJJBBB",
+    "FCEEEJJJJBBB",
+    "FCEEEJKKJJJJ",
+    "CCCEEEKKAAJJ",
+    "CCEEHHKKKAAA",
+    "CCHHHKKHKAAA",
+    "CCHHHHHHAAAA"
+   ],
+   "solution": [
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ]
+   ],
+   "techniquesUsed": [
+    "Squeeze",
+    "Would block",
+    "Star rules out",
+    "Last cell in region",
+    "What if",
+    "Last cells in row",
+    "Last cell in row",
+    "Last cell in column",
+    "Last cells in column"
+   ]
+  },
+  {
+   "id": "starbattle12-triple-whatif-6",
+   "regions": [
+    "LLLLEEEDAAAA",
+    "LLLLEEEDDDAA",
+    "LLLLEEDDDDDA",
+    "IILLEEJJJAAA",
+    "IIJJJJJJJJAA",
+    "IJJJFFFFJAAG",
+    "IIIFFFFGGGGG",
+    "IIIFFFCGGGGG",
+    "IKKCCCCCHHHH",
+    "KKKCCCCCHHHH",
+    "KKKBBBBBHHBB",
+    "KKKKBBBBBBBB"
+   ],
+   "solution": [
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ]
+   ],
+   "techniquesUsed": [
+    "Squeeze",
+    "Would block",
+    "Star rules out",
+    "4 rows, 4 regions",
+    "What if",
+    "Last cell in column",
+    "Last cell in row",
+    "Last cells in column",
+    "Last cell in region",
+    "Last cells in row"
+   ]
+  },
+  {
+   "id": "starbattle12-triple-whatif-7",
+   "regions": [
+    "JJJKKKKKKDDD",
+    "JJJKKKDDDDDD",
+    "JJKKAKDEEDDD",
+    "JJLLAKCEEDDD",
+    "LLLAACCCEEEE",
+    "LHLACCCCEEEE",
+    "LHAAAACCBBBB",
+    "LHAAAAAGGBBB",
+    "LHAAFAGGBBBI",
+    "HHAFFGGGBIII",
+    "HHAFFFGGBIII",
+    "HHHFFFGGBIII"
+   ],
+   "solution": [
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ]
+   ],
+   "techniquesUsed": [
+    "Squeeze",
+    "Would block",
+    "Star rules out",
+    "What if",
+    "Last cell in row",
+    "Last cells in column",
+    "Last cell in column",
+    "Last cells in row"
+   ]
+  },
+  {
+   "id": "starbattle12-triple-whatif-8",
+   "regions": [
+    "BLLCCCCCCCCC",
+    "BLLFFFFFFFCC",
+    "BLLHHFFFFFGG",
+    "BLLHHHFFFGGG",
+    "BLLLHHHGGGGG",
+    "BDLHHHHKKKKK",
+    "BDDDHHIKJJKK",
+    "DDDDDIIJJJKK",
+    "DDDDAIIJJJKK",
+    "DAAAAIIEEEKE",
+    "DAAAIIEEEEEE",
+    "DDAAAIIIEEEE"
+   ],
+   "solution": [
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ]
+   ],
+   "techniquesUsed": [
+    "Squeeze",
+    "Star rules out",
+    "Confined region",
+    "Would block",
+    "What if",
+    "Last cell in region",
+    "Last cell in column",
+    "Last cell in row",
+    "Last cells in row",
+    "Last cells in column"
+   ]
+  },
+  {
+   "id": "starbattle12-triple-whatif-9",
+   "regions": [
+    "EEEEEEBBBBAA",
+    "DEDEEEBBBBAA",
+    "DDDDDBBHBAAA",
+    "DDDDDHHHAAAA",
+    "GFFDHHHHHHAI",
+    "GFFFFFHHCIII",
+    "GFFFFFFCCCII",
+    "GGFLLLCCCCII",
+    "GKKLLLLCCCJJ",
+    "GKKKLLLLCCJJ",
+    "GGKKKKLLCJJJ",
+    "GGGKKLLLJJJJ"
+   ],
+   "solution": [
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ]
+   ],
+   "techniquesUsed": [
+    "Squeeze",
+    "Star rules out",
+    "Would block",
+    "What if",
+    "Last cell in column",
+    "Last cells in column",
+    "Last cells in row",
+    "Last cell in row",
+    "Last cell in region"
+   ]
+  },
+  {
+   "id": "starbattle12-triple-whatif-10",
+   "regions": [
+    "DEEGGJJJJJJJ",
+    "DDEGGFFFJJJJ",
+    "DDEGGGEFFJJB",
+    "DDEEGEEFFFFB",
+    "DDDEEEEEFFBB",
+    "DDAEEEEKBBBB",
+    "DIAAAAEKKKKB",
+    "IIAALAAKKKKK",
+    "IIIALLCKCCHH",
+    "IIIALCCKCCHH",
+    "ILLLLCCCCHHH",
+    "LLLLLLCCHHHH"
+   ],
+   "solution": [
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ]
+   ],
+   "techniquesUsed": [
+    "Squeeze",
+    "Star rules out",
+    "Would block",
+    "Last cell in region",
+    "What if",
+    "Last cells in row",
+    "Last cell in row",
+    "Last cells in column",
+    "Last cell in column"
+   ]
+  },
+  {
+   "id": "starbattle12-triple-whatif-11",
+   "regions": [
+    "FFFFFFDDDDDD",
+    "FLLFFBBBDDDD",
+    "LLLCCBBBDDDD",
+    "LLLCCBBBAAAD",
+    "LLCCCCCBAAAD",
+    "LLJCJCHEAAAA",
+    "LKJJJJHEGAAA",
+    "KKJJJHHEGGGG",
+    "KKKJJHHEEEGG",
+    "KKKHHHHEEEGG",
+    "KKHHIHHEEEGG",
+    "IIIIIIIIIEEE"
+   ],
+   "solution": [
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ]
+   ],
+   "techniquesUsed": [
+    "Squeeze",
+    "Would block",
+    "Star rules out",
+    "What if",
+    "Last cell in row",
+    "Last cells in column",
+    "Last cell in column",
+    "Last cells in row"
+   ]
+  },
+  {
+   "id": "starbattle12-triple-whatif-12",
+   "regions": [
+    "CCCCCCCIJJJJ",
+    "CEEECCIIIJJJ",
+    "FFEEEIIIIJJJ",
+    "FEEEEDIIIJJD",
+    "FEEEFDDDDDDD",
+    "FFFFFDDDDKKK",
+    "FFAFFFDDLKKK",
+    "GGAFFABBLKKK",
+    "GGAAAABBLLKK",
+    "GGGABBBHLLLK",
+    "GGGHBBHHLLLL",
+    "GGHHHHHHHHHH"
+   ],
+   "solution": [
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ]
+   ],
+   "techniquesUsed": [
+    "Squeeze",
+    "Star rules out",
+    "Would block",
+    "Confined region",
+    "What if",
+    "Last cells in column",
+    "Last cell in column",
+    "Last cell in region",
+    "Last cells in row",
+    "Last cell in row"
+   ]
+  },
+  {
+   "id": "starbattle12-triple-whatif-13",
+   "regions": [
+    "LLLLLLIIIIBB",
+    "LJLJLLIIIIBB",
+    "JJJJLIIIIGBB",
+    "JJJJLIGGGGBB",
+    "DJDDLKGKGGBB",
+    "DDDLLKKKEGEB",
+    "DDDDKKKKEEEB",
+    "DDDDHKEEEEAA",
+    "HHHHHCCCEEAA",
+    "HHFHHHCCEEAA",
+    "FFFFFFCCCAAA",
+    "FFFFFFCCCAAA"
+   ],
+   "solution": [
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ]
+   ],
+   "techniquesUsed": [
+    "Squeeze",
+    "Would block",
+    "Star rules out",
+    "What if",
+    "Last cells in column",
+    "Last cell in column",
+    "Last cell in row",
+    "Last cell in region",
+    "Last cells in row"
+   ]
+  },
+  {
+   "id": "starbattle12-triple-whatif-14",
+   "regions": [
+    "EAAAAAADDJJJ",
+    "EEAAAGDDDJJJ",
+    "EEEAGGDDCJJJ",
+    "EEEEGGDDCCCJ",
+    "KKLLGDDCCCCJ",
+    "KLLGGGDCCHJJ",
+    "KLLLGGDHHHJJ",
+    "KLLLLGHHIIJJ",
+    "KKKFFBBHHIII",
+    "KKKKFBBBBBII",
+    "KKKFFFBBBBBI",
+    "FFFFFFBBBBBI"
+   ],
+   "solution": [
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ]
+   ],
+   "techniquesUsed": [
+    "Squeeze",
+    "Would block",
+    "Star rules out",
+    "What if",
+    "Last cell in region",
+    "Last cells in row",
+    "Last cell in row",
+    "Last cells in region",
+    "Last cell in column"
+   ]
+  },
+  {
+   "id": "starbattle12-triple-whatif-15",
+   "regions": [
+    "FFHHHHCCCCKK",
+    "FFFHHHCCCCKK",
+    "FFFJHHCCKKKK",
+    "FFJJJHHCKAAK",
+    "DIIJJHAAAAAA",
+    "DIIJJHHAAAAA",
+    "DIIJJBHHLLLL",
+    "DIIIBBBHLLLL",
+    "DBBBBBHHLLLG",
+    "DDDBEEEEGLLG",
+    "DDDBEEEEGGGG",
+    "DDBBBEEEGGGG"
+   ],
+   "solution": [
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ]
+   ],
+   "techniquesUsed": [
+    "Squeeze",
+    "Star rules out",
+    "Would block",
+    "3 regions, 3 columns",
+    "What if",
+    "Last cells in row",
+    "Last cell in row",
+    "Last cells in column",
+    "Last cell in column",
+    "Last cells in region",
+    "Last cell in region"
+   ]
+  },
+  {
+   "id": "starbattle12-triple-whatif-16",
+   "regions": [
+    "HHHHHHHHIIIB",
+    "HDDDCHHEEIBB",
+    "DDDDCCEEEIBB",
+    "DDDDCCCEEIIB",
+    "FDDCCCEEIIBB",
+    "FFCCCEEEIIBB",
+    "FFFFKKLEIGBB",
+    "FFFFKKLLGGGG",
+    "JJFFKKKLAGGG",
+    "JJFKKKKLAAGG",
+    "JJJLLLLLAAGG",
+    "JJLLLLLLAAAG"
+   ],
+   "solution": [
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ]
+   ],
+   "techniquesUsed": [
+    "Squeeze",
+    "Star rules out",
+    "Would block",
+    "What if",
+    "Last cell in row",
+    "Last cells in column",
+    "Last cell in column",
+    "Last cell in region",
+    "Last cells in row"
+   ]
+  },
+  {
+   "id": "starbattle12-triple-whatif-17",
+   "regions": [
+    "KKHHHLLLGGAA",
+    "KKHHHHLLGGGA",
+    "KKHHHHLCCGAA",
+    "KKFFFFLCGGAA",
+    "KKKFFFLCGGAA",
+    "KDFFFLLCCGGA",
+    "DDDFFLLCCCBB",
+    "DDDLLLLLCCBB",
+    "DDJJJJELCCBB",
+    "DDJJJJEIBBBB",
+    "EEJJEEEIIBBI",
+    "EEEEEEIIIIII"
+   ],
+   "solution": [
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ]
+   ],
+   "techniquesUsed": [
+    "Squeeze",
+    "Would block",
+    "Star rules out",
+    "What if",
+    "Last cells in row",
+    "Last cell in row",
+    "Last cell in column",
+    "Last cell in region",
+    "Last cells in column"
+   ]
+  },
+  {
+   "id": "starbattle12-triple-whatif-18",
+   "regions": [
+    "KKKKDBBBBBBB",
+    "KKKKDDDBBBBB",
+    "KKKKDDDIHHHH",
+    "AKKKDEDIIHHH",
+    "AEEEEEEIIHHH",
+    "AEEEEEEIIIII",
+    "AAAAEEIIGIGG",
+    "FFACCCGGGGGJ",
+    "FFACCLGGGGJJ",
+    "FFACCLLLGGGJ",
+    "FFAACLLLJJJJ",
+    "FFAAALLLLJJJ"
+   ],
+   "solution": [
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ]
+   ],
+   "techniquesUsed": [
+    "Squeeze",
+    "Star rules out",
+    "Would block",
+    "What if",
+    "Confined region",
+    "Last cell in region",
+    "Last cell in row",
+    "Last cells in row",
+    "Last cells in column",
+    "Last cell in column"
+   ]
+  },
+  {
+   "id": "starbattle12-triple-whatif-19",
+   "regions": [
+    "EEEEEEAAAAAA",
+    "EEEEEEEAAAAA",
+    "EJJJJJAAAABB",
+    "KKJKFJLLABBI",
+    "KKKKFFFLLBBI",
+    "KKFKFFFLLBBI",
+    "KKFFFFLLLCBI",
+    "KKKFDLLCCCBI",
+    "HHDDDDCCCBBI",
+    "HHHHHDCCCIII",
+    "HHHDDDCGCGGI",
+    "HHHDDDGGGGGG"
+   ],
+   "solution": [
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ]
+   ],
+   "techniquesUsed": [
+    "Squeeze",
+    "Star rules out",
+    "Would block",
+    "What if",
+    "Last cells in column",
+    "Last cell in column",
+    "Column inside one region",
+    "Last cells in row",
+    "Last cell in row"
+   ]
+  },
+  {
+   "id": "starbattle12-triple-whatif-20",
+   "regions": [
+    "DDFFFFCCCCBB",
+    "DDDDFFCCCCBB",
+    "DDDFFFIIICCB",
+    "FDDFJJIIBBBB",
+    "FFFFJJIIBBBB",
+    "FFJJJJIIBBBA",
+    "FEJJJGGGGAAA",
+    "EEJLGGGGGAAH",
+    "EELLGGGHAAHH",
+    "EELLLGHHHHHH",
+    "EELLLLLKHKKH",
+    "EELLKKKKKKHH"
+   ],
+   "solution": [
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ]
+   ],
+   "techniquesUsed": [
+    "Squeeze",
+    "Star rules out",
+    "Would block",
+    "What if",
+    "Last cell in row",
+    "Last cells in column",
+    "Last cell in column"
+   ]
+  },
+  {
+   "id": "starbattle12-triple-whatif-21",
+   "regions": [
+    "CCCCDDKKKKKK",
+    "CCCDDDKKKAKK",
+    "CCCDDDKKKAAA",
+    "CIIIIDKKKAAA",
+    "CIIIIIILKGGG",
+    "HIIHHHLLLGGG",
+    "HHHHHHJJLGGG",
+    "FHHBHHJJLGGG",
+    "FFFBBBJLLLEG",
+    "FFFBBBJJLEEE",
+    "BFFBBBJJJEEE",
+    "BBBBBBJEEEEE"
+   ],
+   "solution": [
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ]
+   ],
+   "techniquesUsed": [
+    "Squeeze",
+    "Star rules out",
+    "Would block",
+    "What if",
+    "Last cell in column",
+    "Last cells in column",
+    "Confined region",
+    "Last cells in row",
+    "Last cell in row"
+   ]
+  },
+  {
+   "id": "starbattle12-triple-whatif-22",
+   "regions": [
+    "CCCGGGGIIIII",
+    "CCCGGGGIIIII",
+    "JJCGGKKEEIII",
+    "JJCCKKEEEEEE",
+    "JJCKKKKELELL",
+    "JJCCKFFFLLLL",
+    "HJJCCCFFFLLL",
+    "HHJHCFFFFLLL",
+    "HHHHCFFBBBBL",
+    "HDDDDAAABBBB",
+    "DDDDDAAAAABB",
+    "DDDAAAAAABBB"
+   ],
+   "solution": [
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ]
+   ],
+   "techniquesUsed": [
+    "Squeeze",
+    "Would block",
+    "Star rules out",
+    "What if",
+    "Last cell in row",
+    "Last cell in region",
+    "Last cell in column",
+    "Last cells in column",
+    "Last cells in row"
+   ]
+  },
+  {
+   "id": "starbattle12-triple-whatif-23",
+   "regions": [
+    "AAAABBBBBBBE",
+    "AAABBBBBBEEE",
+    "AAFBFFBEEEEI",
+    "AKFFFFFFEEII",
+    "AKKKKFFDEIII",
+    "KKKKKDDDIIII",
+    "KHGGGDDDIILI",
+    "HHGGDDDLLLLI",
+    "HHGGDJJLLLLL",
+    "HHGGDJJCCCLL",
+    "HHHGJJJCCCCC",
+    "HHHJJJJCCCCC"
+   ],
+   "solution": [
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ]
+   ],
+   "techniquesUsed": [
+    "Squeeze",
+    "Would block",
+    "Star rules out",
+    "What if",
+    "Last cell in row",
+    "Last cell in region",
+    "Last cells in row",
+    "Last cell in column",
+    "Last cells in column"
+   ]
+  },
+  {
+   "id": "starbattle12-triple-whatif-24",
+   "regions": [
+    "HHHHBBBBCCCC",
+    "HHHHBBBCCCCC",
+    "HHHHBBBCLCCL",
+    "FFHGGBDCLLLL",
+    "FFHGGBDDDLLL",
+    "FGGGDDDJDJJL",
+    "FFGGGJJJJJJL",
+    "IFGGGJJJJLLL",
+    "IFIAGAEEEELK",
+    "IIIAAAEEEEKK",
+    "IIIAAAAKEEKK",
+    "IIIIAAAKKKKK"
+   ],
+   "solution": [
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ]
+   ],
+   "techniquesUsed": [
+    "Squeeze",
+    "Would block",
+    "Star rules out",
+    "What if",
+    "Last cells in column",
+    "Last cell in column",
+    "Last cells in row",
+    "Last cell in row",
+    "Last cell in region"
+   ]
+  },
+  {
+   "id": "starbattle12-triple-whatif-25",
+   "regions": [
+    "HHHHHAEEEEEE",
+    "HHHHHAAAAAEE",
+    "FFHFDAAAAAAL",
+    "FFFFDDDAALLL",
+    "FFFDDDDLLLLL",
+    "CCFFDDDKKLLL",
+    "CCFGDDKKKKLL",
+    "CCGGGGGKKKII",
+    "CCGGGGKKBIII",
+    "CCGGBBBBBIII",
+    "CJJJJJBBBIIB",
+    "JJJJJJBBBBBB"
+   ],
+   "solution": [
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ]
+   ],
+   "techniquesUsed": [
+    "Squeeze",
+    "Would block",
+    "Star rules out",
+    "What if",
+    "Last cells in row",
+    "Last cell in row",
+    "Last cell in region",
+    "Last cells in column",
+    "Last cell in column"
+   ]
+  },
+  {
+   "id": "starbattle12-triple-whatif-26",
+   "regions": [
+    "FKKAAEEEEEII",
+    "FKAAAAEEEEGI",
+    "FKKKAAEGGGGI",
+    "FKKKAAEGGGII",
+    "FKKKKKKGGIII",
+    "FKKKLLLGGHII",
+    "FJJLLLLLHHII",
+    "FJJDLLLBHCCC",
+    "FJDDBBBBHCCC",
+    "JJDBBBBHHHCC",
+    "JJDDBDHHHHHC",
+    "JJDDDDDDHHCC"
+   ],
+   "solution": [
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ]
+   ],
+   "techniquesUsed": [
+    "Squeeze",
+    "Confined region",
+    "Would block",
+    "What if",
+    "Star rules out",
+    "Last cells in row",
+    "Last cell in row",
+    "Last cell in region",
+    "Last cells in column",
+    "Last cell in column",
+    "Last cells in region"
+   ]
+  },
+  {
+   "id": "starbattle12-triple-whatif-27",
+   "regions": [
+    "DFFFFLLLLLLL",
+    "DFFFFFLCCCLL",
+    "DFIIIICCCCLL",
+    "DDIIIKKCAAJL",
+    "DDIIIKKAAAJL",
+    "DDIIKKKKAAJJ",
+    "DEEIKKAAAJJJ",
+    "DDEEEAAAJJJJ",
+    "DEEEBBGAJJHH",
+    "EEEBBBGAHHHH",
+    "BBEBBBGGGHHH",
+    "BBBBBBGGGGHH"
+   ],
+   "solution": [
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ]
+   ],
+   "techniquesUsed": [
+    "Squeeze",
+    "Star rules out",
+    "Would block",
+    "What if",
+    "Last cells in column",
+    "Last cell in column",
+    "Last cell in region",
+    "Last cell in row",
+    "Last cells in row"
+   ]
+  },
+  {
+   "id": "starbattle12-triple-whatif-28",
+   "regions": [
+    "EELLLLLLLLLL",
+    "EEIBBBBLLDDD",
+    "EEIBBBBIIDDD",
+    "EEIIBIIIIIDD",
+    "EEJIIIFFFHHD",
+    "EEJJFFFFCHHD",
+    "KKJJJJCCCHHD",
+    "KKKKKJCCCHHD",
+    "GGKKKJJACHCD",
+    "GGGKKJJACCCD",
+    "GGGKKJAACCCC",
+    "GGGGAAAACCCC"
+   ],
+   "solution": [
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ]
+   ],
+   "techniquesUsed": [
+    "Squeeze",
+    "Star rules out",
+    "Would block",
+    "What if",
+    "Confined region",
+    "Last cell in row",
+    "Last cells in column",
+    "Last cell in column",
+    "Last cells in row"
+   ]
+  },
+  {
+   "id": "starbattle12-triple-whatif-29",
+   "regions": [
+    "HHLLLLAAAACC",
+    "HHLLLAAACCCC",
+    "HHHHLAAAAECC",
+    "HJJJLLLAFEEC",
+    "JJJLLFLLFEEE",
+    "JJJBLFFFFEEE",
+    "JJJBBGGFFEDD",
+    "BBBBBGGGFEDD",
+    "BBBBKIGGGDDD",
+    "KKKKKIIGDDDD",
+    "KKKIIIIGGDGD",
+    "KKKIIIIGGGGD"
+   ],
+   "solution": [
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ]
+   ],
+   "techniquesUsed": [
+    "Squeeze",
+    "Would block",
+    "Star rules out",
+    "What if",
+    "Last cells in column",
+    "Last cell in column",
+    "Last cell in row",
+    "Last cell in region",
+    "Last cells in row"
+   ]
+  },
+  {
+   "id": "starbattle12-triple-whatif-30",
+   "regions": [
+    "DDDDDDLLBBFF",
+    "DDDDDLLBBBFF",
+    "KKKDDLLBBBFF",
+    "KKKKKLLBBBFF",
+    "KKKAALLBBIFF",
+    "AAAAAJJJJIIC",
+    "AAAHHJJJIICC",
+    "GGHHJJEJIICC",
+    "GGHHHJEEIICC",
+    "GGHHHJEEEIIC",
+    "GGHHHJEEEICC",
+    "GGHHEEEEEECC"
+   ],
+   "solution": [
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ]
+   ],
+   "techniquesUsed": [
+    "Squeeze",
+    "Would block",
+    "Star rules out",
+    "What if",
+    "Last cells in row",
+    "Last cell in row",
+    "Last cells in column",
+    "Last cell in column"
+   ]
+  },
+  {
+   "id": "starbattle12-triple-whatif-31",
+   "regions": [
+    "IIIIIHHBBBLL",
+    "IIAAIIHHBLLL",
+    "IIAAAIHHBLLL",
+    "IIAAAHHHBBLL",
+    "IIFFAHHBBLLK",
+    "FFFFFDDDBBKK",
+    "FGGGGDDDBDKK",
+    "GGGGGEEDDDKK",
+    "GGJJEEEDDCKK",
+    "JGJJEEECDCKK",
+    "JJJJJJECCCCK",
+    "JJJJEEECCCCC"
+   ],
+   "solution": [
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ]
+   ],
+   "techniquesUsed": [
+    "Squeeze",
+    "Star rules out",
+    "Would block",
+    "What if",
+    "2 columns, 2 regions",
+    "Last cell in row",
+    "Last cell in region",
+    "Last cells in column",
+    "Last cell in column",
+    "Last cells in row"
+   ]
+  },
+  {
+   "id": "starbattle12-triple-whatif-32",
+   "regions": [
+    "FFFFFFCCCCDD",
+    "FFFJFFCCCCDD",
+    "LJJJJJCCCCDD",
+    "LJJJJACCDDDD",
+    "LHHHHAAIIIGD",
+    "LLLHHAAIIIGG",
+    "LLLHAAAIIIGG",
+    "LLLHHHAAIIGG",
+    "LBBHHHEAGGGG",
+    "BBBHHEEEGKKG",
+    "BBBBEEEEKKKG",
+    "BBBEEEEEKKKG"
+   ],
+   "solution": [
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ]
+   ],
+   "techniquesUsed": [
+    "Squeeze",
+    "Star rules out",
+    "Would block",
+    "4 rows, 4 regions",
+    "What if",
+    "Last cells in column",
+    "Last cell in column",
+    "Last cell in region",
+    "Last cell in row",
+    "Last cells in row"
+   ]
+  },
+  {
+   "id": "starbattle12-triple-whatif-33",
+   "regions": [
+    "CCCDGGGGHHHH",
+    "BCDDJJGGHHHH",
+    "BCCDDJGGGHHH",
+    "BCCDJJGGAAHH",
+    "BCDDJJAAAAHA",
+    "BCDDJJIIAAAA",
+    "BBBDJJIIAKKK",
+    "BFDDJJIIIKKK",
+    "BFFEEIIILLKK",
+    "BFFEELLLLLKK",
+    "FFFEEELLLLKK",
+    "FFFFEEEELLKK"
+   ],
+   "solution": [
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ]
+   ],
+   "techniquesUsed": [
+    "Would block",
+    "4 regions, 4 columns",
+    "Squeeze",
+    "Star rules out",
+    "What if",
+    "Last cell in row",
+    "Last cells in column",
+    "Last cell in column",
+    "Last cell in region",
+    "Last cells in row",
+    "Last cells in region"
+   ]
+  },
+  {
+   "id": "starbattle12-triple-whatif-34",
+   "regions": [
+    "LLLGGGGHHHCC",
+    "LLLGGGJHHHCC",
+    "LLFFFGJJHHCC",
+    "LFFFFGJJHHCC",
+    "EEFGGGJJHHCC",
+    "EEFGGGJJHHCC",
+    "EEEKGKKJJDAA",
+    "EEEKKKKJJDAA",
+    "EEKKKDDDDDDA",
+    "EEKKBBBBDDDA",
+    "EIIIIIBBBBAA",
+    "IIIIIIIBBBBA"
+   ],
+   "solution": [
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ]
+   ],
+   "techniquesUsed": [
+    "Squeeze",
+    "Would block",
+    "Star rules out",
+    "Column inside one region",
+    "Confined region",
+    "What if",
+    "Last cell in column",
+    "Last cells in row",
+    "Last cell in row"
+   ]
+  },
+  {
+   "id": "starbattle12-triple-whatif-35",
+   "regions": [
+    "DFFFFFFIIIII",
+    "DDDDFFHHHHII",
+    "DDDFFFHHHHII",
+    "DDGFFFHHIIII",
+    "GGGFFFHKKKKK",
+    "GGGEEAHKKKKK",
+    "GCCEAAAAAKKA",
+    "CCCEAAABAAAA",
+    "CCCEAAABBBBB",
+    "CCEELLLJJBBB",
+    "CCEELLLJJJJJ",
+    "CCELLLLLLLJJ"
+   ],
+   "solution": [
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ]
+   ],
+   "techniquesUsed": [
+    "Squeeze",
+    "Star rules out",
+    "Would block",
+    "What if",
+    "Last cell in column",
+    "Last cell in region",
+    "Last cells in row",
+    "Last cell in row",
+    "Last cells in column"
+   ]
+  },
+  {
+   "id": "starbattle12-triple-whatif-36",
+   "regions": [
+    "BBBBBBCCCCCC",
+    "BBBBBBCCCCCC",
+    "KKKKKEEEEEEI",
+    "KKKKEEAAEEEI",
+    "JKKEEDAAEEEI",
+    "JJKKDDAAAAII",
+    "JJJJDDLAAAII",
+    "JJJDDDLFFIII",
+    "HJJDDLLFFFFG",
+    "HHHLLLLFGGFG",
+    "HHHHLFFFGGGG",
+    "HHHHLFFFGGGG"
+   ],
+   "solution": [
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ]
+   ],
+   "techniquesUsed": [
+    "Squeeze",
+    "Would block",
+    "Star rules out",
+    "What if",
+    "Last cells in column",
+    "Last cell in column",
+    "Last cell in row",
+    "Last cells in row",
+    "Last cell in region"
+   ]
+  },
+  {
+   "id": "starbattle12-triple-whatif-37",
+   "regions": [
+    "CCCCCCCCCCCD",
+    "CCCCLCCDDDDD",
+    "IILLLLLJDDDD",
+    "HILLLLBJJJJJ",
+    "HIIILLBJJJJF",
+    "HIIIBBBBBBBF",
+    "HHHGGBGGBFFF",
+    "HEEEGGGGBFFF",
+    "HEEEEEGGGFFF",
+    "HEEEEEGGKKFF",
+    "EEAAAEAAKKKF",
+    "EAAAAAAKKKKK"
+   ],
+   "solution": [
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ]
+   ],
+   "techniquesUsed": [
+    "Squeeze",
+    "Would block",
+    "Star rules out",
+    "What if",
+    "Last cells in column",
+    "Last cell in column",
+    "Last cell in row",
+    "Last cell in region",
+    "Last cells in row"
+   ]
+  },
+  {
+   "id": "starbattle12-triple-whatif-38",
+   "regions": [
+    "EEKKKKFFFFFB",
+    "EEKKKKJFFFBB",
+    "AEEEEKJJJFBB",
+    "AAAEEKKJJJBB",
+    "AAAEEKKJJBBB",
+    "AACCEELLLLBB",
+    "AACLELLLLBBH",
+    "IICLLLLLHHHH",
+    "IICLLDLDHHHH",
+    "IICCCDDDHHHG",
+    "IICCDDDGGGGG",
+    "IICCDDDGGGGG"
+   ],
+   "solution": [
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ]
+   ],
+   "techniquesUsed": [
+    "Squeeze",
+    "Would block",
+    "Star rules out",
+    "What if",
+    "Last cell in column",
+    "Last cell in region",
+    "Last cells in column",
+    "Last cells in row",
+    "Last cell in row"
+   ]
+  },
+  {
+   "id": "starbattle12-triple-whatif-39",
+   "regions": [
+    "KKKKKIIDDDDD",
+    "KKKKKIIDDDDD",
+    "GHHHKFIIIFDD",
+    "GGGHHFFIFFFD",
+    "GGGHHHFFFFFF",
+    "BGGHHHFFFCJJ",
+    "BBBHLLCCCCJJ",
+    "BBBHELCCCJJJ",
+    "BBEEELCCJJJJ",
+    "BEEELLCAAAJA",
+    "BBEELLCAAAJA",
+    "BBBELLLLAAAA"
+   ],
+   "solution": [
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ]
+   ],
+   "techniquesUsed": [
+    "Squeeze",
+    "Star rules out",
+    "Would block",
+    "3 regions, 3 rows",
+    "What if",
+    "Last cell in row",
+    "Row inside one region",
+    "Last cell in region",
+    "Last cells in row",
+    "Last cell in column",
+    "Last cells in column"
+   ]
+  },
+  {
+   "id": "starbattle12-triple-whatif-40",
+   "regions": [
+    "FFFFFJJKKKKK",
+    "FFFFJJJKKKKK",
+    "DFGFJJJKKLLL",
+    "DGGFFFJKKLLL",
+    "DGGGGGGLLLLL",
+    "DGGGAAGILLLH",
+    "DDGGAAGIIIHH",
+    "DCCCAAAIIIHH",
+    "DDCCAABBBIHH",
+    "DCCEEABBIIHH",
+    "DCEEEABBBBHH",
+    "DDEEEEEBBBBB"
+   ],
+   "solution": [
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ]
+   ],
+   "techniquesUsed": [
+    "Squeeze",
+    "Star rules out",
+    "Would block",
+    "What if",
+    "Last cell in column",
+    "Last cells in row",
+    "Last cell in row",
+    "Last cell in region",
+    "Last cells in column"
+   ]
+  },
+  {
+   "id": "starbattle12-triple-whatif-41",
+   "regions": [
+    "AAAAAAAABBBB",
+    "AJJJJJAAIBBB",
+    "LLLJJJAAIIIB",
+    "LLLLEJJJIHIB",
+    "LEEEEJJJIHBB",
+    "LEEEEEIIIHBB",
+    "LCEDDDIHHHFF",
+    "CCCDDDIHHFFF",
+    "CCCDDDHHHKFF",
+    "CCCGDDKKHKFF",
+    "CCCGGKKKKKKF",
+    "CCGGGGKKKKFF"
+   ],
+   "solution": [
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ]
+   ],
+   "techniquesUsed": [
+    "Squeeze",
+    "Star rules out",
+    "Would block",
+    "Last cell in region",
+    "What if",
+    "Last cell in row",
+    "Last cells in column",
+    "Last cell in column",
+    "Last cells in row"
+   ]
+  },
+  {
+   "id": "starbattle12-triple-whatif-42",
+   "regions": [
+    "AAAAABBBBBBB",
+    "AAAAAKKJJJBB",
+    "ALLAAKJJJJBB",
+    "ILLLLKKKKJBB",
+    "ILLLLKGKGGBB",
+    "ILLILKGGGGGG",
+    "IIIIIDDDDGGG",
+    "IEEIIDDDDDDD",
+    "EEEFFHHHDHDH",
+    "EEFFFCHHHHHH",
+    "EFFFFCCCCHHH",
+    "EECCCCCCCCCC"
+   ],
+   "solution": [
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ]
+   ],
+   "techniquesUsed": [
+    "Squeeze",
+    "Star rules out",
+    "Would block",
+    "What if",
+    "Last cell in region",
+    "Last cell in column",
+    "Last cells in column",
+    "Last cell in row",
+    "Last cells in row"
+   ]
+  },
+  {
+   "id": "starbattle12-triple-whatif-43",
+   "regions": [
+    "IIIIIIIGGGAA",
+    "IIIIIGGGGAAA",
+    "BBBBIGGFFFAA",
+    "JJBBBGGEEFAA",
+    "JJJBGGEEFFAA",
+    "JJJJJJEEEFFF",
+    "HHHHJJEEEFFF",
+    "HHHHJJEEKFDD",
+    "HCCCJKKKKDDD",
+    "CCCLKKKKKKDD",
+    "CCCLLLLLKDDD",
+    "CCLLLLLLLDDD"
+   ],
+   "solution": [
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ]
+   ],
+   "techniquesUsed": [
+    "Squeeze",
+    "Star rules out",
+    "Would block",
+    "What if",
+    "Last cells in column",
+    "Last cell in column",
+    "Last cell in region",
+    "Last cell in row"
+   ]
+  },
+  {
+   "id": "starbattle12-triple-whatif-44",
+   "regions": [
+    "GGGGGGGDDDDD",
+    "GGAAAAAADDDD",
+    "GAAAFBBJJDDI",
+    "GAAAFBJJJJDI",
+    "GHFFFBJJJIII",
+    "HHFFFBJJJJII",
+    "HHFBBBBBBIII",
+    "HHHHBBBKKIII",
+    "HHHCBCKKKKKK",
+    "HCCCCCCKEKKK",
+    "HLCLLLEEEEEE",
+    "LLLLLLLLEEEE"
+   ],
+   "solution": [
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ]
+   ],
+   "techniquesUsed": [
+    "Squeeze",
+    "Would block",
+    "Star rules out",
+    "What if",
+    "Last cells in column",
+    "Last cell in column",
+    "Last cell in region",
+    "Last cells in row",
+    "Last cell in row"
+   ]
+  },
+  {
+   "id": "starbattle12-triple-whatif-45",
+   "regions": [
+    "IIIIIIIIDJJJ",
+    "IGGIIIDIDJJJ",
+    "GGGGGIDDDHJJ",
+    "BGGGGIDDHHJJ",
+    "BBGKKIKHHHHJ",
+    "BBKKKKKHHCHJ",
+    "BBKKKKKHCCHJ",
+    "BBBFFFFHCCCJ",
+    "BBFFFFFACCCC",
+    "BEEFAAAALLCC",
+    "BEEEAAALLLLL",
+    "EEEEAAAALLLL"
+   ],
+   "solution": [
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ]
+   ],
+   "techniquesUsed": [
+    "Squeeze",
+    "Would block",
+    "Star rules out",
+    "What if",
+    "Last cell in row",
+    "Last cells in row",
+    "Last cell in region",
+    "Last cells in column",
+    "Last cell in column"
+   ]
+  },
+  {
+   "id": "starbattle12-triple-whatif-46",
+   "regions": [
+    "LLHHHCCCCCCC",
+    "LLHHHEEECCCC",
+    "LHHHHEEEDDCC",
+    "LLLJJEEDDDDD",
+    "LLLJJEEDFDAD",
+    "LLJJJEEFFFAA",
+    "LJJIJEFFFFKA",
+    "GJJIIIIFFFKA",
+    "GGGIIIKKKKKA",
+    "GGGIIIKKKKAA",
+    "GGIIBBBBBAAA",
+    "GGGGBBBBBAAA"
+   ],
+   "solution": [
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ]
+   ],
+   "techniquesUsed": [
+    "Squeeze",
+    "Would block",
+    "Star rules out",
+    "What if",
+    "Last cell in column",
+    "Last cell in region",
+    "Last cells in column",
+    "Last cell in row",
+    "Last cells in row"
+   ]
+  },
+  {
+   "id": "starbattle12-triple-whatif-47",
+   "regions": [
+    "CLLJJJJJKKKK",
+    "CLLJJJDJKKKI",
+    "CLLLJJDDKIII",
+    "CLLLJJDHKIII",
+    "CCLEJDDHHHHI",
+    "CCLEDDDGHHHI",
+    "CELEDDDGGHHI",
+    "CEEEAADGGGGI",
+    "CBEEAAAGGGII",
+    "BBEEAAAAFFII",
+    "BBBEEAAAFFFF",
+    "BBBBFFFFFFFF"
+   ],
+   "solution": [
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ]
+   ],
+   "techniquesUsed": [
+    "Squeeze",
+    "Would block",
+    "Star rules out",
+    "4 regions, 4 columns",
+    "What if",
+    "Confined region",
+    "Last cells in row",
+    "Last cell in row",
+    "Last cells in column",
+    "Last cell in column"
+   ]
+  },
+  {
+   "id": "starbattle12-triple-whatif-48",
+   "regions": [
+    "LLLLHHHHHGGG",
+    "LLLLLKHHHHGG",
+    "LLLKKKBBBAGG",
+    "DDDKKKKBAAGG",
+    "DDDDDKBBAAGG",
+    "DDDDDBBBAAGG",
+    "DDJJJJJBAACC",
+    "JJJJEJBBAACC",
+    "JEEEEEIIIFCC",
+    "JJEEEEIIFFCC",
+    "IJEIIIIIFFCC",
+    "IIIIIIFFFFCC"
+   ],
+   "solution": [
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ]
+   ],
+   "techniquesUsed": [
+    "Squeeze",
+    "Would block",
+    "Star rules out",
+    "What if",
+    "Last cell in row",
+    "Last cell in region",
+    "Last cells in row",
+    "Last cells in column",
+    "Last cell in column"
+   ]
+  },
+  {
+   "id": "starbattle12-triple-whatif-49",
+   "regions": [
+    "AAAADDCCLLKK",
+    "AAADDDCCLLKK",
+    "AAAADDCCLLKK",
+    "BAAADDCCLKKK",
+    "BBBDDCCELKKK",
+    "BBBBDCCELIKK",
+    "BGGGGFCEIIII",
+    "GGGGFFEEEIII",
+    "GGGFFFEEEEII",
+    "GGGJFFFEHHHH",
+    "JGGJJFFHHHHH",
+    "JJJJJFFHHHHH"
+   ],
+   "solution": [
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ]
+   ],
+   "techniquesUsed": [
+    "Squeeze",
+    "Would block",
+    "Star rules out",
+    "What if",
+    "Last cells in column",
+    "Last cell in column",
+    "Last cell in row",
+    "Last cells in row",
+    "Last cell in region"
+   ]
+  },
+  {
+   "id": "starbattle12-triple-whatif-50",
+   "regions": [
+    "KKKKBBBEECCC",
+    "KKEBBBBEEECC",
+    "KJEEEEBEEECC",
+    "KJJJFEEEECCC",
+    "KJJJFFAAAACG",
+    "KKJJFFAAAAGG",
+    "KJJLFFDGGAGG",
+    "JJLLLFDDGGGI",
+    "JHLLFFFDDGII",
+    "HHHLLLFDDDII",
+    "HHHLLLFDIDDI",
+    "HHHHIIIIIIII"
+   ],
+   "solution": [
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ]
+   ],
+   "techniquesUsed": [
+    "Squeeze",
+    "Star rules out",
+    "Would block",
+    "What if",
+    "Last cell in column",
+    "Last cells in column",
+    "Last cells in row",
+    "Last cell in row"
+   ]
+  }
+ ]
+}

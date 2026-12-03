@@ -24,7 +24,7 @@ const TILES = [
 // Games on the list but not built yet: one quiet line under the tiles (calmer screens, Colin 10/23). Never a game
 // that's playable (the page test checks).
 const SOON = ["Binairo", "Shikaku"].filter((n) => !Object.values(GAMES).some((g) => g.name === n));
-const LEVEL_BARS = { easy: 1, medium: 2, hard: 3, expert: 4, killer: 1, thermo: 1, "killer-expert": 4, "thermo-expert": 4, patches: 2 };
+const LEVEL_BARS = { easy: 1, medium: 2, hard: 3, expert: 4, killer: 1, thermo: 1, "killer-expert": 4, "thermo-expert": 4, patches: 2, triple: 3, "triple-expert": 4 };
 // Every pack row's picture (Colin 10/27, mockup "Pack pictures" option C): the pack's first puzzle as it starts (its
 // regions, numbers, clues or tubes; never the answer, never your progress, which stays in the ring) with a size
 // sticker in the game's colour. The same kind of picture for every pack.

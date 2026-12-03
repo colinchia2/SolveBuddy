@@ -899,6 +899,3630 @@
     "Last cell in row",
     "Last cells in row"
    ]
+  },
+  {
+   "id": "starbattle12-triple-expert-11",
+   "regions": [
+    "JJJJFFFFFFFF",
+    "JJJJJJJFFFFF",
+    "LJJJLKKKIIII",
+    "LLLLLKKKKIII",
+    "LLLLLKKKKIIC",
+    "HHHEEEEEEEEC",
+    "HHHBBGEEEEEC",
+    "BHHBBGEEAEEC",
+    "BHHBGGGAAAEC",
+    "BBBBGGGAGAEC",
+    "DBBBDGGGGACC",
+    "DDDDDDDDDDCC"
+   ],
+   "solution": [
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ]
+   ],
+   "techniquesUsed": [
+    "Squeeze",
+    "Would block",
+    "2 rows, 2 regions",
+    "3 regions, 3 rows",
+    "Star rules out",
+    "Last cell in region",
+    "Last cells in column",
+    "Last cell in column",
+    "Last cell in row",
+    "Last cells in region",
+    "Last cells in row"
+   ]
+  },
+  {
+   "id": "starbattle12-triple-expert-12",
+   "regions": [
+    "BBBBBCCAAJJJ",
+    "BBBBHHCCAAJJ",
+    "BBBBHCCAAAJJ",
+    "FFBBHHCAAAJJ",
+    "FFFBHHCCAAJJ",
+    "FFFFHHCCLAJJ",
+    "FDFFHHKLLLLG",
+    "DDDDHKKLLLLG",
+    "DDDEEKKLLIGG",
+    "DDDEKKKIIIGG",
+    "DDDEEKIIIIGG",
+    "EEEEEKKIIIGG"
+   ],
+   "solution": [
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ]
+   ],
+   "techniquesUsed": [
+    "Would block",
+    "Squeeze",
+    "2 columns, 2 regions",
+    "3 regions, 3 columns",
+    "Column inside one region",
+    "Star rules out",
+    "Last cell in column",
+    "Last cells in row",
+    "Last cell in row",
+    "Last cell in region",
+    "Last cells in column"
+   ]
+  },
+  {
+   "id": "starbattle12-triple-expert-13",
+   "regions": [
+    "FFEEIIIIIDDD",
+    "FFFEEIIIIDDD",
+    "FFEEIIIIIIDD",
+    "FFEEIHHHHHHD",
+    "FFEEHHHHHHDD",
+    "KFKEEHHLLLBB",
+    "KKKKKKLLBBBB",
+    "KKKKLLLLBBBB",
+    "CCAAJJJJJGGB",
+    "CCCAAAJJJJGG",
+    "CCCAAAAAJJGG",
+    "CCAAAAAAGGGG"
+   ],
+   "solution": [
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ]
+   ],
+   "techniquesUsed": [
+    "Squeeze",
+    "Would block",
+    "4 regions, 4 rows",
+    "3 regions, 3 rows",
+    "Star rules out",
+    "Last cells in region",
+    "Last cell in region",
+    "Last cell in row",
+    "Last cell in column",
+    "Last cells in row",
+    "Last cells in column"
+   ]
+  },
+  {
+   "id": "starbattle12-triple-expert-14",
+   "regions": [
+    "BBBBBBJJJJJJ",
+    "BBIIIIJJJJJJ",
+    "IIIIIIJJJJEE",
+    "ILLLEEEEEEEE",
+    "LLLLLLLDDDEE",
+    "HHCLLLDDDDDD",
+    "HHCCCKKDFFFD",
+    "HCCCKKKFFFFF",
+    "HHCKKKKAFFAF",
+    "HHCKKKAAAAAF",
+    "HHKKGGGAAGAF",
+    "HGGGGGGGGGFF"
+   ],
+   "solution": [
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ]
+   ],
+   "techniquesUsed": [
+    "Would block",
+    "2 rows, 2 regions",
+    "Confined region",
+    "Row inside one region",
+    "Squeeze",
+    "Star rules out",
+    "Last cell in row",
+    "Last cells in row",
+    "Last cells in column",
+    "Last cell in column"
+   ]
+  },
+  {
+   "id": "starbattle12-triple-expert-15",
+   "regions": [
+    "CCCCCHHHHKKK",
+    "CCCCCHHHHKKK",
+    "JJCCCHHHKKKK",
+    "JJJJJJJEAAAA",
+    "JEEEEEEEAAAI",
+    "EEEEBBBBAAII",
+    "EEEGBBBBBAII",
+    "GGGGGBBIIIII",
+    "DDDGGGBIIFFI",
+    "DDDGLLLIFFFI",
+    "DDDGLLLLFFFF",
+    "DDDDDLLLFFFF"
+   ],
+   "solution": [
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ]
+   ],
+   "techniquesUsed": [
+    "Squeeze",
+    "Would block",
+    "3 regions, 3 rows",
+    "Star rules out",
+    "Last cells in row",
+    "Last cell in row",
+    "Last cell in region",
+    "Row inside one region",
+    "Last cell in column",
+    "Last cells in column"
+   ]
+  },
+  {
+   "id": "starbattle12-triple-expert-16",
+   "regions": [
+    "CCCCAAAJJJJJ",
+    "CCCCAAJJJJJJ",
+    "ICCAALLHHHHJ",
+    "IICAALLHHHJJ",
+    "IICALLLHHHJE",
+    "IIIFFLLLHKEE",
+    "IBIFFFLLHKEE",
+    "IBFFFFDDKKKE",
+    "BBBGFFDDKKKE",
+    "BBBGGGGDKKKE",
+    "BBGGGGDDKKKE",
+    "BBGGDDDDKKKE"
+   ],
+   "solution": [
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ]
+   ],
+   "techniquesUsed": [
+    "Would block",
+    "Squeeze",
+    "4 columns, 4 regions",
+    "Star rules out",
+    "Confined region",
+    "Column inside one region",
+    "Last cells in column",
+    "Last cell in column",
+    "Last cells in row",
+    "Last cell in row"
+   ]
+  },
+  {
+   "id": "starbattle12-triple-expert-17",
+   "regions": [
+    "KKKKKKKCCFFF",
+    "KDKKDKKCFFJF",
+    "DDDDDDCCFFJJ",
+    "DLLDDDCCFFJJ",
+    "LLLLLLCCJJJJ",
+    "LLLEEECCJJJJ",
+    "ILEEEAAGGGJJ",
+    "IIEEEAAGGGHH",
+    "IIEIBBAGGGHH",
+    "IIIIBBAAGGHH",
+    "BIIBBAAAGHHH",
+    "BBBBBBAAGHHH"
+   ],
+   "solution": [
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ]
+   ],
+   "techniquesUsed": [
+    "Squeeze",
+    "Would block",
+    "4 columns, 4 regions",
+    "Star rules out",
+    "Last cells in column",
+    "Last cell in column",
+    "Last cells in row",
+    "Last cell in row",
+    "Last cell in region",
+    "Last cells in region"
+   ]
+  },
+  {
+   "id": "starbattle12-triple-expert-18",
+   "regions": [
+    "IIIIEEEEELLL",
+    "IIIIIEEEELLL",
+    "IIIICEEELLLL",
+    "AACCCCFFFHHH",
+    "AACCCCFFFFHH",
+    "AAAACCFFFHHH",
+    "AKKKKKFFHHHH",
+    "AKKKKKKFJJJJ",
+    "DDDDBJJJJJJJ",
+    "DDDBBBBJJGGJ",
+    "DDDBBBBGGGGG",
+    "DDDDDBBBGGGG"
+   ],
+   "solution": [
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ]
+   ],
+   "techniquesUsed": [
+    "Squeeze",
+    "Would block",
+    "3 regions, 3 rows",
+    "4 rows, 4 regions",
+    "Star rules out",
+    "Last cell in row",
+    "Last cell in column",
+    "Last cell in region",
+    "Last cells in column",
+    "Last cells in row"
+   ]
+  },
+  {
+   "id": "starbattle12-triple-expert-19",
+   "regions": [
+    "FFEEEEEEELLL",
+    "FFEKEEEELLLL",
+    "FFFKGGEEELLL",
+    "FFKKGGGGELAA",
+    "FCKKKKKGGAAA",
+    "FCCKJJKGAAAA",
+    "FCCKJJJIIIII",
+    "FFCCJJJJHIII",
+    "DFCCJJJJHHII",
+    "DDBBBJBHHHII",
+    "DDDBBBBHHHII",
+    "DDBBBBBHHHII"
+   ],
+   "solution": [
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ]
+   ],
+   "techniquesUsed": [
+    "Squeeze",
+    "Star rules out",
+    "Would block",
+    "4 columns, 4 regions",
+    "Last cells in column",
+    "Last cell in column",
+    "Last cell in row",
+    "Last cells in row",
+    "Last cell in region"
+   ]
+  },
+  {
+   "id": "starbattle12-triple-expert-20",
+   "regions": [
+    "HHHCCCCCIIII",
+    "HHHFFCFCIIII",
+    "HHAAFFFCCIII",
+    "HAAFFFFCCCBB",
+    "HAAKKFCCBBBB",
+    "AAAKKFBBBBBB",
+    "GGGKKKKBBDDD",
+    "GGGKKKDDDDDL",
+    "GGGEKEJJDDDL",
+    "GEEEEEEJJLLL",
+    "GGEEEJJJJLLL",
+    "GGGGJJJJLLLL"
+   ],
+   "solution": [
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ]
+   ],
+   "techniquesUsed": [
+    "Squeeze",
+    "Would block",
+    "Star rules out",
+    "Last cell in column",
+    "Last cell in region",
+    "Last cells in column",
+    "2 columns, 2 regions",
+    "Last cells in row",
+    "Last cell in row"
+   ]
+  },
+  {
+   "id": "starbattle12-triple-expert-21",
+   "regions": [
+    "EEEDDDDDIIIG",
+    "EEEDDDDDIGIG",
+    "EEEDDDDIIGGG",
+    "EEHHLLDDAGGG",
+    "HHHHLLLLAAAG",
+    "HHHHLLLAAAAG",
+    "HCCHJLLAAGGG",
+    "CCCJJKLKKFFF",
+    "CCJJJKKKKFFF",
+    "CCJJKKKKFFFF",
+    "CCJJKKBBBBBF",
+    "CCJJBBBBBBBF"
+   ],
+   "solution": [
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ]
+   ],
+   "techniquesUsed": [
+    "Squeeze",
+    "Star rules out",
+    "Would block",
+    "4 columns, 4 regions",
+    "Last cell in row",
+    "Last cells in column",
+    "Last cell in column",
+    "Last cell in region",
+    "Last cells in row"
+   ]
+  },
+  {
+   "id": "starbattle12-triple-expert-22",
+   "regions": [
+    "HHHHHCCCAAAA",
+    "HHHHHCCCAAAA",
+    "HHHHHCCCCAAA",
+    "DDDIIIICIAFA",
+    "JDDDBIIIIFFF",
+    "JDDDBBBBFFFF",
+    "JKDDBBBEEEFF",
+    "JKKKGBBEEEEF",
+    "JKKGGBBEELLF",
+    "JKKGGGBELLLL",
+    "JJJJJGBBBLLL",
+    "JJJJJGGGBBLL"
+   ],
+   "solution": [
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ]
+   ],
+   "techniquesUsed": [
+    "Squeeze",
+    "Star rules out",
+    "Would block",
+    "3 rows, 3 regions",
+    "Last cell in row",
+    "Last cells in row",
+    "Last cell in region",
+    "Last cell in column",
+    "Last cells in column"
+   ]
+  },
+  {
+   "id": "starbattle12-triple-expert-23",
+   "regions": [
+    "DDKKKKHHHHHH",
+    "DDDKKKKHHHHH",
+    "LDDDDKHHHFHH",
+    "LLLLLLLLHFAA",
+    "LLLLBBBBFFAA",
+    "LLLBBBFFFFAA",
+    "GLBBBBFJJAAA",
+    "GBBBIIIJJJAE",
+    "GGCCIIIJJJJE",
+    "GGCCIIIJJJEE",
+    "GCCCCCJJJJEE",
+    "GGGGCCJEEEEE"
+   ],
+   "solution": [
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ]
+   ],
+   "techniquesUsed": [
+    "Squeeze",
+    "Would block",
+    "3 regions, 3 rows",
+    "Star rules out",
+    "Last cell in row",
+    "Last cells in row",
+    "Last cell in region",
+    "Last cells in column",
+    "Last cell in column"
+   ]
+  },
+  {
+   "id": "starbattle12-triple-expert-24",
+   "regions": [
+    "EEBBBBBIIIII",
+    "EEELLBBBIIII",
+    "EEELLLLBIIBI",
+    "HHELLLBBBBBB",
+    "HHHCCLCBAABA",
+    "HHHCCCCAAAAA",
+    "HDHCCCAAAAGG",
+    "DDHKCCCFGGGG",
+    "DDDKKFFFGGGG",
+    "DDKKFFFFJJJJ",
+    "DDKKKFFFJJJJ",
+    "DDKKKJJJJJJJ"
+   ],
+   "solution": [
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ]
+   ],
+   "techniquesUsed": [
+    "Squeeze",
+    "Would block",
+    "3 regions, 3 columns",
+    "Star rules out",
+    "Last cell in column",
+    "Last cells in column",
+    "Last cell in region",
+    "Last cells in region",
+    "Last cell in row"
+   ]
+  },
+  {
+   "id": "starbattle12-triple-expert-25",
+   "regions": [
+    "DDDDDJJJJIII",
+    "DDDCCJJJIIII",
+    "DDDCJJJJIIII",
+    "HHCCCJGGEEII",
+    "HCCCGGGGEEEE",
+    "HCCCGGFGGEEE",
+    "HHLLFFFGGEBE",
+    "HHLLLFFGBEBB",
+    "HHLLFFFBBBBB",
+    "HHLLKKKKABBB",
+    "HKLKKKKKABBB",
+    "HKKKKKKAAAAA"
+   ],
+   "solution": [
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ]
+   ],
+   "techniquesUsed": [
+    "Squeeze",
+    "Would block",
+    "Star rules out",
+    "4 columns, 4 regions",
+    "Last cell in region",
+    "Last cell in row",
+    "Last cells in row",
+    "Last cells in column",
+    "Last cell in column"
+   ]
+  },
+  {
+   "id": "starbattle12-triple-expert-26",
+   "regions": [
+    "GGGGGIIIIIII",
+    "GGGGGGIIIEII",
+    "LLLLEEEEEEEA",
+    "LLLLLLCCEEEA",
+    "LLFFFCCCCAAA",
+    "FFFFFHCCAAAA",
+    "HHFFHHCCAAAA",
+    "HHHHHHHHBBBB",
+    "KHKKKKKBBBBB",
+    "KKKKKKKKBBBJ",
+    "DDDDDDJJJJJJ",
+    "DDDDDDDDDJJJ"
+   ],
+   "solution": [
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ]
+   ],
+   "techniquesUsed": [
+    "Squeeze",
+    "Would block",
+    "2 rows, 2 regions",
+    "Star rules out",
+    "Row inside one region",
+    "Last cell in column",
+    "Last cell in row",
+    "Last cell in region",
+    "Last cells in row"
+   ]
+  },
+  {
+   "id": "starbattle12-triple-expert-27",
+   "regions": [
+    "CCCCCLLLLKKK",
+    "CCCCCLLLLLKK",
+    "EEECCAALKKKK",
+    "EEECAAAAKKKK",
+    "EEEEAAAGKKKB",
+    "EEEEGGGGBBBB",
+    "DDDEGGGGBBBH",
+    "DDDDIGGBBFHH",
+    "DDJDIIFBFFHH",
+    "JJJDIIFFFFHH",
+    "JJJJIIIIFHHH",
+    "JJJJIIIFFFHH"
+   ],
+   "solution": [
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ]
+   ],
+   "techniquesUsed": [
+    "Squeeze",
+    "Would block",
+    "4 columns, 4 regions",
+    "Star rules out",
+    "Last cell in row",
+    "Last cells in row",
+    "Last cell in column",
+    "Last cell in region",
+    "Last cells in column"
+   ]
+  },
+  {
+   "id": "starbattle12-triple-expert-28",
+   "regions": [
+    "IIIIFFFFFFFF",
+    "IIIIIIGFFFDD",
+    "KCCIIIGEEEDD",
+    "KCCCCGGGEEDD",
+    "KKCCGGGEEEDD",
+    "KKCCGGGEEDDD",
+    "KKKKJGJEELLD",
+    "KKKJJJJJELLL",
+    "KKJJJJJJJLLL",
+    "KBBBBHHHAAAL",
+    "BBBBBHHAAAAA",
+    "BBHHHHHHAAAA"
+   ],
+   "solution": [
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ]
+   ],
+   "techniquesUsed": [
+    "Squeeze",
+    "Would block",
+    "3 regions, 3 rows",
+    "Star rules out",
+    "Last cells in column",
+    "Last cell in column",
+    "Last cell in region",
+    "Last cell in row"
+   ]
+  },
+  {
+   "id": "starbattle12-triple-expert-29",
+   "regions": [
+    "JJJBGGGGGGHH",
+    "JJJBBGGGGGHH",
+    "EEJBBBBGGHHH",
+    "EJJJBBBGHHHH",
+    "EDDCBAAAAAHH",
+    "EDDCCAAAAIII",
+    "EDCCCAAAAIII",
+    "EDCCCCLAKIII",
+    "EDDFCCLLKKKI",
+    "EDFFLLLLKKII",
+    "EDFFFFLLKKKK",
+    "EEFFFFLLLLLK"
+   ],
+   "solution": [
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ]
+   ],
+   "techniquesUsed": [
+    "Squeeze",
+    "Would block",
+    "3 regions, 3 columns",
+    "Star rules out",
+    "Last cell in column",
+    "Last cells in row",
+    "Last cell in row",
+    "Last cells in column"
+   ]
+  },
+  {
+   "id": "starbattle12-triple-expert-30",
+   "regions": [
+    "IIIGGGGEEEEE",
+    "IIGGDGGGEBBE",
+    "IDDDDGGGEBBB",
+    "IDDDDDGGBBBB",
+    "IKKKJJJBBBBB",
+    "IIKJJJJJLLLL",
+    "HHKKJJJJLLLL",
+    "HHKKKKFJLLLL",
+    "HHHKHFFFLLLC",
+    "HHHHHFFFLLCC",
+    "AAAAAAFFFCCC",
+    "AAAAAAAFFCCC"
+   ],
+   "solution": [
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ]
+   ],
+   "techniquesUsed": [
+    "Squeeze",
+    "Would block",
+    "4 columns, 4 regions",
+    "Star rules out",
+    "Last cells in column",
+    "Last cell in column",
+    "Last cells in row",
+    "Last cell in row"
+   ]
+  },
+  {
+   "id": "starbattle12-triple-expert-31",
+   "regions": [
+    "FFFFFFHIIIII",
+    "FFFFFFHHHHII",
+    "LLFFFHHHHHII",
+    "LLLLLLHHHIII",
+    "LLLLGGKKKDEE",
+    "GGGGGGKDDDEE",
+    "GGAAKKKDDDEE",
+    "CCAAKKDDDDEE",
+    "CCAAKKBDJJEE",
+    "CCAAABBBJJEE",
+    "CCCABBBBJJJJ",
+    "CCCAABBBJJJJ"
+   ],
+   "solution": [
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ]
+   ],
+   "techniquesUsed": [
+    "Squeeze",
+    "Would block",
+    "4 rows, 4 regions",
+    "Star rules out",
+    "Last cells in row",
+    "Last cell in row",
+    "Last cell in column",
+    "Last cells in column"
+   ]
+  },
+  {
+   "id": "starbattle12-triple-expert-32",
+   "regions": [
+    "DDDDJJJJEEFF",
+    "DDDDDJJEEEFF",
+    "DLLDDJJJEEFF",
+    "LLLLDJJJEEFF",
+    "LLLLBBJFFFFC",
+    "ILLABBFFCCCC",
+    "ILAABBBFHHCC",
+    "IIABBBBHHHCC",
+    "IIAAHBHHHGGC",
+    "IIAAHHHHGGGC",
+    "IIAKKKHKGGGG",
+    "IIAKKKKKKGGG"
+   ],
+   "solution": [
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ]
+   ],
+   "techniquesUsed": [
+    "Squeeze",
+    "Star rules out",
+    "Would block",
+    "4 regions, 4 columns",
+    "Last cell in column",
+    "Last cell in region",
+    "Last cell in row",
+    "Last cells in row"
+   ]
+  },
+  {
+   "id": "starbattle12-triple-expert-33",
+   "regions": [
+    "ADDDDDDDBBBB",
+    "AEEEEEDHHHBB",
+    "AEAEEEDHHHBB",
+    "AEAELELLHHBB",
+    "AAALLLLLLLBB",
+    "AACCCCCCCCBB",
+    "AFFCCCKCIIII",
+    "AFFFCKKIIIJJ",
+    "AFFFFFKKIIJJ",
+    "AFGGGKKKIIJJ",
+    "GGGKKKGIIJJJ",
+    "GGGGGGGIIJJJ"
+   ],
+   "solution": [
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ]
+   ],
+   "techniquesUsed": [
+    "Squeeze",
+    "Star rules out",
+    "Would block",
+    "Confined region",
+    "Last cell in region",
+    "Last cell in row",
+    "Last cells in row",
+    "Last cells in column",
+    "Last cell in column",
+    "Last cells in region"
+   ]
+  },
+  {
+   "id": "starbattle12-triple-expert-34",
+   "regions": [
+    "HHHGGGGGGGGG",
+    "HHHHHGGGEGEE",
+    "FHHLLLLAEEEE",
+    "FFFLLLAAAEED",
+    "FFLLLLAAAAED",
+    "FKKKLLAAADDD",
+    "KKKLLLAADDDD",
+    "KKKIIIIIDJJD",
+    "KKKCIBIIDJJD",
+    "KCCCCBBBJJJD",
+    "KCCCCBBBBJJJ",
+    "KKCCCBBBBBJJ"
+   ],
+   "solution": [
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ]
+   ],
+   "techniquesUsed": [
+    "Squeeze",
+    "Star rules out",
+    "Would block",
+    "Confined region",
+    "Last cells in region",
+    "Last cell in region",
+    "Last cells in row",
+    "Last cell in row",
+    "Last cells in column",
+    "Last cell in column"
+   ]
+  },
+  {
+   "id": "starbattle12-triple-expert-35",
+   "regions": [
+    "GGGJJJJIIIII",
+    "GGJJJAAIIIII",
+    "GGJJJDAAAIIA",
+    "GGJJDDAAAAIA",
+    "GGJDDDKAKAAA",
+    "GDDDDDKKKLLL",
+    "EEHHHKKKFLLL",
+    "EEEHHKFFFLLL",
+    "EECHHKFFFFBL",
+    "EECCHKKFFFBL",
+    "ECCCCKBBBFBB",
+    "ECCCCKKBBBBB"
+   ],
+   "solution": [
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ]
+   ],
+   "techniquesUsed": [
+    "Squeeze",
+    "Star rules out",
+    "Would block",
+    "Confined region",
+    "Last cells in row",
+    "Last cell in row",
+    "Last cell in region",
+    "Last cells in region",
+    "Last cells in column",
+    "Last cell in column"
+   ]
+  },
+  {
+   "id": "starbattle12-triple-expert-36",
+   "regions": [
+    "IIIBBBKKKKFF",
+    "IIIBBBKKKKFF",
+    "IJJJJBKKKKFF",
+    "IJJJHBKKKFFF",
+    "IJHHHHHHHAFF",
+    "IIHHHHAAAAAA",
+    "IIHLLAAAACCC",
+    "IIELLLCCCCCC",
+    "IEELLLGCCCCC",
+    "EEELLGGGDDDC",
+    "EEELLGGGDDDD",
+    "EEEGGGGGGGDD"
+   ],
+   "solution": [
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ]
+   ],
+   "techniquesUsed": [
+    "Squeeze",
+    "Star rules out",
+    "Would block",
+    "Last cell in column",
+    "Confined region",
+    "Row inside one region",
+    "Last cell in row",
+    "Last cells in row",
+    "Last cells in region",
+    "Last cell in region"
+   ]
+  },
+  {
+   "id": "starbattle12-triple-expert-37",
+   "regions": [
+    "IIDDKKKKKKKK",
+    "IDDDDDGKHHHH",
+    "IIDIDDGGHHHH",
+    "IIIIDDGGHHHH",
+    "AAGGGGGGHEEE",
+    "AAAAGGGCHEEE",
+    "AAALLLLCHECE",
+    "JALLLLLCCCCE",
+    "JALLLLCCCCBB",
+    "JJJLFFCCBBBB",
+    "JJJJFFFFFBBB",
+    "JJJJJFFFFBBB"
+   ],
+   "solution": [
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ]
+   ],
+   "techniquesUsed": [
+    "Squeeze",
+    "Would block",
+    "Star rules out",
+    "Confined region",
+    "Last cell in row",
+    "Last cell in region",
+    "Last cells in region",
+    "Last cell in column",
+    "Last cells in row",
+    "Last cells in column"
+   ]
+  },
+  {
+   "id": "starbattle12-triple-expert-38",
+   "regions": [
+    "FFFFEEEEEEEE",
+    "FFFBEEJJHEEE",
+    "FFBBBBJJHHHE",
+    "KFBBBBJJHHHH",
+    "KKKBJJJGGGGH",
+    "DKKKJGGGGGHH",
+    "DDKKKCGGLLHH",
+    "DDIKCCGCCLLL",
+    "DIICCCCCCLLL",
+    "DDICCCCLLLLA",
+    "DDIIIICCAAAA",
+    "DIIAAAAAAAAA"
+   ],
+   "solution": [
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ]
+   ],
+   "techniquesUsed": [
+    "Would block",
+    "Squeeze",
+    "Star rules out",
+    "Confined region",
+    "Last cells in region",
+    "Last cell in region",
+    "Last cell in row",
+    "Last cell in column",
+    "Last cells in row",
+    "Last cells in column"
+   ]
+  },
+  {
+   "id": "starbattle12-triple-expert-39",
+   "regions": [
+    "HHHHHHHHCCCC",
+    "DDDDDDCCCCCC",
+    "DDDDDDCLLLGG",
+    "DKKDDLLLLLGG",
+    "KKKKKKLLLLGG",
+    "KKKEEEELLGGG",
+    "EKEEEEEJAAAA",
+    "EEEEIEJJJAAA",
+    "BBIIIJJAAAAA",
+    "BBIIIJJJAAFF",
+    "BBBIIIAAAFFF",
+    "BBBBIIAFFFFF"
+   ],
+   "solution": [
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ]
+   ],
+   "techniquesUsed": [
+    "Squeeze",
+    "Star rules out",
+    "Confined region",
+    "Would block",
+    "Row inside one region",
+    "Last cell in row",
+    "Last cell in region",
+    "Last cell in column",
+    "Last cells in column",
+    "Last cells in row"
+   ]
+  },
+  {
+   "id": "starbattle12-triple-expert-40",
+   "regions": [
+    "AACCCCCCJJJJ",
+    "GAAFCCCJJJJJ",
+    "GAAFCCJJJJJJ",
+    "GAFFFLLLLLLL",
+    "GAFFFFLDDIII",
+    "GFFFFDDDDIII",
+    "GHEEDDDDIIII",
+    "GHEEEDDKKKKI",
+    "GHEEEKKKKKII",
+    "GHEHHHHKKKII",
+    "GHHHHBBBKBBB",
+    "GHHHHHBBBBBB"
+   ],
+   "solution": [
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ]
+   ],
+   "techniquesUsed": [
+    "Squeeze",
+    "Confined region",
+    "Star rules out",
+    "Would block",
+    "Last cell in region",
+    "Last cell in row",
+    "Last cell in column",
+    "Last cells in region",
+    "Last cells in row",
+    "Last cells in column"
+   ]
+  },
+  {
+   "id": "starbattle12-triple-expert-41",
+   "regions": [
+    "HHIIIIIIICCF",
+    "HHIIIICCCCCF",
+    "HHIIICCCCCFF",
+    "HHIIJJJJJJFF",
+    "EHHBBJJGGFFF",
+    "EEHBBBJGGGFF",
+    "EBBBBBGGAGFF",
+    "EEEBDDGGAAKF",
+    "EEEEDDLLAAKK",
+    "EEEDDDLLAAKK",
+    "LLDDDDLLAAKK",
+    "LLLLLLLLAKKK"
+   ],
+   "solution": [
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ]
+   ],
+   "techniquesUsed": [
+    "Squeeze",
+    "Would block",
+    "Star rules out",
+    "Last cells in region",
+    "Last cell in region",
+    "Last cell in row",
+    "Confined region",
+    "Last cells in column",
+    "Last cell in column",
+    "Last cells in row"
+   ]
+  },
+  {
+   "id": "starbattle12-triple-expert-42",
+   "regions": [
+    "DDDDDCCCAAAA",
+    "EDDDDCCCCAAA",
+    "EEDDDCCCCAAA",
+    "HEEDEGJJJJAA",
+    "HEEEEGJJJIBB",
+    "HEEEGGGJJIBB",
+    "HFFFGGGIIIIB",
+    "HHFFFGGGIIIB",
+    "HHFFLLGGIBBB",
+    "HHFFLLLLBBBB",
+    "HHFFLLLLBBKK",
+    "HHFFKKKKKKKK"
+   ],
+   "solution": [
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ]
+   ],
+   "techniquesUsed": [
+    "Squeeze",
+    "Would block",
+    "Star rules out",
+    "Last cells in region",
+    "Last cell in region",
+    "Last cell in column",
+    "Last cell in row",
+    "Row inside one region",
+    "Last cells in column",
+    "Last cells in row"
+   ]
+  },
+  {
+   "id": "starbattle12-triple-expert-43",
+   "regions": [
+    "AAIIIIIJJJJJ",
+    "AAIIIIIJJJJJ",
+    "AAAIFFIJJJJJ",
+    "AFFFFFFKKKKB",
+    "AAFFFFHKKKKB",
+    "AALFFFHHKKKB",
+    "LLLLEHHHHBBB",
+    "LLLEEHHCHBBB",
+    "GGLLEEHCDDDB",
+    "GGGLEECCDDDB",
+    "GGGGEECCCDDD",
+    "GGGGECCCCCDD"
+   ],
+   "solution": [
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ]
+   ],
+   "techniquesUsed": [
+    "Squeeze",
+    "Would block",
+    "Star rules out",
+    "Confined region",
+    "Last cell in column",
+    "Last cell in region",
+    "Last cell in row",
+    "Last cells in region",
+    "Last cells in column",
+    "Last cells in row"
+   ]
+  },
+  {
+   "id": "starbattle12-triple-expert-44",
+   "regions": [
+    "LLLIIKKAAAAA",
+    "LLIIIIKAAAAA",
+    "LLIIKKKKAGGG",
+    "LLIJKKKEAGGG",
+    "LJJJJEEEGGGG",
+    "LJJJJJJEBBGG",
+    "LJJJDDEEEBBB",
+    "LCJJDDEEEBBB",
+    "CCJDDDEEEHBB",
+    "CCCDDDFFFHHH",
+    "CCCCFFFFFHHH",
+    "CCFFFFFHHHHH"
+   ],
+   "solution": [
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ]
+   ],
+   "techniquesUsed": [
+    "Squeeze",
+    "Would block",
+    "Star rules out",
+    "Confined region",
+    "Last cells in row",
+    "Last cell in row",
+    "Last cell in region",
+    "Last cells in region",
+    "Last cell in column",
+    "Last cells in column"
+   ]
+  },
+  {
+   "id": "starbattle12-triple-expert-45",
+   "regions": [
+    "GGGGGGGGGEEE",
+    "GJGGGGGAAFEE",
+    "GJJJJJAAFFEE",
+    "GLJJJLAAFFFE",
+    "LLLLLLAAFFFE",
+    "CIIILLAABFFE",
+    "CIIIIIBABFKE",
+    "CCCCIIBBBKKH",
+    "DCCCIBBBKKHH",
+    "DDCCCBBKKKHH",
+    "DDDDCKKKKHHH",
+    "DDDDCKKKHHHH"
+   ],
+   "solution": [
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ]
+   ],
+   "techniquesUsed": [
+    "Squeeze",
+    "Would block",
+    "Star rules out",
+    "Confined region",
+    "Last cells in row",
+    "Last cell in row",
+    "Row inside one region",
+    "Last cell in column",
+    "Last cell in region",
+    "Last cells in column"
+   ]
+  },
+  {
+   "id": "starbattle12-triple-expert-46",
+   "regions": [
+    "FFAAAAGGGEDD",
+    "FFAAAGGGGEED",
+    "FFFAGGGKEEED",
+    "FFAAGKKKEEED",
+    "FFAGGKKKCEED",
+    "LLAAKKKKCEED",
+    "LLLLCCCCCCCC",
+    "LLLJCJJJCCCC",
+    "JJLJJJHJCCCC",
+    "IJJJJHHHBBBB",
+    "IIIIIHHHHBBB",
+    "IIIIIHHHHBBB"
+   ],
+   "solution": [
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ]
+   ],
+   "techniquesUsed": [
+    "Squeeze",
+    "Would block",
+    "Confined region",
+    "Star rules out",
+    "Column inside one region",
+    "Last cells in row",
+    "Last cell in row",
+    "Last cell in region",
+    "Last cell in column",
+    "Last cells in column"
+   ]
+  },
+  {
+   "id": "starbattle12-triple-expert-47",
+   "regions": [
+    "HHHHHHHDDGGG",
+    "LLHHHHDDDDGG",
+    "LAAAAHDDDDGG",
+    "LAAAAADDDGGG",
+    "LLAAKKKKKGGB",
+    "LAAKKKJJKFFB",
+    "LCCIKIJJJFBB",
+    "LCIIIIJJJFBB",
+    "CCCIIIJJJFBB",
+    "ECCCCIJFFFBB",
+    "EEEEEEJJJFBB",
+    "EEEEEEEJFFBB"
+   ],
+   "solution": [
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ]
+   ],
+   "techniquesUsed": [
+    "Would block",
+    "Squeeze",
+    "Confined region",
+    "Star rules out",
+    "Last cell in column",
+    "Last cells in row",
+    "Last cell in row",
+    "Last cell in region",
+    "Last cells in column",
+    "Last cells in region"
+   ]
+  },
+  {
+   "id": "starbattle12-triple-expert-48",
+   "regions": [
+    "AAAILLLJJJKK",
+    "AAAILLLLJJKK",
+    "AIIILHLLJJKK",
+    "AAIIIHHLHJKK",
+    "AAAAHHHHHJKK",
+    "AFFFDHHHDJJK",
+    "FFFFDDDDDBBB",
+    "FFFGGDDBBBCC",
+    "EFFGGDDDBBCC",
+    "EEEEGDDDBBCC",
+    "EEEEGGGDBBCC",
+    "EEEEGGGDBCCC"
+   ],
+   "solution": [
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ]
+   ],
+   "techniquesUsed": [
+    "Squeeze",
+    "Would block",
+    "Star rules out",
+    "Last cell in region",
+    "Confined region",
+    "Last cells in region",
+    "Last cell in column",
+    "Last cell in row",
+    "Last cells in row",
+    "Last cells in column"
+   ]
+  },
+  {
+   "id": "starbattle12-triple-expert-49",
+   "regions": [
+    "AAAACIIIIIII",
+    "AAACCLLIIIFF",
+    "AAEECLLLLFFF",
+    "AAEECLLCLFFF",
+    "ADEECCCCLFFF",
+    "DDEEECCCLFFF",
+    "DDDGGKKKHHHF",
+    "BDGGKKKKHHHH",
+    "BDGGGGKKHHHH",
+    "BDBGGGKJJJHH",
+    "BBBGGBJJJJJJ",
+    "BBBBBBBJJJJJ"
+   ],
+   "solution": [
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ]
+   ],
+   "techniquesUsed": [
+    "Squeeze",
+    "Star rules out",
+    "Would block",
+    "Last cell in region",
+    "Confined region",
+    "Last cell in column",
+    "Last cells in column",
+    "Last cells in row",
+    "Last cell in row",
+    "Last cells in region"
+   ]
+  },
+  {
+   "id": "starbattle12-triple-expert-50",
+   "regions": [
+    "DIIIBBBBKKJJ",
+    "DDIBBBBKKKKJ",
+    "DDIBBBBKKJJJ",
+    "DIIEEEKKKJJJ",
+    "DDIEEEEJJJJJ",
+    "DIIEAAAAAAAA",
+    "DIIEEAGCFFFF",
+    "LIIIIGGCCCFF",
+    "LIHHGGGCCCFF",
+    "LLHHHHGCCCFF",
+    "LLHLHHHCCCFF",
+    "LLLLLLLCCCFF"
+   ],
+   "solution": [
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     7,
+     9,
+     11
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     6,
+     8,
+     10
+    ]
+   ],
+   "techniquesUsed": [
+    "Squeeze",
+    "Star rules out",
+    "Would block",
+    "Confined region",
+    "Last cell in region",
+    "Last cells in region",
+    "Last cell in row",
+    "Last cell in column",
+    "Last cells in column",
+    "Last cells in row"
+   ]
   }
  ]
 }

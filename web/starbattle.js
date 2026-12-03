@@ -18,6 +18,7 @@ const PACKS = {
   expert: await loadPack("starbattle8-expert.json"),
   double: await loadPack("starbattle10-double-expert.json"),
   triple: await loadPack("starbattle12-triple-expert.json"), // 12×12, 3 stars (Colin, 10/22)
+  "triple-expert": await loadPack("starbattle12-triple-whatif.json"), // 12×12, 3 stars, needs What if (Colin 12/2)
 };
 const MORE = ["", "", " Double", " Triple"]; // the name a 2- or 3-star pack shows after its size
 const query = new URLSearchParams(location.search);

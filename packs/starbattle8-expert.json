@@ -339,6 +339,3055 @@
     "Star rules out",
     "Last cell in row"
    ]
+  },
+  {
+   "id": "starbattle8-expert-11",
+   "regions": [
+    "CCBBAAAA",
+    "CCBBBAAE",
+    "CCCCBBAE",
+    "DDCCHHAE",
+    "DFGCHHAE",
+    "DFGHHEEE",
+    "FFGGHEEH",
+    "FGGHHHHH"
+   ],
+   "solution": [
+    6,
+    4,
+    2,
+    0,
+    7,
+    1,
+    3,
+    5
+   ],
+   "techniquesUsed": [
+    "Would block",
+    "2 regions, 2 columns",
+    "Row inside one region",
+    "Confined region",
+    "What if",
+    "Column inside one region",
+    "Last cell in row",
+    "Star rules out",
+    "Last cell in column"
+   ]
+  },
+  {
+   "id": "starbattle8-expert-12",
+   "regions": [
+    "DAAAABBB",
+    "DAADCBBB",
+    "DDDDCCBB",
+    "DCCCCBBB",
+    "DDCGCCEB",
+    "DFGGEEEE",
+    "FFHGGEGE",
+    "FFHHGGGE"
+   ],
+   "solution": [
+    3,
+    7,
+    5,
+    0,
+    6,
+    1,
+    4,
+    2
+   ],
+   "techniquesUsed": [
+    "Would block",
+    "4 regions, 4 rows",
+    "2 columns, 2 regions",
+    "What if",
+    "Confined region",
+    "Last cell in column",
+    "Star rules out",
+    "Last cell in row"
+   ]
+  },
+  {
+   "id": "starbattle8-expert-13",
+   "regions": [
+    "AAAAAABB",
+    "ECAAAAAB",
+    "ECCCCCAB",
+    "ECCCDDBB",
+    "EECDDFBF",
+    "GECCDFFF",
+    "GEEEDDHF",
+    "GGGGDDHH"
+   ],
+   "solution": [
+    3,
+    7,
+    2,
+    4,
+    1,
+    5,
+    0,
+    6
+   ],
+   "techniquesUsed": [
+    "Would block",
+    "2 regions, 2 columns",
+    "Confined region",
+    "What if",
+    "2 regions, 2 rows",
+    "Last cell in column",
+    "Star rules out",
+    "Last cell in row",
+    "Last cell in region"
+   ]
+  },
+  {
+   "id": "starbattle8-expert-14",
+   "regions": [
+    "BBBAACCC",
+    "BAAACCCC",
+    "BDACCCEC",
+    "DDAAFEEC",
+    "DFFFFEEE",
+    "DFFFEEGG",
+    "DHFFEEEG",
+    "HHHFFGGG"
+   ],
+   "solution": [
+    4,
+    0,
+    5,
+    1,
+    6,
+    3,
+    7,
+    2
+   ],
+   "techniquesUsed": [
+    "Would block",
+    "3 regions, 3 columns",
+    "2 regions, 2 columns",
+    "What if",
+    "Last cell in column",
+    "Star rules out",
+    "2 regions, 2 rows",
+    "Confined region",
+    "Last cell in row"
+   ]
+  },
+  {
+   "id": "starbattle8-expert-15",
+   "regions": [
+    "AADDBBBB",
+    "AHHDDBBB",
+    "AAHDDCCC",
+    "GHHHDDEE",
+    "GHHFFEEE",
+    "GGHFEEFE",
+    "GHHFFEFE",
+    "GHHHFFFE"
+   ],
+   "solution": [
+    1,
+    5,
+    7,
+    4,
+    6,
+    3,
+    0,
+    2
+   ],
+   "techniquesUsed": [
+    "Confined region",
+    "Would block",
+    "2 regions, 2 rows",
+    "Column inside one region",
+    "What if",
+    "Last cell in row",
+    "Star rules out",
+    "Last cell in column"
+   ]
+  },
+  {
+   "id": "starbattle8-expert-16",
+   "regions": [
+    "DDAAAABB",
+    "DDDACCBC",
+    "DDDACCCC",
+    "DEEEEEEG",
+    "FEEEGGEG",
+    "FFEEEGGG",
+    "FHHHHGHG",
+    "FHHHHHHG"
+   ],
+   "solution": [
+    2,
+    6,
+    4,
+    0,
+    3,
+    1,
+    7,
+    5
+   ],
+   "techniquesUsed": [
+    "Would block",
+    "3 regions, 3 rows",
+    "Last cell in region",
+    "Star rules out",
+    "Confined region",
+    "What if",
+    "Last cell in row"
+   ]
+  },
+  {
+   "id": "starbattle8-expert-17",
+   "regions": [
+    "AAAAABBB",
+    "CCCCAABD",
+    "CAAAAABD",
+    "CEEAEFDD",
+    "CCEEEFDH",
+    "CCGGEFFH",
+    "CCGGEFHH",
+    "GGGGHHHH"
+   ],
+   "solution": [
+    1,
+    6,
+    0,
+    7,
+    3,
+    5,
+    2,
+    4
+   ],
+   "techniquesUsed": [
+    "Would block",
+    "3 regions, 3 columns",
+    "Last cell in region",
+    "Star rules out",
+    "What if",
+    "Column inside one region",
+    "Confined region",
+    "Last cell in row",
+    "Last cell in column"
+   ]
+  },
+  {
+   "id": "starbattle8-expert-18",
+   "regions": [
+    "CAAAABBB",
+    "CCEEAAAB",
+    "GCEEEDDD",
+    "GCEFEEDD",
+    "GFEFFFFD",
+    "GFFFFHFD",
+    "GFFHHHHH",
+    "GGGGHHHH"
+   ],
+   "solution": [
+    3,
+    7,
+    1,
+    6,
+    2,
+    4,
+    0,
+    5
+   ],
+   "techniquesUsed": [
+    "Would block",
+    "2 regions, 2 rows",
+    "Confined region",
+    "Column inside one region",
+    "What if",
+    "2 regions, 2 columns",
+    "Last cell in column",
+    "Star rules out",
+    "Last cell in row",
+    "Last cell in region"
+   ]
+  },
+  {
+   "id": "starbattle8-expert-19",
+   "regions": [
+    "AAAAAADD",
+    "AABBBAAD",
+    "BBBCCCDD",
+    "BEEEEDDF",
+    "BBEEEGDF",
+    "HHHEEGGF",
+    "HEEEGGGG",
+    "HHEGGGGG"
+   ],
+   "solution": [
+    0,
+    2,
+    4,
+    6,
+    3,
+    7,
+    5,
+    1
+   ],
+   "techniquesUsed": [
+    "Confined region",
+    "Would block",
+    "What if",
+    "3 regions, 3 columns",
+    "2 regions, 2 columns",
+    "3 regions, 3 rows",
+    "Last cell in column",
+    "Star rules out",
+    "Last cell in row"
+   ]
+  },
+  {
+   "id": "starbattle8-expert-20",
+   "regions": [
+    "AAAAAABF",
+    "DDAAABBF",
+    "DAACCCBF",
+    "DAACECFF",
+    "GGAEECFH",
+    "GGGEHCFH",
+    "GGEEHHHH",
+    "GGGGGGHH"
+   ],
+   "solution": [
+    2,
+    5,
+    3,
+    0,
+    4,
+    6,
+    1,
+    7
+   ],
+   "techniquesUsed": [
+    "Would block",
+    "What if",
+    "4 regions, 4 rows",
+    "Confined region",
+    "Last cell in region",
+    "Star rules out",
+    "Row inside one region",
+    "Column inside one region",
+    "Last cell in row",
+    "Last cell in column"
+   ]
+  },
+  {
+   "id": "starbattle8-expert-21",
+   "regions": [
+    "CCBBAAAA",
+    "CCCBBDDA",
+    "CFFEEEDD",
+    "FFFEEEDD",
+    "FFEEGEEE",
+    "HFFFGEGG",
+    "HFFFGGGG",
+    "HHFGGGGG"
+   ],
+   "solution": [
+    6,
+    3,
+    0,
+    7,
+    5,
+    2,
+    4,
+    1
+   ],
+   "techniquesUsed": [
+    "Would block",
+    "2 regions, 2 rows",
+    "Last cell in region",
+    "Star rules out",
+    "Confined region",
+    "Row inside one region",
+    "What if",
+    "Last cell in row",
+    "Last cell in column"
+   ]
+  },
+  {
+   "id": "starbattle8-expert-22",
+   "regions": [
+    "CAAAAABB",
+    "CACAAAAB",
+    "CCCCAADB",
+    "CCCEADDB",
+    "CCEEEDBB",
+    "CFFGHDDB",
+    "FFGGHHHH",
+    "FHHHHHHH"
+   ],
+   "solution": [
+    2,
+    7,
+    0,
+    6,
+    4,
+    1,
+    3,
+    5
+   ],
+   "techniquesUsed": [
+    "Would block",
+    "Confined region",
+    "2 regions, 2 rows",
+    "What if",
+    "2 columns, 2 regions",
+    "Last cell in column",
+    "Star rules out",
+    "Last cell in row"
+   ]
+  },
+  {
+   "id": "starbattle8-expert-23",
+   "regions": [
+    "CCBBBBAA",
+    "CBBBEBFA",
+    "CCDEEFFA",
+    "CDDEEFFF",
+    "DDEEEFHF",
+    "DDEHHHHF",
+    "GGEEHHFF",
+    "GEEEHHHH"
+   ],
+   "solution": [
+    6,
+    3,
+    0,
+    2,
+    4,
+    7,
+    1,
+    5
+   ],
+   "techniquesUsed": [
+    "Would block",
+    "2 regions, 2 columns",
+    "Confined region",
+    "4 regions, 4 rows",
+    "What if",
+    "Last cell in column",
+    "Star rules out",
+    "Last cell in row",
+    "Last cell in region"
+   ]
+  },
+  {
+   "id": "starbattle8-expert-24",
+   "regions": [
+    "BCCCAAAA",
+    "BBCCADDA",
+    "ECCDDDFA",
+    "ECDDDFFF",
+    "EEEDDDDF",
+    "EGGGGGGF",
+    "HHGHGGHH",
+    "HHHHHHHH"
+   ],
+   "solution": [
+    6,
+    0,
+    2,
+    4,
+    1,
+    7,
+    5,
+    3
+   ],
+   "techniquesUsed": [
+    "Row inside one region",
+    "Would block",
+    "What if",
+    "3 regions, 3 rows",
+    "Confined region",
+    "Last cell in row",
+    "Star rules out",
+    "2 regions, 2 columns",
+    "Last cell in column"
+   ]
+  },
+  {
+   "id": "starbattle8-expert-25",
+   "regions": [
+    "BBBBCCAA",
+    "BCCBBCCA",
+    "BBCCCCCA",
+    "BBDCCCGE",
+    "HHDDDDGE",
+    "HDDFFGGE",
+    "HDHHFGEE",
+    "HHHHFFEE"
+   ],
+   "solution": [
+    6,
+    0,
+    4,
+    2,
+    7,
+    3,
+    5,
+    1
+   ],
+   "techniquesUsed": [
+    "Would block",
+    "3 rows, 3 regions",
+    "2 regions, 2 columns",
+    "Confined region",
+    "What if",
+    "2 rows, 2 regions",
+    "Last cell in column",
+    "Star rules out",
+    "Last cell in row"
+   ]
+  },
+  {
+   "id": "starbattle8-expert-26",
+   "regions": [
+    "AAAAACCC",
+    "ABBBBBCC",
+    "ADDDGGCE",
+    "ADDDGEEE",
+    "DDFDGEGE",
+    "DDFGGEGE",
+    "FFFHGGGE",
+    "FFHHEEEE"
+   ],
+   "solution": [
+    0,
+    4,
+    6,
+    1,
+    7,
+    2,
+    5,
+    3
+   ],
+   "techniquesUsed": [
+    "Confined region",
+    "Would block",
+    "What if",
+    "3 regions, 3 rows",
+    "Last cell in column",
+    "Star rules out",
+    "Last cell in row",
+    "Last cell in region"
+   ]
+  },
+  {
+   "id": "starbattle8-expert-27",
+   "regions": [
+    "AAACCBBD",
+    "EEACCCBD",
+    "EEAFCCBD",
+    "EEEFCCGD",
+    "EHFFFCGG",
+    "HHFGFGGG",
+    "HHHGGGGG",
+    "HHHHHHGG"
+   ],
+   "solution": [
+    1,
+    6,
+    4,
+    7,
+    0,
+    2,
+    5,
+    3
+   ],
+   "techniquesUsed": [
+    "Confined region",
+    "Would block",
+    "2 rows, 2 regions",
+    "Row inside one region",
+    "What if",
+    "Last cell in row",
+    "Star rules out",
+    "Last cell in region",
+    "Last cell in column"
+   ]
+  },
+  {
+   "id": "starbattle8-expert-28",
+   "regions": [
+    "BBBDDAAA",
+    "BEEEDCCA",
+    "BEEDDCCC",
+    "BEFFDDDG",
+    "EEFFFDGG",
+    "EEEFFDGG",
+    "HFFFHHHG",
+    "HHHHHGGG"
+   ],
+   "solution": [
+    5,
+    0,
+    6,
+    4,
+    1,
+    3,
+    7,
+    2
+   ],
+   "techniquesUsed": [
+    "Would block",
+    "3 regions, 3 columns",
+    "4 regions, 4 rows",
+    "What if",
+    "Confined region",
+    "Last cell in column",
+    "Star rules out",
+    "Last cell in row"
+   ]
+  },
+  {
+   "id": "starbattle8-expert-29",
+   "regions": [
+    "AAAAAABB",
+    "AACAAAAB",
+    "EECAADBB",
+    "ECCCDDFB",
+    "EEECCFFF",
+    "EGECCFFF",
+    "EGCCCFFH",
+    "GGGFFFHH"
+   ],
+   "solution": [
+    3,
+    7,
+    2,
+    4,
+    0,
+    5,
+    1,
+    6
+   ],
+   "techniquesUsed": [
+    "Would block",
+    "2 regions, 2 columns",
+    "3 regions, 3 rows",
+    "What if",
+    "2 rows, 2 regions",
+    "Last cell in row",
+    "Star rules out",
+    "Last cell in column"
+   ]
+  },
+  {
+   "id": "starbattle8-expert-30",
+   "regions": [
+    "ACCCCCCB",
+    "AACBBBBB",
+    "DDCCEEFB",
+    "DDEEEEFB",
+    "DHGEGEFF",
+    "HHGGGEEF",
+    "HGGGGGGF",
+    "HHHHFFFF"
+   ],
+   "solution": [
+    0,
+    6,
+    3,
+    1,
+    5,
+    7,
+    4,
+    2
+   ],
+   "techniquesUsed": [
+    "Would block",
+    "2 regions, 2 columns",
+    "Confined region",
+    "3 regions, 3 rows",
+    "What if",
+    "2 columns, 2 regions",
+    "Last cell in row",
+    "Star rules out",
+    "Last cell in column"
+   ]
+  },
+  {
+   "id": "starbattle8-expert-31",
+   "regions": [
+    "AACBBBBB",
+    "ACCGDDBD",
+    "ACCGEDDD",
+    "CCGGEEDD",
+    "CGGEEEEE",
+    "FGGEEHEE",
+    "FFGGEHEH",
+    "FFFHHHHH"
+   ],
+   "solution": [
+    1,
+    6,
+    2,
+    7,
+    4,
+    0,
+    3,
+    5
+   ],
+   "techniquesUsed": [
+    "Would block",
+    "3 regions, 3 columns",
+    "Confined region",
+    "What if",
+    "2 regions, 2 rows",
+    "Last cell in region",
+    "Star rules out",
+    "Last cell in column",
+    "Last cell in row"
+   ]
+  },
+  {
+   "id": "starbattle8-expert-32",
+   "regions": [
+    "AAAACCBB",
+    "AACACBBB",
+    "DCCCCBHB",
+    "DCECCBHH",
+    "DDEEBBGH",
+    "FFEGGBGH",
+    "FEEGGGGH",
+    "FEGGGHHH"
+   ],
+   "solution": [
+    2,
+    6,
+    4,
+    0,
+    3,
+    1,
+    5,
+    7
+   ],
+   "techniquesUsed": [
+    "Would block",
+    "2 regions, 2 columns",
+    "What if",
+    "Confined region",
+    "Last cell in row",
+    "Star rules out",
+    "Last cell in column"
+   ]
+  },
+  {
+   "id": "starbattle8-expert-33",
+   "regions": [
+    "BBBBBAAA",
+    "DDBBBCCC",
+    "DBBEBBCF",
+    "DDBEEFFF",
+    "HEEEEFFF",
+    "HHHEFFFG",
+    "HEEEEGGG",
+    "HHHHHGGG"
+   ],
+   "solution": [
+    5,
+    3,
+    6,
+    0,
+    2,
+    4,
+    7,
+    1
+   ],
+   "techniquesUsed": [
+    "Confined region",
+    "Would block",
+    "3 regions, 3 rows",
+    "3 regions, 3 columns",
+    "Last cell in region",
+    "Star rules out",
+    "What if",
+    "Last cell in row",
+    "Last cell in column"
+   ]
+  },
+  {
+   "id": "starbattle8-expert-34",
+   "regions": [
+    "BAAAAAAA",
+    "BCCACCAA",
+    "BBCCCEEE",
+    "DBDFCCCE",
+    "DDDFFFEE",
+    "DFFFGFEE",
+    "HFFFGFGE",
+    "HHFFGGGG"
+   ],
+   "solution": [
+    5,
+    0,
+    4,
+    2,
+    7,
+    3,
+    6,
+    1
+   ],
+   "techniquesUsed": [
+    "Would block",
+    "2 regions, 2 columns",
+    "Confined region",
+    "What if",
+    "Row inside one region",
+    "2 regions, 2 rows",
+    "Last cell in column",
+    "Star rules out",
+    "Last cell in row"
+   ]
+  },
+  {
+   "id": "starbattle8-expert-35",
+   "regions": [
+    "CCCCAAAA",
+    "CCBBAAEA",
+    "CCBBAAEA",
+    "DDDBBEEA",
+    "BBBBEEFF",
+    "BBGGGEEF",
+    "HGGGGFFF",
+    "HHGGFFFF"
+   ],
+   "solution": [
+    6,
+    3,
+    0,
+    2,
+    5,
+    7,
+    4,
+    1
+   ],
+   "techniquesUsed": [
+    "Confined region",
+    "Would block",
+    "3 columns, 3 regions",
+    "Column inside one region",
+    "What if",
+    "3 regions, 3 rows",
+    "Last cell in region",
+    "Star rules out",
+    "Last cell in column",
+    "Last cell in row"
+   ]
+  },
+  {
+   "id": "starbattle8-expert-36",
+   "regions": [
+    "AAABBBBB",
+    "ACBBFFDB",
+    "ACBBBFDB",
+    "CCEEBFDD",
+    "CEEEEFFD",
+    "EEGHHHFD",
+    "EGGHGHFD",
+    "EGGGGHFD"
+   ],
+   "solution": [
+    0,
+    3,
+    1,
+    7,
+    4,
+    6,
+    2,
+    5
+   ],
+   "techniquesUsed": [
+    "Would block",
+    "What if",
+    "2 regions, 2 columns",
+    "2 rows, 2 regions",
+    "Confined region",
+    "Row inside one region",
+    "Last cell in row",
+    "Star rules out",
+    "Last cell in column"
+   ]
+  },
+  {
+   "id": "starbattle8-expert-37",
+   "regions": [
+    "EEBBBAAA",
+    "EEEBBCCA",
+    "EEEEBBCD",
+    "EDDDDDCD",
+    "EFFFFDDD",
+    "HHFGGGGD",
+    "HHFHHHGG",
+    "HHHHHGGG"
+   ],
+   "solution": [
+    5,
+    3,
+    6,
+    4,
+    0,
+    2,
+    7,
+    1
+   ],
+   "techniquesUsed": [
+    "Would block",
+    "What if",
+    "Confined region",
+    "Last cell in column",
+    "Star rules out",
+    "Column inside one region",
+    "2 regions, 2 rows",
+    "Last cell in row"
+   ]
+  },
+  {
+   "id": "starbattle8-expert-38",
+   "regions": [
+    "AAAAAAAB",
+    "AAADDDAB",
+    "EAACCDDB",
+    "EECCDDDB",
+    "EEEFDBBB",
+    "GGFFDDBB",
+    "GGGGHHHB",
+    "HHHHHBBB"
+   ],
+   "solution": [
+    5,
+    7,
+    4,
+    6,
+    1,
+    3,
+    0,
+    2
+   ],
+   "techniquesUsed": [
+    "Column inside one region",
+    "Would block",
+    "What if",
+    "Row inside one region",
+    "Confined region",
+    "2 regions, 2 columns",
+    "Last cell in column",
+    "Star rules out",
+    "Last cell in row"
+   ]
+  },
+  {
+   "id": "starbattle8-expert-39",
+   "regions": [
+    "AAAAABBB",
+    "AAAADDDB",
+    "ACCADDBB",
+    "CCDDDBBE",
+    "CCDDFFEE",
+    "CCDGFFHE",
+    "CCGGGHHE",
+    "CGGGHHHE"
+   ],
+   "solution": [
+    0,
+    7,
+    1,
+    3,
+    6,
+    4,
+    2,
+    5
+   ],
+   "techniquesUsed": [
+    "4 regions, 4 columns",
+    "2 rows, 2 regions",
+    "Row inside one region",
+    "Column inside one region",
+    "Would block",
+    "What if",
+    "2 regions, 2 rows",
+    "Last cell in row",
+    "Star rules out",
+    "Last cell in column",
+    "Last cell in region"
+   ]
+  },
+  {
+   "id": "starbattle8-expert-40",
+   "regions": [
+    "BBBBCAAA",
+    "BBDDCCEA",
+    "FBDDDCEE",
+    "FBFDDEEE",
+    "FFFGDDDE",
+    "HFGGDGGG",
+    "HFGGGGGG",
+    "HHHHHHHH"
+   ],
+   "solution": [
+    6,
+    0,
+    5,
+    3,
+    7,
+    1,
+    4,
+    2
+   ],
+   "techniquesUsed": [
+    "Row inside one region",
+    "Would block",
+    "3 regions, 3 rows",
+    "What if",
+    "Confined region",
+    "2 regions, 2 columns",
+    "Last cell in row",
+    "Star rules out",
+    "Last cell in column"
+   ]
+  },
+  {
+   "id": "starbattle8-expert-41",
+   "regions": [
+    "CCAAAABB",
+    "CCADAAAB",
+    "CAADDDDD",
+    "CEEEDFDH",
+    "EEEFDFDH",
+    "EEGFFFFH",
+    "EEGFFFFH",
+    "GGGFFFHH"
+   ],
+   "solution": [
+    3,
+    7,
+    0,
+    4,
+    1,
+    5,
+    2,
+    6
+   ],
+   "techniquesUsed": [
+    "Would block",
+    "2 regions, 2 columns",
+    "What if",
+    "3 regions, 3 rows",
+    "Confined region",
+    "Last cell in row",
+    "Star rules out",
+    "Last cell in column"
+   ]
+  },
+  {
+   "id": "starbattle8-expert-42",
+   "regions": [
+    "DDDBBAAA",
+    "DDBBBCCA",
+    "DBBGCCCA",
+    "DBGGGCCE",
+    "DHHHGEEE",
+    "DDHHGEEF",
+    "HDHGGEEF",
+    "HHHHEEFF"
+   ],
+   "solution": [
+    6,
+    2,
+    4,
+    0,
+    5,
+    7,
+    3,
+    1
+   ],
+   "techniquesUsed": [
+    "Would block",
+    "4 regions, 4 columns",
+    "What if",
+    "2 regions, 2 rows",
+    "2 regions, 2 columns",
+    "Last cell in region",
+    "Star rules out",
+    "Confined region",
+    "Last cell in column",
+    "Last cell in row"
+   ]
+  },
+  {
+   "id": "starbattle8-expert-43",
+   "regions": [
+    "BAAAACCC",
+    "BAEAAAAC",
+    "BBEACCCC",
+    "BBEADCCC",
+    "BEEFDDDD",
+    "EEFFDDDH",
+    "EEFGGGDH",
+    "EEGGHHHH"
+   ],
+   "solution": [
+    2,
+    0,
+    6,
+    4,
+    1,
+    3,
+    5,
+    7
+   ],
+   "techniquesUsed": [
+    "Would block",
+    "What if",
+    "Confined region",
+    "2 regions, 2 rows",
+    "Column inside one region",
+    "Last cell in column",
+    "Star rules out",
+    "Last cell in row"
+   ]
+  },
+  {
+   "id": "starbattle8-expert-44",
+   "regions": [
+    "CAAADBBB",
+    "CAAADDBD",
+    "CCAAADDD",
+    "CEEEDDDD",
+    "CCEEEFFD",
+    "CCEGGGFF",
+    "CCGGGGHF",
+    "CCGGGHHF"
+   ],
+   "solution": [
+    1,
+    6,
+    0,
+    4,
+    2,
+    7,
+    3,
+    5
+   ],
+   "techniquesUsed": [
+    "Column inside one region",
+    "Would block",
+    "3 regions, 3 columns",
+    "Confined region",
+    "What if",
+    "Last cell in region",
+    "Star rules out",
+    "Last cell in row",
+    "Last cell in column"
+   ]
+  },
+  {
+   "id": "starbattle8-expert-45",
+   "regions": [
+    "CCCBBAAA",
+    "CCBBBAAA",
+    "CCCCBBAA",
+    "FCCCBBDA",
+    "FCFFEEDD",
+    "FFFEEGDD",
+    "FFHHGGGD",
+    "FFFHHHGD"
+   ],
+   "solution": [
+    7,
+    2,
+    0,
+    6,
+    4,
+    1,
+    5,
+    3
+   ],
+   "techniquesUsed": [
+    "Would block",
+    "2 regions, 2 rows",
+    "3 regions, 3 rows",
+    "2 columns, 2 regions",
+    "3 regions, 3 columns",
+    "What if",
+    "Confined region",
+    "Last cell in row",
+    "Star rules out",
+    "Last cell in column"
+   ]
+  },
+  {
+   "id": "starbattle8-expert-46",
+   "regions": [
+    "BBBAAAAA",
+    "BBCACCAA",
+    "BBCCCDDA",
+    "BBBBEEDD",
+    "GBGGEDDD",
+    "GBGEEEFD",
+    "GGGEEHFD",
+    "GGGGHHFF"
+   ],
+   "solution": [
+    3,
+    0,
+    2,
+    7,
+    4,
+    6,
+    1,
+    5
+   ],
+   "techniquesUsed": [
+    "Would block",
+    "2 columns, 2 regions",
+    "Column inside one region",
+    "What if",
+    "4 regions, 4 rows",
+    "Last cell in column",
+    "Star rules out",
+    "Confined region",
+    "Last cell in row"
+   ]
+  },
+  {
+   "id": "starbattle8-expert-47",
+   "regions": [
+    "AAAABBBB",
+    "ACAADDBB",
+    "ACDADBBB",
+    "ACDDDBBE",
+    "CCCDEEEE",
+    "CDDDHEEF",
+    "CGGHHFFF",
+    "CGHHHHHH"
+   ],
+   "solution": [
+    0,
+    6,
+    1,
+    3,
+    5,
+    7,
+    2,
+    4
+   ],
+   "techniquesUsed": [
+    "Would block",
+    "3 regions, 3 rows",
+    "What if",
+    "Confined region",
+    "Last cell in region",
+    "Star rules out",
+    "Last cell in column",
+    "Last cell in row"
+   ]
+  },
+  {
+   "id": "starbattle8-expert-48",
+   "regions": [
+    "AAAAABBB",
+    "CCCCADDB",
+    "ECEEDDDD",
+    "EEEEEEDD",
+    "EEGEFFFD",
+    "GGGGFDDD",
+    "GGGHHHHH",
+    "GGGHHHHH"
+   ],
+   "solution": [
+    3,
+    7,
+    1,
+    6,
+    0,
+    4,
+    2,
+    5
+   ],
+   "techniquesUsed": [
+    "Would block",
+    "2 regions, 2 rows",
+    "Last cell in region",
+    "Star rules out",
+    "2 rows, 2 regions",
+    "2 regions, 2 columns",
+    "What if",
+    "Confined region",
+    "Last cell in row",
+    "Last cell in column"
+   ]
+  },
+  {
+   "id": "starbattle8-expert-49",
+   "regions": [
+    "AACDDBBB",
+    "AACDDDDB",
+    "ACCCDFHH",
+    "AEEFDFHH",
+    "AAEFFFHH",
+    "GAGFFFHH",
+    "GAGGGFFH",
+    "GGGGGHHH"
+   ],
+   "solution": [
+    0,
+    7,
+    1,
+    4,
+    2,
+    5,
+    3,
+    6
+   ],
+   "techniquesUsed": [
+    "Would block",
+    "3 rows, 3 regions",
+    "Last cell in row",
+    "Star rules out",
+    "Confined region",
+    "2 columns, 2 regions",
+    "What if",
+    "2 regions, 2 columns",
+    "Last cell in column"
+   ]
+  },
+  {
+   "id": "starbattle8-expert-50",
+   "regions": [
+    "ECCCAAAB",
+    "ECAAADBB",
+    "ECCCADDD",
+    "EECCFDDD",
+    "EEEEFFGD",
+    "EHHFFFGG",
+    "EEHHHFFG",
+    "EEHHHHHH"
+   ],
+   "solution": [
+    4,
+    6,
+    1,
+    5,
+    0,
+    3,
+    7,
+    2
+   ],
+   "techniquesUsed": [
+    "Column inside one region",
+    "Would block",
+    "4 regions, 4 rows",
+    "2 regions, 2 columns",
+    "Confined region",
+    "2 regions, 2 rows",
+    "What if",
+    "Last cell in row",
+    "Star rules out",
+    "Last cell in column"
+   ]
+  },
+  {
+   "id": "starbattle8-expert-51",
+   "regions": [
+    "AAABBBCC",
+    "AADBBBCC",
+    "AADBBBCG",
+    "HFDDECCG",
+    "HFDEEEEG",
+    "HFDEGGEG",
+    "HHDEEGGG",
+    "HEEEEGGG"
+   ],
+   "solution": [
+    2,
+    4,
+    6,
+    3,
+    5,
+    1,
+    7,
+    0
+   ],
+   "techniquesUsed": [
+    "Confined region",
+    "Last cell in region",
+    "Star rules out",
+    "Would block",
+    "What if",
+    "Last cell in column",
+    "Last cell in row"
+   ]
+  },
+  {
+   "id": "starbattle8-expert-52",
+   "regions": [
+    "BBBBAAAA",
+    "EEBBBBCC",
+    "EEEBDDDC",
+    "EDDDDDDC",
+    "EEEDDFFF",
+    "GEGDDDFF",
+    "GEGGFFFF",
+    "GGGGFHHH"
+   ],
+   "solution": [
+    4,
+    2,
+    7,
+    3,
+    1,
+    6,
+    0,
+    5
+   ],
+   "techniquesUsed": [
+    "Confined region",
+    "Would block",
+    "4 regions, 4 columns",
+    "What if",
+    "Last cell in row",
+    "Star rules out",
+    "Row inside one region",
+    "Last cell in column"
+   ]
+  },
+  {
+   "id": "starbattle8-expert-53",
+   "regions": [
+    "AAAAAABB",
+    "EEACCCBD",
+    "EEAECCBD",
+    "HEEECCDD",
+    "HEGGFFFF",
+    "HEGGGFFF",
+    "HGGHGGFF",
+    "HHHHHHHF"
+   ],
+   "solution": [
+    3,
+    6,
+    4,
+    7,
+    1,
+    5,
+    2,
+    0
+   ],
+   "techniquesUsed": [
+    "Would block",
+    "4 regions, 4 rows",
+    "Confined region",
+    "2 regions, 2 columns",
+    "Row inside one region",
+    "What if",
+    "Last cell in row",
+    "Star rules out",
+    "Last cell in column"
+   ]
+  },
+  {
+   "id": "starbattle8-expert-54",
+   "regions": [
+    "AAAABBBB",
+    "AAABBBCB",
+    "DDAABBCC",
+    "DAAAACCC",
+    "DDDDEEEC",
+    "FFDFGEEC",
+    "HFFFGECC",
+    "HHHFGEEE"
+   ],
+   "solution": [
+    3,
+    5,
+    7,
+    0,
+    6,
+    1,
+    4,
+    2
+   ],
+   "techniquesUsed": [
+    "Confined region",
+    "Would block",
+    "2 rows, 2 regions",
+    "Row inside one region",
+    "3 columns, 3 regions",
+    "What if",
+    "Last cell in region",
+    "Star rules out",
+    "Last cell in column",
+    "Last cell in row"
+   ]
+  },
+  {
+   "id": "starbattle8-expert-55",
+   "regions": [
+    "DDBBBBCA",
+    "DBBBBCCA",
+    "DBCCCCAA",
+    "DDCECCCC",
+    "DDGEEEEE",
+    "DDGEEFFE",
+    "DDGGEFFH",
+    "GGGGFFHH"
+   ],
+   "solution": [
+    7,
+    1,
+    4,
+    0,
+    3,
+    5,
+    2,
+    6
+   ],
+   "techniquesUsed": [
+    "Would block",
+    "2 regions, 2 columns",
+    "What if",
+    "4 regions, 4 rows",
+    "Column inside one region",
+    "Confined region",
+    "Last cell in column",
+    "Star rules out",
+    "Last cell in row",
+    "Last cell in region"
+   ]
+  },
+  {
+   "id": "starbattle8-expert-56",
+   "regions": [
+    "EBBBAACC",
+    "EBBBDAFC",
+    "EBDDDAFC",
+    "EBDFFFFF",
+    "EBEGGGGF",
+    "EEEGGGFF",
+    "GEGGGHHH",
+    "GGGHHHHH"
+   ],
+   "solution": [
+    4,
+    1,
+    7,
+    2,
+    0,
+    6,
+    3,
+    5
+   ],
+   "techniquesUsed": [
+    "Would block",
+    "2 rows, 2 regions",
+    "What if",
+    "4 regions, 4 columns",
+    "Confined region",
+    "Last cell in row",
+    "Star rules out",
+    "Last cell in column"
+   ]
+  },
+  {
+   "id": "starbattle8-expert-57",
+   "regions": [
+    "BBCCAAAD",
+    "BBBCCCDD",
+    "BBBCDDDD",
+    "BBEGGDFF",
+    "BEEGGDFF",
+    "BEGGGFFH",
+    "BEGHGFFH",
+    "EEGHHHHH"
+   ],
+   "solution": [
+    4,
+    0,
+    3,
+    5,
+    1,
+    6,
+    2,
+    7
+   ],
+   "techniquesUsed": [
+    "Confined region",
+    "Would block",
+    "2 columns, 2 regions",
+    "Column inside one region",
+    "What if",
+    "Last cell in column",
+    "Star rules out",
+    "Last cell in row"
+   ]
+  },
+  {
+   "id": "starbattle8-expert-58",
+   "regions": [
+    "BBBBBBAC",
+    "BDBBFAAC",
+    "BDDDFACC",
+    "BBDDFEEH",
+    "GGDDFEHH",
+    "GDDFFEHH",
+    "GGGFHEHH",
+    "GGFFHHHH"
+   ],
+   "solution": [
+    6,
+    0,
+    7,
+    2,
+    5,
+    3,
+    1,
+    4
+   ],
+   "techniquesUsed": [
+    "Would block",
+    "Confined region",
+    "2 regions, 2 columns",
+    "What if",
+    "3 regions, 3 rows",
+    "2 rows, 2 regions",
+    "Last cell in column",
+    "Star rules out",
+    "Last cell in row"
+   ]
+  },
+  {
+   "id": "starbattle8-expert-59",
+   "regions": [
+    "BBBAAAAA",
+    "BDCAEEAE",
+    "BDCCEEEE",
+    "DDDCCFEG",
+    "DFCCFFEG",
+    "DFFFFGGG",
+    "HHFFGGGG",
+    "HHHHGGGG"
+   ],
+   "solution": [
+    5,
+    0,
+    3,
+    1,
+    6,
+    4,
+    7,
+    2
+   ],
+   "techniquesUsed": [
+    "Would block",
+    "2 regions, 2 rows",
+    "What if",
+    "2 regions, 2 columns",
+    "Confined region",
+    "Row inside one region",
+    "Last cell in row",
+    "Star rules out",
+    "Last cell in column",
+    "Last cell in region"
+   ]
+  },
+  {
+   "id": "starbattle8-expert-60",
+   "regions": [
+    "BBBBAAAA",
+    "BBBBAACC",
+    "BGBBCCCC",
+    "GGCCCDDD",
+    "GGFFEEED",
+    "GGGFFFHD",
+    "GGGFFFHH",
+    "GGHHHHHH"
+   ],
+   "solution": [
+    6,
+    1,
+    4,
+    7,
+    5,
+    3,
+    0,
+    2
+   ],
+   "techniquesUsed": [
+    "Confined region",
+    "Would block",
+    "2 columns, 2 regions",
+    "What if",
+    "Row inside one region",
+    "2 rows, 2 regions",
+    "Last cell in column",
+    "Star rules out",
+    "Last cell in row"
+   ]
+  },
+  {
+   "id": "starbattle8-expert-61",
+   "regions": [
+    "BBBBAAAA",
+    "DBDBEACA",
+    "DBDEEACA",
+    "DDDECCCC",
+    "DEEECEEC",
+    "FFFEEEEC",
+    "GFFFFFHC",
+    "GGHHHHHC"
+   ],
+   "solution": [
+    7,
+    3,
+    6,
+    1,
+    5,
+    2,
+    0,
+    4
+   ],
+   "techniquesUsed": [
+    "Would block",
+    "2 regions, 2 rows",
+    "Confined region",
+    "3 regions, 3 columns",
+    "What if",
+    "Last cell in row",
+    "Star rules out",
+    "Last cell in column",
+    "Last cell in region"
+   ]
+  },
+  {
+   "id": "starbattle8-expert-62",
+   "regions": [
+    "AAAABBBB",
+    "CAABBDDD",
+    "CCBBBBBD",
+    "CCBCDDDD",
+    "ECCCDDDD",
+    "EECFFFFG",
+    "HECFFGFG",
+    "HHHHHGGG"
+   ],
+   "solution": [
+    2,
+    4,
+    1,
+    6,
+    0,
+    5,
+    7,
+    3
+   ],
+   "techniquesUsed": [
+    "Would block",
+    "Confined region",
+    "2 regions, 2 rows",
+    "Last cell in region",
+    "Star rules out",
+    "What if",
+    "Last cell in row",
+    "Last cell in column"
+   ]
+  },
+  {
+   "id": "starbattle8-expert-63",
+   "regions": [
+    "AAAAABBB",
+    "AAAAADDB",
+    "AACDADBB",
+    "CCCDDDDB",
+    "ECCCDHHB",
+    "ECCHHHFF",
+    "EEGGGHHF",
+    "EEGHHHHF"
+   ],
+   "solution": [
+    1,
+    7,
+    2,
+    4,
+    0,
+    6,
+    3,
+    5
+   ],
+   "techniquesUsed": [
+    "Would block",
+    "4 regions, 4 rows",
+    "What if",
+    "2 regions, 2 rows",
+    "2 regions, 2 columns",
+    "Last cell in row",
+    "Star rules out",
+    "Last cell in column"
+   ]
+  },
+  {
+   "id": "starbattle8-expert-64",
+   "regions": [
+    "DAAABBCC",
+    "DABBBCCC",
+    "DAAABEEC",
+    "DDFFFEEE",
+    "GDGGFFEE",
+    "GDGGFFFE",
+    "GGGGHFHE",
+    "GGGGHHHH"
+   ],
+   "solution": [
+    1,
+    3,
+    7,
+    0,
+    6,
+    4,
+    2,
+    5
+   ],
+   "techniquesUsed": [
+    "Would block",
+    "3 regions, 3 rows",
+    "What if",
+    "Confined region",
+    "3 columns, 3 regions",
+    "Last cell in row",
+    "Star rules out",
+    "2 rows, 2 regions",
+    "Last cell in column",
+    "Last cell in region"
+   ]
+  },
+  {
+   "id": "starbattle8-expert-65",
+   "regions": [
+    "BAAAAACC",
+    "BDACCCCE",
+    "BDACECCE",
+    "DDACEEEE",
+    "DCCCGEEE",
+    "DDDGGFFF",
+    "DDDGGHHF",
+    "GGGGGGHH"
+   ],
+   "solution": [
+    2,
+    0,
+    3,
+    1,
+    5,
+    7,
+    4,
+    6
+   ],
+   "techniquesUsed": [
+    "Confined region",
+    "Would block",
+    "What if",
+    "3 regions, 3 columns",
+    "Last cell in region",
+    "Star rules out",
+    "Last cell in column",
+    "Last cell in row"
+   ]
+  },
+  {
+   "id": "starbattle8-expert-66",
+   "regions": [
+    "AAABBCCC",
+    "AABBBBCC",
+    "ADDDBBBC",
+    "ADDDEECC",
+    "AADEEEFF",
+    "AAEEFFFF",
+    "EEEGGFFF",
+    "GGGGHHHH"
+   ],
+   "solution": [
+    0,
+    2,
+    7,
+    1,
+    4,
+    6,
+    3,
+    5
+   ],
+   "techniquesUsed": [
+    "Confined region",
+    "Column inside one region",
+    "Would block",
+    "3 regions, 3 columns",
+    "What if",
+    "2 regions, 2 rows",
+    "Last cell in row",
+    "Star rules out",
+    "Last cell in column"
+   ]
+  },
+  {
+   "id": "starbattle8-expert-67",
+   "regions": [
+    "BBBAACCC",
+    "BBAACCCC",
+    "BBAAECCC",
+    "BDAAECEC",
+    "DDDFEEEC",
+    "DHFFEEEE",
+    "DHFFFFGE",
+    "DHHFFGGG"
+   ],
+   "solution": [
+    4,
+    0,
+    7,
+    1,
+    5,
+    3,
+    6,
+    2
+   ],
+   "techniquesUsed": [
+    "Would block",
+    "3 regions, 3 columns",
+    "What if",
+    "2 regions, 2 columns",
+    "3 rows, 3 regions",
+    "Last cell in row",
+    "Star rules out",
+    "Last cell in column",
+    "Last cell in region"
+   ]
+  },
+  {
+   "id": "starbattle8-expert-68",
+   "regions": [
+    "BBBBBAAA",
+    "BBCCCADD",
+    "BCCCCAAD",
+    "BCCHCCDD",
+    "BBBHCEDE",
+    "FFBHHEEE",
+    "FGGGHEHH",
+    "GGHHHHHH"
+   ],
+   "solution": [
+    6,
+    1,
+    3,
+    7,
+    5,
+    0,
+    2,
+    4
+   ],
+   "techniquesUsed": [
+    "Would block",
+    "Confined region",
+    "2 regions, 2 columns",
+    "2 columns, 2 regions",
+    "Last cell in row",
+    "Star rules out",
+    "What if",
+    "Last cell in column"
+   ]
+  },
+  {
+   "id": "starbattle8-expert-69",
+   "regions": [
+    "EAAAAAAA",
+    "EAEABBCC",
+    "EEEDBCCF",
+    "EEEDDDDF",
+    "GEEGHFFF",
+    "GEGGHHHF",
+    "GGGGHHFF",
+    "HHHHHHHH"
+   ],
+   "solution": [
+    2,
+    4,
+    6,
+    3,
+    1,
+    7,
+    0,
+    5
+   ],
+   "techniquesUsed": [
+    "Row inside one region",
+    "Would block",
+    "Confined region",
+    "2 regions, 2 rows",
+    "What if",
+    "Last cell in row",
+    "Star rules out",
+    "Last cell in column"
+   ]
+  },
+  {
+   "id": "starbattle8-expert-70",
+   "regions": [
+    "EEEECAAA",
+    "EEEECABB",
+    "GEECCBBD",
+    "GEEFFDDD",
+    "GEHFFDFD",
+    "GHHHFFFD",
+    "GHHHFFFD",
+    "HHHHHHHD"
+   ],
+   "solution": [
+    5,
+    7,
+    3,
+    6,
+    1,
+    4,
+    0,
+    2
+   ],
+   "techniquesUsed": [
+    "Confined region",
+    "Would block",
+    "2 regions, 2 rows",
+    "2 columns, 2 regions",
+    "What if",
+    "Last cell in row",
+    "Star rules out",
+    "Last cell in column"
+   ]
+  },
+  {
+   "id": "starbattle8-expert-71",
+   "regions": [
+    "AAAABBCC",
+    "ADABBCCC",
+    "ADBBCCCC",
+    "DDDBCCGG",
+    "EEDDDCGG",
+    "EDDDFFGG",
+    "HHFFFGGG",
+    "HHHHFFGG"
+   ],
+   "solution": [
+    1,
+    4,
+    6,
+    2,
+    0,
+    5,
+    7,
+    3
+   ],
+   "techniquesUsed": [
+    "Would block",
+    "2 columns, 2 regions",
+    "What if",
+    "3 regions, 3 rows",
+    "Confined region",
+    "Column inside one region",
+    "Last cell in column",
+    "Star rules out",
+    "Last cell in row"
+   ]
+  },
+  {
+   "id": "starbattle8-expert-72",
+   "regions": [
+    "EBBBBBAA",
+    "EEBDBBCA",
+    "EEBDBBCA",
+    "EDDDBCCC",
+    "EEEDBCCG",
+    "EEDDFFCG",
+    "EEEGGFCG",
+    "HHHGGGGG"
+   ],
+   "solution": [
+    7,
+    4,
+    6,
+    2,
+    0,
+    5,
+    3,
+    1
+   ],
+   "techniquesUsed": [
+    "Confined region",
+    "Would block",
+    "What if",
+    "2 regions, 2 columns",
+    "Last cell in region",
+    "Star rules out",
+    "Last cell in column",
+    "Last cell in row"
+   ]
+  },
+  {
+   "id": "starbattle8-expert-73",
+   "regions": [
+    "AAABBBBB",
+    "AAABBDDB",
+    "CACBCDBB",
+    "CCCBCDDB",
+    "ECCCCFDD",
+    "EGCCFFDD",
+    "EGCGFFFF",
+    "EGGGHHHH"
+   ],
+   "solution": [
+    1,
+    4,
+    2,
+    6,
+    0,
+    5,
+    3,
+    7
+   ],
+   "techniquesUsed": [
+    "Confined region",
+    "Would block",
+    "2 regions, 2 rows",
+    "What if",
+    "Row inside one region",
+    "2 regions, 2 columns",
+    "Last cell in row",
+    "Star rules out",
+    "Last cell in column"
+   ]
+  },
+  {
+   "id": "starbattle8-expert-74",
+   "regions": [
+    "ECCCCAAB",
+    "EEEECBAB",
+    "EEFCCBBB",
+    "EEFFCDDD",
+    "EHFFCDGD",
+    "HHFGGDGD",
+    "HFFFGGGD",
+    "HHHFGGGD"
+   ],
+   "solution": [
+    5,
+    7,
+    3,
+    6,
+    0,
+    2,
+    4,
+    1
+   ],
+   "techniquesUsed": [
+    "Would block",
+    "Confined region",
+    "2 columns, 2 regions",
+    "Column inside one region",
+    "What if",
+    "2 regions, 2 rows",
+    "Last cell in column",
+    "Star rules out",
+    "Last cell in row"
+   ]
+  },
+  {
+   "id": "starbattle8-expert-75",
+   "regions": [
+    "CAAAAABB",
+    "CAABBBBD",
+    "CCBBBDBD",
+    "CCBBDDDD",
+    "CEEEGGGD",
+    "EEFFGDDD",
+    "HEEFGGDD",
+    "HHHFFGGD"
+   ],
+   "solution": [
+    4,
+    6,
+    0,
+    7,
+    1,
+    3,
+    5,
+    2
+   ],
+   "techniquesUsed": [
+    "Would block",
+    "4 regions, 4 rows",
+    "3 regions, 3 columns",
+    "Confined region",
+    "Column inside one region",
+    "What if",
+    "Last cell in row",
+    "Star rules out",
+    "Last cell in column"
+   ]
+  },
+  {
+   "id": "starbattle8-expert-76",
+   "regions": [
+    "AAAAAABB",
+    "DDAAACBC",
+    "DDDACCCC",
+    "DFDDDDEC",
+    "FFDHHDEE",
+    "FHHHHHGG",
+    "HHGGHGGG",
+    "HHGGGGGG"
+   ],
+   "solution": [
+    3,
+    6,
+    4,
+    2,
+    7,
+    0,
+    5,
+    1
+   ],
+   "techniquesUsed": [
+    "Would block",
+    "2 rows, 2 regions",
+    "Last cell in row",
+    "Star rules out",
+    "2 regions, 2 columns",
+    "What if",
+    "Row inside one region",
+    "Confined region",
+    "Last cell in column"
+   ]
+  },
+  {
+   "id": "starbattle8-expert-77",
+   "regions": [
+    "AADDDDBB",
+    "ADDDCDCB",
+    "AADDCCCC",
+    "EEEDCGCC",
+    "EEDDGGGC",
+    "FFFGGGHH",
+    "FGGGGHHH",
+    "FFGHHHHH"
+   ],
+   "solution": [
+    1,
+    7,
+    5,
+    3,
+    0,
+    2,
+    4,
+    6
+   ],
+   "techniquesUsed": [
+    "Would block",
+    "3 rows, 3 regions",
+    "3 regions, 3 columns",
+    "What if",
+    "Confined region",
+    "Last cell in column",
+    "Star rules out",
+    "Last cell in row"
+   ]
+  },
+  {
+   "id": "starbattle8-expert-78",
+   "regions": [
+    "EEEEAABB",
+    "EEEAAAAB",
+    "HEDACCCC",
+    "HEDDDDCC",
+    "HEEECCCC",
+    "HHECCCFC",
+    "HGGGFFFF",
+    "HHHGGGGG"
+   ],
+   "solution": [
+    4,
+    7,
+    5,
+    3,
+    1,
+    6,
+    2,
+    0
+   ],
+   "techniquesUsed": [
+    "Would block",
+    "2 columns, 2 regions",
+    "What if",
+    "Confined region",
+    "Column inside one region",
+    "Last cell in row",
+    "Star rules out",
+    "Last cell in column",
+    "Last cell in region"
+   ]
+  },
+  {
+   "id": "starbattle8-expert-79",
+   "regions": [
+    "BBAAACCE",
+    "BBCCCCCE",
+    "DDDCEECE",
+    "DDCCEECE",
+    "DDDFFEEE",
+    "DHDDFGGE",
+    "HHHHFFGG",
+    "HHHHHHGG"
+   ],
+   "solution": [
+    2,
+    0,
+    3,
+    1,
+    6,
+    4,
+    7,
+    5
+   ],
+   "techniquesUsed": [
+    "Confined region",
+    "Would block",
+    "What if",
+    "2 regions, 2 rows",
+    "Last cell in column",
+    "Star rules out",
+    "Last cell in row",
+    "Column inside one region"
+   ]
+  },
+  {
+   "id": "starbattle8-expert-80",
+   "regions": [
+    "AAAAACCC",
+    "BAAACCCC",
+    "BDCCCFFF",
+    "BDDDCFFF",
+    "BBDEEEEF",
+    "GBDDGFFF",
+    "GBDDGGGG",
+    "GGGGGHHH"
+   ],
+   "solution": [
+    2,
+    0,
+    3,
+    1,
+    5,
+    7,
+    4,
+    6
+   ],
+   "techniquesUsed": [
+    "Confined region",
+    "Would block",
+    "What if",
+    "3 columns, 3 regions",
+    "2 regions, 2 rows",
+    "Last cell in row",
+    "Star rules out",
+    "Last cell in column"
+   ]
+  },
+  {
+   "id": "starbattle8-expert-81",
+   "regions": [
+    "CCBBBAAA",
+    "CCBBBBDD",
+    "CCCCCDDD",
+    "EECCFGGD",
+    "EEFFFGGG",
+    "FFFHGGGG",
+    "HHHHGHGG",
+    "HHHHHHGG"
+   ],
+   "solution": [
+    5,
+    3,
+    1,
+    7,
+    0,
+    2,
+    6,
+    4
+   ],
+   "techniquesUsed": [
+    "Confined region",
+    "Would block",
+    "2 regions, 2 rows",
+    "Last cell in row",
+    "Star rules out",
+    "What if",
+    "Last cell in column"
+   ]
+  },
+  {
+   "id": "starbattle8-expert-82",
+   "regions": [
+    "AAAAABBB",
+    "CCAAAABB",
+    "CAAAFDBD",
+    "CCAEFDBD",
+    "CCEEFDDD",
+    "CHHFFFGG",
+    "CCHHHFHG",
+    "CCHHHHHG"
+   ],
+   "solution": [
+    1,
+    6,
+    0,
+    5,
+    2,
+    4,
+    7,
+    3
+   ],
+   "techniquesUsed": [
+    "Would block",
+    "3 regions, 3 columns",
+    "Confined region",
+    "What if",
+    "2 rows, 2 regions",
+    "Column inside one region",
+    "Last cell in column",
+    "Star rules out",
+    "Last cell in row"
+   ]
+  },
+  {
+   "id": "starbattle8-expert-83",
+   "regions": [
+    "AAAAABBB",
+    "AAAAABBB",
+    "CACAEBBB",
+    "CCCCEDDD",
+    "FFFCEEDD",
+    "GGFFEDDD",
+    "GFFHEEDD",
+    "GGGHHEDD"
+   ],
+   "solution": [
+    1,
+    6,
+    2,
+    7,
+    5,
+    3,
+    0,
+    4
+   ],
+   "techniquesUsed": [
+    "Would block",
+    "2 rows, 2 regions",
+    "2 columns, 2 regions",
+    "Column inside one region",
+    "Row inside one region",
+    "What if",
+    "Last cell in row",
+    "Star rules out",
+    "Confined region",
+    "Last cell in column"
+   ]
+  },
+  {
+   "id": "starbattle8-expert-84",
+   "regions": [
+    "EBBBAADD",
+    "EBEBBADD",
+    "EEECCACD",
+    "GECCCCCD",
+    "GEECFFFD",
+    "GEGCCHFF",
+    "GEGGGHFF",
+    "GGGGGHHH"
+   ],
+   "solution": [
+    4,
+    1,
+    3,
+    7,
+    2,
+    6,
+    0,
+    5
+   ],
+   "techniquesUsed": [
+    "Would block",
+    "4 regions, 4 columns",
+    "What if",
+    "Confined region",
+    "Column inside one region",
+    "Last cell in column",
+    "Star rules out",
+    "Last cell in region",
+    "Last cell in row"
+   ]
+  },
+  {
+   "id": "starbattle8-expert-85",
+   "regions": [
+    "BBBBAAAA",
+    "BBBBACCA",
+    "BGBBBCDD",
+    "GGEEEEDD",
+    "GGGEEFFF",
+    "GGFFFFHF",
+    "GHHHHHHF",
+    "GHHHHHHF"
+   ],
+   "solution": [
+    6,
+    1,
+    5,
+    7,
+    4,
+    2,
+    0,
+    3
+   ],
+   "techniquesUsed": [
+    "Would block",
+    "3 regions, 3 rows",
+    "Confined region",
+    "What if",
+    "2 columns, 2 regions",
+    "Last cell in column",
+    "Star rules out",
+    "Last cell in row",
+    "Last cell in region"
+   ]
+  },
+  {
+   "id": "starbattle8-expert-86",
+   "regions": [
+    "AAAAAABB",
+    "AAAABBBB",
+    "DDAABBCC",
+    "EDDABBCC",
+    "EECCCCCF",
+    "EEEECFFF",
+    "HEEGGFFF",
+    "HHGGFFFF"
+   ],
+   "solution": [
+    3,
+    5,
+    7,
+    2,
+    0,
+    6,
+    4,
+    1
+   ],
+   "techniquesUsed": [
+    "Would block",
+    "2 regions, 2 rows",
+    "What if",
+    "Confined region",
+    "2 columns, 2 regions",
+    "Last cell in column",
+    "Star rules out",
+    "Last cell in row"
+   ]
+  },
+  {
+   "id": "starbattle8-expert-87",
+   "regions": [
+    "AAABBBBB",
+    "AAAAAABB",
+    "CCCCABBB",
+    "DCCCCCBB",
+    "DDCEEEFF",
+    "DDHHHFFG",
+    "DDDHHGGG",
+    "DDHHHHGG"
+   ],
+   "solution": [
+    1,
+    6,
+    2,
+    0,
+    3,
+    5,
+    7,
+    4
+   ],
+   "techniquesUsed": [
+    "Confined region",
+    "Would block",
+    "2 regions, 2 rows",
+    "Last cell in region",
+    "Star rules out",
+    "Column inside one region",
+    "What if",
+    "3 regions, 3 columns",
+    "Last cell in row",
+    "Last cell in column"
+   ]
+  },
+  {
+   "id": "starbattle8-expert-88",
+   "regions": [
+    "AAABBBBB",
+    "AAAAABBB",
+    "ACAFABBB",
+    "CCCFAFDD",
+    "CCEFAFDD",
+    "CEEFFFGD",
+    "EEHFGGGD",
+    "EHHHGGGG"
+   ],
+   "solution": [
+    0,
+    5,
+    1,
+    7,
+    2,
+    4,
+    6,
+    3
+   ],
+   "techniquesUsed": [
+    "2 rows, 2 regions",
+    "Would block",
+    "What if",
+    "Confined region",
+    "3 regions, 3 columns",
+    "Last cell in row",
+    "Star rules out",
+    "Last cell in column"
+   ]
+  },
+  {
+   "id": "starbattle8-expert-89",
+   "regions": [
+    "AAABBBBC",
+    "AADDBBBC",
+    "AADDBCBC",
+    "EEEDDCCC",
+    "EFFFGGCG",
+    "EEFFGGGG",
+    "HFFGGGGG",
+    "HHFFFFGG"
+   ],
+   "solution": [
+    2,
+    5,
+    7,
+    4,
+    0,
+    3,
+    6,
+    1
+   ],
+   "techniquesUsed": [
+    "Would block",
+    "3 regions, 3 columns",
+    "What if",
+    "Last cell in column",
+    "Star rules out",
+    "Confined region",
+    "3 regions, 3 rows",
+    "Column inside one region",
+    "Last cell in row",
+    "Last cell in region"
+   ]
+  },
+  {
+   "id": "starbattle8-expert-90",
+   "regions": [
+    "AAAABBBB",
+    "AAAAABBB",
+    "ACAADDBB",
+    "CCADDFBB",
+    "CDDDFFEB",
+    "CDDDFHEE",
+    "GGFFFHHE",
+    "GGGFFHHE"
+   ],
+   "solution": [
+    2,
+    7,
+    1,
+    3,
+    6,
+    4,
+    0,
+    5
+   ],
+   "techniquesUsed": [
+    "Would block",
+    "2 rows, 2 regions",
+    "What if",
+    "Confined region",
+    "2 regions, 2 columns",
+    "2 columns, 2 regions",
+    "Last cell in row",
+    "Star rules out",
+    "Last cell in column",
+    "Column inside one region"
+   ]
+  },
+  {
+   "id": "starbattle8-expert-91",
+   "regions": [
+    "BBBBBBAA",
+    "BDBBBCAA",
+    "FDDBBCCC",
+    "FDGGBEEE",
+    "FDGGBHHE",
+    "FDGGGGHE",
+    "GGGGHHHH",
+    "GGHHHHHH"
+   ],
+   "solution": [
+    6,
+    3,
+    5,
+    1,
+    7,
+    0,
+    2,
+    4
+   ],
+   "techniquesUsed": [
+    "Confined region",
+    "Would block",
+    "2 rows, 2 regions",
+    "3 regions, 3 columns",
+    "2 regions, 2 columns",
+    "What if",
+    "Column inside one region",
+    "Row inside one region",
+    "Last cell in row",
+    "Star rules out",
+    "Last cell in column"
+   ]
+  },
+  {
+   "id": "starbattle8-expert-92",
+   "regions": [
+    "ACCBBEEE",
+    "AACBBBEE",
+    "ACCCCBBE",
+    "ADDFGEEE",
+    "DDFFGEEH",
+    "FFFFGGHH",
+    "FFGGGHHH",
+    "FFGGHHHH"
+   ],
+   "solution": [
+    0,
+    5,
+    3,
+    1,
+    6,
+    2,
+    4,
+    7
+   ],
+   "techniquesUsed": [
+    "Would block",
+    "3 regions, 3 rows",
+    "2 regions, 2 rows",
+    "What if",
+    "2 columns, 2 regions",
+    "3 regions, 3 columns",
+    "Confined region",
+    "Last cell in row",
+    "Star rules out",
+    "Last cell in column"
+   ]
+  },
+  {
+   "id": "starbattle8-expert-93",
+   "regions": [
+    "BBAAAAAA",
+    "BBBBBBAA",
+    "BFBBDDDC",
+    "BFFDDCCC",
+    "BBFDEEEE",
+    "FFFEEEEH",
+    "FFFEGEEH",
+    "FFGGGGHH"
+   ],
+   "solution": [
+    2,
+    0,
+    7,
+    3,
+    5,
+    1,
+    4,
+    6
+   ],
+   "techniquesUsed": [
+    "Would block",
+    "2 rows, 2 regions",
+    "2 columns, 2 regions",
+    "What if",
+    "3 regions, 3 columns",
+    "Confined region",
+    "Column inside one region",
+    "Last cell in column",
+    "Star rules out",
+    "Last cell in row",
+    "Last cell in region"
+   ]
+  },
+  {
+   "id": "starbattle8-expert-94",
+   "regions": [
+    "BBBCCAAA",
+    "DBCCCEEE",
+    "DBBCCEEE",
+    "DDDDCCEE",
+    "FFFFGGEG",
+    "FFFFGGGG",
+    "FFHHHHGG",
+    "FFFFHHHH"
+   ],
+   "solution": [
+    5,
+    1,
+    3,
+    0,
+    6,
+    2,
+    7,
+    4
+   ],
+   "techniquesUsed": [
+    "Confined region",
+    "Would block",
+    "3 regions, 3 rows",
+    "Last cell in region",
+    "Star rules out",
+    "What if",
+    "Last cell in row",
+    "Last cell in column"
+   ]
+  },
+  {
+   "id": "starbattle8-expert-95",
+   "regions": [
+    "CCCAAABB",
+    "DCCCAABG",
+    "DDCCEEGG",
+    "DCCFEGGG",
+    "DDFFEEGG",
+    "HDFEEHGG",
+    "HDDHHHHG",
+    "HHHHHHGG"
+   ],
+   "solution": [
+    4,
+    6,
+    3,
+    0,
+    5,
+    2,
+    7,
+    1
+   ],
+   "techniquesUsed": [
+    "Would block",
+    "2 regions, 2 rows",
+    "2 columns, 2 regions",
+    "What if",
+    "Confined region",
+    "Last cell in row",
+    "Star rules out",
+    "Last cell in column",
+    "Last cell in region"
+   ]
+  },
+  {
+   "id": "starbattle8-expert-96",
+   "regions": [
+    "AAAAABBD",
+    "AAABBBBD",
+    "AAABBCBD",
+    "AEACCCDD",
+    "EECCEHDD",
+    "FEEEEHDH",
+    "FGGEHHDH",
+    "FGGHHHHH"
+   ],
+   "solution": [
+    1,
+    3,
+    5,
+    7,
+    4,
+    0,
+    2,
+    6
+   ],
+   "techniquesUsed": [
+    "Confined region",
+    "Would block",
+    "What if",
+    "3 regions, 3 rows",
+    "Row inside one region",
+    "Last cell in row",
+    "Star rules out",
+    "2 regions, 2 columns",
+    "Last cell in region",
+    "Last cell in column"
+   ]
+  },
+  {
+   "id": "starbattle8-expert-97",
+   "regions": [
+    "CAAADDBB",
+    "CACADDDB",
+    "CCCAAEDD",
+    "CGCEAEDD",
+    "CGCEEEED",
+    "CGEEHFFD",
+    "CGHHHHFF",
+    "GGGHHHHH"
+   ],
+   "solution": [
+    2,
+    7,
+    0,
+    6,
+    3,
+    5,
+    1,
+    4
+   ],
+   "techniquesUsed": [
+    "Would block",
+    "What if",
+    "Confined region",
+    "3 columns, 3 regions",
+    "2 regions, 2 rows",
+    "Last cell in region",
+    "Star rules out",
+    "Last cell in column",
+    "Last cell in row"
+   ]
+  },
+  {
+   "id": "starbattle8-expert-98",
+   "regions": [
+    "CAAAAAAA",
+    "CABBBBBD",
+    "CBBBBBBD",
+    "CCCCDDDD",
+    "GCCCDDDE",
+    "GCFFFEEE",
+    "GCGGFEEH",
+    "GGGFFHHH"
+   ],
+   "solution": [
+    1,
+    3,
+    0,
+    5,
+    7,
+    4,
+    2,
+    6
+   ],
+   "techniquesUsed": [
+    "Would block",
+    "Row inside one region",
+    "3 rows, 3 regions",
+    "What if",
+    "Confined region",
+    "3 regions, 3 columns",
+    "Last cell in column",
+    "Star rules out",
+    "Last cell in row"
+   ]
+  },
+  {
+   "id": "starbattle8-expert-99",
+   "regions": [
+    "DDDABBBB",
+    "DDDAAAEB",
+    "DDDCCCEE",
+    "DDDHHEEE",
+    "DFHHHEEE",
+    "DFFHHGGG",
+    "FFHHHHGG",
+    "FFHHGGGG"
+   ],
+   "solution": [
+    3,
+    7,
+    4,
+    0,
+    5,
+    1,
+    6,
+    2
+   ],
+   "techniquesUsed": [
+    "Confined region",
+    "Would block",
+    "2 regions, 2 rows",
+    "2 columns, 2 regions",
+    "Column inside one region",
+    "What if",
+    "Last cell in row",
+    "Star rules out",
+    "Last cell in column"
+   ]
+  },
+  {
+   "id": "starbattle8-expert-100",
+   "regions": [
+    "AAAABBBC",
+    "AABBBBBC",
+    "AABBCBCC",
+    "AAEECCCD",
+    "AEEEFCDD",
+    "EEGGFFHD",
+    "EEGGFFHD",
+    "EGGHHHHD"
+   ],
+   "solution": [
+    0,
+    2,
+    4,
+    7,
+    1,
+    5,
+    3,
+    6
+   ],
+   "techniquesUsed": [
+    "3 rows, 3 regions",
+    "What if",
+    "Would block",
+    "4 regions, 4 columns",
+    "Confined region",
+    "Column inside one region",
+    "Last cell in column",
+    "Star rules out",
+    "Last cell in row"
+   ]
   }
  ]
 }

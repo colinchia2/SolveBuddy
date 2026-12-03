@@ -7,7 +7,7 @@ import { CROSS, STAR, ruledOutBy } from "../engine/starbattle/techniques.ts";
 
 let bad = 0;
 const fail = (id: string, why: string, x: unknown) => { if (bad++ < 10) console.log(`FAIL  ${id}: ${why}  ${JSON.stringify(x).slice(0, 300)}`); };
-for (const f of ["starbattle8-easy-starter", "starbattle8-expert", "starbattle10-double-expert", "starbattle12-triple-expert"]) {
+for (const f of ["starbattle8-easy-starter", "starbattle8-expert", "starbattle10-double-expert", "starbattle12-triple-expert", "starbattle12-triple-whatif", "starbattle8-hard"]) {
   const pack = JSON.parse(readFileSync(`packs/${f}.json`, "utf8"));
   const runs: number[] = [], sizes: number[] = [];
   let long = 0, none = 0, slowest = 0;

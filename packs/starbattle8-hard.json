@@ -1667,6 +1667,1663 @@
     "Last cell in column",
     "Last cell in row"
    ]
+  },
+  {
+   "id": "starbattle8-hard-51",
+   "regions": [
+    "BBAAAAAA",
+    "BCCAAADD",
+    "BBCCCCDD",
+    "BFCGECCD",
+    "FFGGEEDD",
+    "FFFGEEDD",
+    "HHGGGEDD",
+    "HHGEEEDD"
+   ],
+   "solution": [
+    6,
+    0,
+    3,
+    7,
+    5,
+    2,
+    4,
+    1
+   ],
+   "techniquesUsed": [
+    "Would block",
+    "2 regions, 2 columns",
+    "Last cell in region",
+    "Star rules out",
+    "2 rows, 2 regions",
+    "2 columns, 2 regions",
+    "Last cell in row",
+    "Last cell in column"
+   ]
+  },
+  {
+   "id": "starbattle8-hard-52",
+   "regions": [
+    "AAAABBCC",
+    "AABBBBCC",
+    "AABBCBBC",
+    "ADBBCCCC",
+    "DDFECECH",
+    "FFFEEEHH",
+    "FGGGEEHH",
+    "FGGHHHHH"
+   ],
+   "solution": [
+    2,
+    4,
+    7,
+    1,
+    5,
+    0,
+    3,
+    6
+   ],
+   "techniquesUsed": [
+    "Would block",
+    "3 rows, 3 regions",
+    "Last cell in row",
+    "Star rules out",
+    "Confined region",
+    "2 regions, 2 columns",
+    "Last cell in column"
+   ]
+  },
+  {
+   "id": "starbattle8-hard-53",
+   "regions": [
+    "BBAAAAAA",
+    "BBBAAAAA",
+    "BBDDAACC",
+    "EEDDDCCC",
+    "HEDDCCCC",
+    "HEGDFCFC",
+    "HGGGFFFF",
+    "HHHHFFFF"
+   ],
+   "solution": [
+    5,
+    2,
+    7,
+    4,
+    1,
+    6,
+    3,
+    0
+   ],
+   "techniquesUsed": [
+    "Would block",
+    "2 rows, 2 regions",
+    "3 regions, 3 rows",
+    "3 columns, 3 regions",
+    "Last cell in column",
+    "Star rules out",
+    "Last cell in region",
+    "Last cell in row",
+    "Confined region"
+   ]
+  },
+  {
+   "id": "starbattle8-hard-54",
+   "regions": [
+    "CBBBAAAA",
+    "CBCBBBAA",
+    "CCCBBDAA",
+    "CCBBDDAE",
+    "CCBDDEEE",
+    "FDDDDDEE",
+    "FFFDHHHG",
+    "FFHHHHGG"
+   ],
+   "solution": [
+    5,
+    3,
+    1,
+    4,
+    6,
+    0,
+    7,
+    2
+   ],
+   "techniquesUsed": [
+    "Would block",
+    "2 regions, 2 rows",
+    "Last cell in region",
+    "Star rules out",
+    "2 rows, 2 regions",
+    "2 regions, 2 columns",
+    "Last cell in row",
+    "Last cell in column"
+   ]
+  },
+  {
+   "id": "starbattle8-hard-55",
+   "regions": [
+    "BBCCAADD",
+    "BCCAADDD",
+    "BBCCCDDD",
+    "EEEDDDFF",
+    "EGEDDDFF",
+    "GGGGGFFH",
+    "GGFFFFHH",
+    "GHHHHHHH"
+   ],
+   "solution": [
+    4,
+    0,
+    3,
+    5,
+    2,
+    6,
+    1,
+    7
+   ],
+   "techniquesUsed": [
+    "Would block",
+    "3 regions, 3 rows",
+    "2 regions, 2 rows",
+    "Column inside one region",
+    "Last cell in column",
+    "Star rules out",
+    "2 regions, 2 columns",
+    "Last cell in region",
+    "Last cell in row"
+   ]
+  },
+  {
+   "id": "starbattle8-hard-56",
+   "regions": [
+    "BAAAACCC",
+    "BBAAACCC",
+    "BBDDDCCC",
+    "BBDGGCHH",
+    "EEDDGCHH",
+    "EEFFGGHH",
+    "EFFGGGHH",
+    "FFGGHHHH"
+   ],
+   "solution": [
+    4,
+    1,
+    6,
+    2,
+    0,
+    3,
+    5,
+    7
+   ],
+   "techniquesUsed": [
+    "Would block",
+    "2 regions, 2 columns",
+    "2 columns, 2 regions",
+    "Column inside one region",
+    "Row inside one region",
+    "Confined region",
+    "2 regions, 2 rows",
+    "Last cell in column",
+    "Star rules out",
+    "Last cell in row"
+   ]
+  },
+  {
+   "id": "starbattle8-hard-57",
+   "regions": [
+    "EAAAAABB",
+    "EEEAACCB",
+    "EEEADCCC",
+    "EEEDDDCC",
+    "HEEDFFCC",
+    "HHEFFCCG",
+    "HHEHFFGG",
+    "HHHHHFFG"
+   ],
+   "solution": [
+    2,
+    7,
+    5,
+    3,
+    1,
+    4,
+    6,
+    0
+   ],
+   "techniquesUsed": [
+    "Would block",
+    "2 regions, 2 columns",
+    "Confined region",
+    "2 regions, 2 rows",
+    "Last cell in column",
+    "Star rules out",
+    "Last cell in row",
+    "Last cell in region"
+   ]
+  },
+  {
+   "id": "starbattle8-hard-58",
+   "regions": [
+    "DDDDCAAE",
+    "DDBBCAEE",
+    "DDBCCAEE",
+    "DDDCFEEE",
+    "GGDCFEHH",
+    "GGFFFEHH",
+    "GFFEEEHH",
+    "FFFEHHHH"
+   ],
+   "solution": [
+    6,
+    2,
+    4,
+    1,
+    5,
+    3,
+    0,
+    7
+   ],
+   "techniquesUsed": [
+    "Would block",
+    "Confined region",
+    "3 columns, 3 regions",
+    "4 regions, 4 rows",
+    "Last cell in region",
+    "Star rules out",
+    "Column inside one region",
+    "Last cell in column",
+    "Last cell in row",
+    "Row inside one region"
+   ]
+  },
+  {
+   "id": "starbattle8-hard-59",
+   "regions": [
+    "AAAABBCC",
+    "AABBBBCC",
+    "AAEBBCCC",
+    "AAEBBBDD",
+    "EEEBBDDD",
+    "EEFFBDDD",
+    "FFFGGGDD",
+    "GGGGHHHH"
+   ],
+   "solution": [
+    1,
+    3,
+    5,
+    7,
+    0,
+    2,
+    4,
+    6
+   ],
+   "techniquesUsed": [
+    "Confined region",
+    "Would block",
+    "2 columns, 2 regions",
+    "2 regions, 2 columns",
+    "Last cell in region",
+    "Star rules out",
+    "Last cell in row",
+    "Last cell in column"
+   ]
+  },
+  {
+   "id": "starbattle8-hard-60",
+   "regions": [
+    "AAAAAABB",
+    "AAAAABBB",
+    "CAAABBBB",
+    "CCCFFEED",
+    "CCFFEEDD",
+    "CCFFFEEG",
+    "HCFFFEGG",
+    "HHGGGGGG"
+   ],
+   "solution": [
+    3,
+    5,
+    0,
+    7,
+    4,
+    2,
+    6,
+    1
+   ],
+   "techniquesUsed": [
+    "Would block",
+    "2 regions, 2 rows",
+    "Confined region",
+    "2 rows, 2 regions",
+    "Last cell in row",
+    "Star rules out",
+    "Last cell in region",
+    "Last cell in column"
+   ]
+  },
+  {
+   "id": "starbattle8-hard-61",
+   "regions": [
+    "AAABBBBB",
+    "ACCBBBEF",
+    "AACCBEEF",
+    "DDDDEEFF",
+    "DEEEEFFF",
+    "DGEHHHFF",
+    "DGHHHHFF",
+    "GGHHHHHF"
+   ],
+   "solution": [
+    2,
+    5,
+    3,
+    0,
+    4,
+    7,
+    1,
+    6
+   ],
+   "techniquesUsed": [
+    "Would block",
+    "3 regions, 3 rows",
+    "4 regions, 4 columns",
+    "Last cell in column",
+    "Star rules out",
+    "Last cell in row",
+    "Last cell in region"
+   ]
+  },
+  {
+   "id": "starbattle8-hard-62",
+   "regions": [
+    "AAABBBBB",
+    "AAAABBBB",
+    "AACABBBB",
+    "DDCCCEEB",
+    "GDDCCEEE",
+    "GDDCFFFE",
+    "GGDGHHFE",
+    "GGGGHHHE"
+   ],
+   "solution": [
+    1,
+    4,
+    2,
+    0,
+    7,
+    5,
+    3,
+    6
+   ],
+   "techniquesUsed": [
+    "Would block",
+    "2 rows, 2 regions",
+    "Last cell in row",
+    "Star rules out",
+    "2 regions, 2 rows",
+    "Confined region",
+    "2 regions, 2 columns",
+    "Last cell in region",
+    "Column inside one region",
+    "Last cell in column"
+   ]
+  },
+  {
+   "id": "starbattle8-hard-63",
+   "regions": [
+    "AAAABBBC",
+    "AABBBCCC",
+    "AABBCCCC",
+    "DDBBCCCC",
+    "DFFBEEEC",
+    "DGFFEHEE",
+    "DGGHHHHE",
+    "DHHHHHEE"
+   ],
+   "solution": [
+    2,
+    4,
+    7,
+    0,
+    6,
+    3,
+    1,
+    5
+   ],
+   "techniquesUsed": [
+    "Would block",
+    "Confined region",
+    "3 regions, 3 rows",
+    "Last cell in row",
+    "Star rules out",
+    "2 regions, 2 columns",
+    "Last cell in region",
+    "Last cell in column"
+   ]
+  },
+  {
+   "id": "starbattle8-hard-64",
+   "regions": [
+    "AAAACBBB",
+    "AAAACDBB",
+    "AACCCDBB",
+    "ACCCEDBD",
+    "ACCEEDDD",
+    "GGEEFFHH",
+    "GEEEEFHH",
+    "GGGGHHHH"
+   ],
+   "solution": [
+    1,
+    6,
+    2,
+    7,
+    3,
+    5,
+    0,
+    4
+   ],
+   "techniquesUsed": [
+    "Would block",
+    "3 regions, 3 rows",
+    "Confined region",
+    "2 regions, 2 rows",
+    "2 regions, 2 columns",
+    "Last cell in region",
+    "Star rules out",
+    "Last cell in row",
+    "Last cell in column"
+   ]
+  },
+  {
+   "id": "starbattle8-hard-65",
+   "regions": [
+    "AAAAABBC",
+    "AAAABBBC",
+    "AAAADBBC",
+    "ADDDDCCC",
+    "DDEEEHHF",
+    "EEEGHHFF",
+    "EGGGGHHF",
+    "EGGGGHHF"
+   ],
+   "solution": [
+    0,
+    4,
+    7,
+    1,
+    3,
+    6,
+    2,
+    5
+   ],
+   "techniquesUsed": [
+    "4 regions, 4 rows",
+    "Would block",
+    "2 regions, 2 columns",
+    "Row inside one region",
+    "Column inside one region",
+    "Confined region",
+    "Last cell in column",
+    "Star rules out",
+    "Last cell in row"
+   ]
+  },
+  {
+   "id": "starbattle8-hard-66",
+   "regions": [
+    "DDCCAABB",
+    "DCCCEAHB",
+    "DDCEEAHH",
+    "DDDEEEHH",
+    "FFFFGEEH",
+    "FFFFGEEH",
+    "FFGGGEEH",
+    "GGGGGEHH"
+   ],
+   "solution": [
+    4,
+    7,
+    2,
+    0,
+    5,
+    1,
+    3,
+    6
+   ],
+   "techniquesUsed": [
+    "Would block",
+    "3 regions, 3 rows",
+    "Confined region",
+    "2 regions, 2 columns",
+    "Last cell in row",
+    "Star rules out",
+    "Last cell in column",
+    "Last cell in region"
+   ]
+  },
+  {
+   "id": "starbattle8-hard-67",
+   "regions": [
+    "CAAAAABB",
+    "CCAAEDDB",
+    "CCCAEFDD",
+    "CCEEEFDF",
+    "CCGEFFFF",
+    "CGGEFFFF",
+    "CCGGFFFH",
+    "GGGGHHHH"
+   ],
+   "solution": [
+    1,
+    7,
+    0,
+    6,
+    3,
+    5,
+    2,
+    4
+   ],
+   "techniquesUsed": [
+    "Would block",
+    "2 regions, 2 rows",
+    "2 regions, 2 columns",
+    "Confined region",
+    "Column inside one region",
+    "Last cell in column",
+    "Star rules out",
+    "Last cell in row"
+   ]
+  },
+  {
+   "id": "starbattle8-hard-68",
+   "regions": [
+    "BBBBCAAA",
+    "DBCCCAGA",
+    "DBCCAAGG",
+    "DCCCFFGG",
+    "EEEEFFFG",
+    "EFFFFFGG",
+    "EEHFFFGG",
+    "EEHHHFGG"
+   ],
+   "solution": [
+    6,
+    1,
+    3,
+    0,
+    2,
+    5,
+    7,
+    4
+   ],
+   "techniquesUsed": [
+    "Confined region",
+    "Would block",
+    "4 regions, 4 rows",
+    "2 columns, 2 regions",
+    "Column inside one region",
+    "2 regions, 2 rows",
+    "Last cell in column",
+    "Star rules out",
+    "Last cell in row"
+   ]
+  },
+  {
+   "id": "starbattle8-hard-69",
+   "regions": [
+    "CCCCABBB",
+    "FCCCAAAB",
+    "FDCCCAEE",
+    "FDCDCAAE",
+    "FDDDDEEE",
+    "FFDGGEHH",
+    "FFGGGEEH",
+    "FFGGGGHH"
+   ],
+   "solution": [
+    4,
+    7,
+    3,
+    1,
+    5,
+    0,
+    2,
+    6
+   ],
+   "techniquesUsed": [
+    "Would block",
+    "3 regions, 3 columns",
+    "Confined region",
+    "Column inside one region",
+    "2 regions, 2 rows",
+    "Last cell in column",
+    "Star rules out",
+    "Last cell in row"
+   ]
+  },
+  {
+   "id": "starbattle8-hard-70",
+   "regions": [
+    "BAAAAACC",
+    "BABBAAAC",
+    "BABAAACC",
+    "BBBDDACC",
+    "BBEEDDFF",
+    "BEEEDFFG",
+    "EEHDDDGG",
+    "EHHGGGGG"
+   ],
+   "solution": [
+    3,
+    0,
+    6,
+    4,
+    2,
+    5,
+    7,
+    1
+   ],
+   "techniquesUsed": [
+    "Would block",
+    "2 regions, 2 rows",
+    "Column inside one region",
+    "Confined region",
+    "2 regions, 2 columns",
+    "Last cell in row",
+    "Star rules out",
+    "Last cell in column"
+   ]
+  },
+  {
+   "id": "starbattle8-hard-71",
+   "regions": [
+    "BBBBAAAC",
+    "BBBBDDCC",
+    "GGBDDDCC",
+    "GGEEFDDD",
+    "GGGEFFFF",
+    "GEEEEEFF",
+    "GGGGHEEF",
+    "GGHHHHHF"
+   ],
+   "solution": [
+    4,
+    1,
+    7,
+    5,
+    3,
+    6,
+    0,
+    2
+   ],
+   "techniquesUsed": [
+    "Confined region",
+    "Would block",
+    "2 regions, 2 rows",
+    "4 regions, 4 columns",
+    "2 regions, 2 columns",
+    "Last cell in row",
+    "Star rules out",
+    "Last cell in column"
+   ]
+  },
+  {
+   "id": "starbattle8-hard-72",
+   "regions": [
+    "AAAAAAAB",
+    "AAAAABBB",
+    "CCDDABBB",
+    "FCCDDEBB",
+    "FFHHDEEB",
+    "GFFHEEBB",
+    "GFFHEEBE",
+    "GGGHEEEE"
+   ],
+   "solution": [
+    5,
+    7,
+    1,
+    4,
+    6,
+    2,
+    0,
+    3
+   ],
+   "techniquesUsed": [
+    "Would block",
+    "Confined region",
+    "2 rows, 2 regions",
+    "Row inside one region",
+    "Last cell in row",
+    "Star rules out",
+    "2 columns, 2 regions",
+    "Last cell in column"
+   ]
+  },
+  {
+   "id": "starbattle8-hard-73",
+   "regions": [
+    "CCAAAABB",
+    "CCCAAAAB",
+    "CCCCDDDB",
+    "FCCDDDEE",
+    "FFCDEEEE",
+    "FCCDDGEE",
+    "FFDDGGEH",
+    "FFFGGGHH"
+   ],
+   "solution": [
+    2,
+    7,
+    1,
+    3,
+    5,
+    0,
+    4,
+    6
+   ],
+   "techniquesUsed": [
+    "Would block",
+    "2 regions, 2 columns",
+    "Confined region",
+    "2 regions, 2 rows",
+    "Column inside one region",
+    "Last cell in column",
+    "Star rules out",
+    "Last cell in row"
+   ]
+  },
+  {
+   "id": "starbattle8-hard-74",
+   "regions": [
+    "AAAACCBB",
+    "AAACCBBB",
+    "CACCBBBB",
+    "CCCCEBDB",
+    "CCCEEEDD",
+    "EEEEHFFD",
+    "EEGGHFHH",
+    "GGGGHHHH"
+   ],
+   "solution": [
+    1,
+    7,
+    0,
+    6,
+    3,
+    5,
+    2,
+    4
+   ],
+   "techniquesUsed": [
+    "Would block",
+    "Confined region",
+    "2 regions, 2 rows",
+    "Last cell in column",
+    "Star rules out",
+    "2 regions, 2 columns",
+    "Last cell in region",
+    "Last cell in row"
+   ]
+  },
+  {
+   "id": "starbattle8-hard-75",
+   "regions": [
+    "BBDDAACC",
+    "BDDDACCC",
+    "BBFDACEE",
+    "HFFDDEEE",
+    "HHFDDDGE",
+    "HHFFFFGG",
+    "HHHFHFGG",
+    "HHHHHFFG"
+   ],
+   "solution": [
+    4,
+    0,
+    5,
+    3,
+    7,
+    2,
+    6,
+    1
+   ],
+   "techniquesUsed": [
+    "Would block",
+    "3 regions, 3 rows",
+    "2 regions, 2 rows",
+    "2 columns, 2 regions",
+    "Last cell in column",
+    "Star rules out",
+    "Last cell in row",
+    "Last cell in region"
+   ]
+  },
+  {
+   "id": "starbattle8-hard-76",
+   "regions": [
+    "BBBBAAAA",
+    "BBBBBBFF",
+    "BBCCFFFF",
+    "CBCCDDFF",
+    "CCCEEDFF",
+    "GGGGEHHF",
+    "GGGGGHHH",
+    "GGGGGHHH"
+   ],
+   "solution": [
+    4,
+    0,
+    2,
+    5,
+    3,
+    7,
+    1,
+    6
+   ],
+   "techniquesUsed": [
+    "Confined region",
+    "Would block",
+    "Last cell in column",
+    "Star rules out",
+    "2 rows, 2 regions",
+    "2 regions, 2 columns",
+    "Last cell in row",
+    "Last cell in region"
+   ]
+  },
+  {
+   "id": "starbattle8-hard-77",
+   "regions": [
+    "BBBBAAAC",
+    "BEEBBACC",
+    "EEEDDAAC",
+    "EEEDDFFF",
+    "EEEEDFFF",
+    "EGGGDHFF",
+    "GGGGGHHH",
+    "GGGGGHHH"
+   ],
+   "solution": [
+    4,
+    0,
+    7,
+    3,
+    1,
+    6,
+    2,
+    5
+   ],
+   "techniquesUsed": [
+    "2 rows, 2 regions",
+    "3 regions, 3 rows",
+    "Would block",
+    "Confined region",
+    "2 regions, 2 columns",
+    "Last cell in row",
+    "Star rules out",
+    "Last cell in region",
+    "Last cell in column"
+   ]
+  },
+  {
+   "id": "starbattle8-hard-78",
+   "regions": [
+    "AAAACCCC",
+    "AADACCCB",
+    "AADCCCBB",
+    "ADDCCCBE",
+    "DDDGCFEE",
+    "DDGGFFEE",
+    "DDGGFHHH",
+    "GGGGFHHH"
+   ],
+   "solution": [
+    0,
+    7,
+    3,
+    1,
+    6,
+    4,
+    2,
+    5
+   ],
+   "techniquesUsed": [
+    "Would block",
+    "4 regions, 4 rows",
+    "2 regions, 2 columns",
+    "Last cell in region",
+    "Star rules out",
+    "Last cell in row"
+   ]
+  },
+  {
+   "id": "starbattle8-hard-79",
+   "regions": [
+    "AACCBBBB",
+    "AACCCCBB",
+    "ACCDDDEE",
+    "ACDDDDDE",
+    "GGDDHDHE",
+    "FGGHHHHE",
+    "FFGGHHEE",
+    "GGGHHHEE"
+   ],
+   "solution": [
+    1,
+    6,
+    2,
+    4,
+    7,
+    0,
+    3,
+    5
+   ],
+   "techniquesUsed": [
+    "Would block",
+    "2 regions, 2 columns",
+    "Confined region",
+    "2 regions, 2 rows",
+    "Last cell in region",
+    "Star rules out",
+    "Last cell in column",
+    "Last cell in row"
+   ]
+  },
+  {
+   "id": "starbattle8-hard-80",
+   "regions": [
+    "EEAADBBB",
+    "EEEADBBC",
+    "EEAADCCC",
+    "EEADDDFC",
+    "HEGGFFFF",
+    "HGGGGFFF",
+    "HGHHGGGF",
+    "HHHHHGGG"
+   ],
+   "solution": [
+    2,
+    5,
+    7,
+    3,
+    1,
+    6,
+    4,
+    0
+   ],
+   "techniquesUsed": [
+    "Would block",
+    "3 rows, 3 regions",
+    "Last cell in row",
+    "Star rules out",
+    "Column inside one region",
+    "2 columns, 2 regions",
+    "Last cell in column"
+   ]
+  },
+  {
+   "id": "starbattle8-hard-81",
+   "regions": [
+    "AABBBCCC",
+    "ADBBBCCC",
+    "DDBEECCC",
+    "DBBEECEC",
+    "DDEEEEEE",
+    "GDDEEEFF",
+    "GGGGHHHF",
+    "GHHHHFFF"
+   ],
+   "solution": [
+    1,
+    3,
+    6,
+    0,
+    5,
+    7,
+    2,
+    4
+   ],
+   "techniquesUsed": [
+    "Would block",
+    "3 regions, 3 rows",
+    "2 regions, 2 columns",
+    "Confined region",
+    "Last cell in row",
+    "Star rules out",
+    "2 regions, 2 rows",
+    "Last cell in column"
+   ]
+  },
+  {
+   "id": "starbattle8-hard-82",
+   "regions": [
+    "BBBBAAAA",
+    "BBBBBBAA",
+    "BBCCBAAA",
+    "BDCCCCAE",
+    "DDCFCCEE",
+    "HDCFFFFG",
+    "HDFFFFFG",
+    "HHHFFFGG"
+   ],
+   "solution": [
+    5,
+    0,
+    3,
+    1,
+    6,
+    4,
+    7,
+    2
+   ],
+   "techniquesUsed": [
+    "Would block",
+    "2 rows, 2 regions",
+    "Row inside one region",
+    "2 regions, 2 columns",
+    "Confined region",
+    "Last cell in region",
+    "Star rules out",
+    "Last cell in row",
+    "Last cell in column"
+   ]
+  },
+  {
+   "id": "starbattle8-hard-83",
+   "regions": [
+    "AAAAABBB",
+    "CAABABDD",
+    "CCABBBDD",
+    "CCBBBDDD",
+    "ECCCDDDF",
+    "EEHHDDDF",
+    "GGGHHFFF",
+    "GGHHHFFF"
+   ],
+   "solution": [
+    3,
+    5,
+    1,
+    6,
+    0,
+    7,
+    2,
+    4
+   ],
+   "techniquesUsed": [
+    "Would block",
+    "4 regions, 4 rows",
+    "2 regions, 2 columns",
+    "Last cell in region",
+    "Star rules out",
+    "Confined region",
+    "Last cell in row"
+   ]
+  },
+  {
+   "id": "starbattle8-hard-84",
+   "regions": [
+    "AAAAAABB",
+    "AAAAABBB",
+    "AADDBBCC",
+    "ADDDECCC",
+    "DDEEEGFF",
+    "DDDHHGFF",
+    "DDHHGGFF",
+    "DDHHHGGF"
+   ],
+   "solution": [
+    0,
+    5,
+    7,
+    1,
+    3,
+    6,
+    4,
+    2
+   ],
+   "techniquesUsed": [
+    "Would block",
+    "2 rows, 2 regions",
+    "2 columns, 2 regions",
+    "Row inside one region",
+    "Column inside one region",
+    "Last cell in column",
+    "Star rules out",
+    "Last cell in row"
+   ]
+  },
+  {
+   "id": "starbattle8-hard-85",
+   "regions": [
+    "BBBAAAAF",
+    "BAAAACFF",
+    "BBBBACFF",
+    "BDDDCCCF",
+    "EEGGFFFF",
+    "EGGGHFFH",
+    "EGGGHHHH",
+    "EGGGHHHH"
+   ],
+   "solution": [
+    4,
+    0,
+    5,
+    3,
+    1,
+    6,
+    2,
+    7
+   ],
+   "techniquesUsed": [
+    "Confined region",
+    "Would block",
+    "3 regions, 3 rows",
+    "3 columns, 3 regions",
+    "Last cell in row",
+    "Star rules out",
+    "Last cell in region"
+   ]
+  },
+  {
+   "id": "starbattle8-hard-86",
+   "regions": [
+    "AACCCBBB",
+    "ACCCBBDB",
+    "FCBBBDDD",
+    "FEEEDDDD",
+    "FEEEEDDD",
+    "FFFFEDGG",
+    "FHHEEEEG",
+    "HHHHGGGG"
+   ],
+   "solution": [
+    0,
+    5,
+    1,
+    6,
+    4,
+    2,
+    7,
+    3
+   ],
+   "techniquesUsed": [
+    "Would block",
+    "3 regions, 3 rows",
+    "Confined region",
+    "2 regions, 2 rows",
+    "3 columns, 3 regions",
+    "Last cell in row",
+    "Star rules out",
+    "Last cell in column"
+   ]
+  },
+  {
+   "id": "starbattle8-hard-87",
+   "regions": [
+    "BBAACCCC",
+    "BDADCCCC",
+    "DDADECFC",
+    "DDDDECFF",
+    "GDDEEFFF",
+    "GGEEHHHF",
+    "GGEEHHHH",
+    "GGEHHHHH"
+   ],
+   "solution": [
+    3,
+    0,
+    5,
+    2,
+    4,
+    7,
+    1,
+    6
+   ],
+   "techniquesUsed": [
+    "Would block",
+    "2 regions, 2 columns",
+    "Confined region",
+    "2 regions, 2 rows",
+    "Last cell in row",
+    "Star rules out",
+    "Last cell in column",
+    "Last cell in region"
+   ]
+  },
+  {
+   "id": "starbattle8-hard-88",
+   "regions": [
+    "CCAAABBB",
+    "CAABABBB",
+    "CCBBBBDB",
+    "FCCEEBDD",
+    "FCEEEEED",
+    "FCEFEDDD",
+    "FFFFGDDD",
+    "HHHGGGGG"
+   ],
+   "solution": [
+    3,
+    6,
+    1,
+    7,
+    5,
+    0,
+    4,
+    2
+   ],
+   "techniquesUsed": [
+    "Confined region",
+    "Last cell in region",
+    "Star rules out",
+    "Would block",
+    "2 rows, 2 regions",
+    "2 regions, 2 columns",
+    "Last cell in row",
+    "Last cell in column"
+   ]
+  },
+  {
+   "id": "starbattle8-hard-89",
+   "regions": [
+    "BBBBAACC",
+    "BBBBAACC",
+    "BBAAACCC",
+    "BBAECCDD",
+    "EEEEEEDD",
+    "EEFFFDDG",
+    "FFFFHHGG",
+    "FFFHHHGG"
+   ],
+   "solution": [
+    4,
+    1,
+    5,
+    7,
+    0,
+    2,
+    6,
+    3
+   ],
+   "techniquesUsed": [
+    "3 regions, 3 rows",
+    "2 regions, 2 rows",
+    "2 regions, 2 columns",
+    "Last cell in region",
+    "Star rules out",
+    "Last cell in row",
+    "Last cell in column"
+   ]
+  },
+  {
+   "id": "starbattle8-hard-90",
+   "regions": [
+    "BBBCEEAA",
+    "BBBCEEAF",
+    "DDCCEEFF",
+    "DCCEEFFF",
+    "DDDEEFFF",
+    "GGGEFFFH",
+    "GGGEHHHH",
+    "GGGHHHHH"
+   ],
+   "solution": [
+    7,
+    1,
+    3,
+    0,
+    4,
+    6,
+    2,
+    5
+   ],
+   "techniquesUsed": [
+    "Would block",
+    "2 regions, 2 rows",
+    "2 rows, 2 regions",
+    "3 regions, 3 columns",
+    "Last cell in region",
+    "Star rules out",
+    "Last cell in row",
+    "Last cell in column"
+   ]
+  },
+  {
+   "id": "starbattle8-hard-91",
+   "regions": [
+    "AAABBBCC",
+    "DDDBCCCC",
+    "DDDDCCCC",
+    "DDDDCEEC",
+    "DDHDCEEE",
+    "GGHHFFEE",
+    "HGHFFFEE",
+    "HHHHHFEE"
+   ],
+   "solution": [
+    0,
+    3,
+    6,
+    2,
+    7,
+    5,
+    1,
+    4
+   ],
+   "techniquesUsed": [
+    "Confined region",
+    "Last cell in region",
+    "Star rules out",
+    "Would block",
+    "2 rows, 2 regions",
+    "2 regions, 2 columns",
+    "Last cell in column",
+    "Last cell in row"
+   ]
+  },
+  {
+   "id": "starbattle8-hard-92",
+   "regions": [
+    "AAAAAADD",
+    "BBBAAAAD",
+    "BBBCAAAD",
+    "BCCCCCDD",
+    "BECCCDDF",
+    "BEEFFFFF",
+    "EEEEHHHG",
+    "EEEHHGGG"
+   ],
+   "solution": [
+    2,
+    0,
+    3,
+    6,
+    1,
+    5,
+    7,
+    4
+   ],
+   "techniquesUsed": [
+    "Would block",
+    "2 regions, 2 rows",
+    "2 regions, 2 columns",
+    "Last cell in row",
+    "Star rules out",
+    "Confined region",
+    "2 columns, 2 regions",
+    "Last cell in column",
+    "Last cell in region"
+   ]
+  },
+  {
+   "id": "starbattle8-hard-93",
+   "regions": [
+    "AAAABBBB",
+    "AAABBBCC",
+    "AAABBBBC",
+    "AADDDDCC",
+    "DDDEEECC",
+    "GDDEEFFF",
+    "GDGGHFHF",
+    "GGGGHHHH"
+   ],
+   "solution": [
+    1,
+    3,
+    7,
+    2,
+    4,
+    6,
+    0,
+    5
+   ],
+   "techniquesUsed": [
+    "Would block",
+    "3 regions, 3 rows",
+    "Confined region",
+    "2 columns, 2 regions",
+    "Last cell in column",
+    "Star rules out",
+    "Last cell in region",
+    "Last cell in row"
+   ]
+  },
+  {
+   "id": "starbattle8-hard-94",
+   "regions": [
+    "BAAAAACC",
+    "BBBBACCC",
+    "BBBCCCCC",
+    "BDBBCCCC",
+    "DDDDDDEE",
+    "DDHDDFEF",
+    "GGHDHFFF",
+    "GGHHHHHH"
+   ],
+   "solution": [
+    4,
+    2,
+    6,
+    1,
+    7,
+    5,
+    0,
+    3
+   ],
+   "techniquesUsed": [
+    "Would block",
+    "Confined region",
+    "3 regions, 3 rows",
+    "Last cell in region",
+    "Star rules out",
+    "2 columns, 2 regions",
+    "Last cell in row",
+    "Last cell in column"
+   ]
+  },
+  {
+   "id": "starbattle8-hard-95",
+   "regions": [
+    "EEECCAAA",
+    "EEFFCCBB",
+    "EEFCCCCB",
+    "EFFFDDDD",
+    "EFFFGDGD",
+    "FFFGGGGD",
+    "FHFGGGGD",
+    "HHHHHGGD"
+   ],
+   "solution": [
+    5,
+    7,
+    3,
+    6,
+    0,
+    2,
+    4,
+    1
+   ],
+   "techniquesUsed": [
+    "Confined region",
+    "Would block",
+    "2 regions, 2 rows",
+    "2 regions, 2 columns",
+    "Last cell in row",
+    "Star rules out",
+    "Last cell in column"
+   ]
+  },
+  {
+   "id": "starbattle8-hard-96",
+   "regions": [
+    "BBCCCCAA",
+    "BBBCCCDA",
+    "BCCCFCDA",
+    "BGGCFEDD",
+    "BGGFFEEE",
+    "GGGFFFFH",
+    "GGHFHHHH",
+    "GGHHHHHH"
+   ],
+   "solution": [
+    6,
+    0,
+    2,
+    7,
+    5,
+    3,
+    1,
+    4
+   ],
+   "techniquesUsed": [
+    "Would block",
+    "Confined region",
+    "3 regions, 3 rows",
+    "2 regions, 2 columns",
+    "Last cell in row",
+    "Star rules out",
+    "Column inside one region",
+    "Last cell in column"
+   ]
+  },
+  {
+   "id": "starbattle8-hard-97",
+   "regions": [
+    "BBBAAAAC",
+    "DDBAAACC",
+    "DBBAAACC",
+    "DDDDDACC",
+    "DDDGEECC",
+    "DFFGGEEC",
+    "HHFGGECC",
+    "HHHHGEEE"
+   ],
+   "solution": [
+    6,
+    2,
+    7,
+    3,
+    5,
+    1,
+    4,
+    0
+   ],
+   "techniquesUsed": [
+    "Would block",
+    "4 regions, 4 rows",
+    "3 regions, 3 columns",
+    "Last cell in region",
+    "Star rules out",
+    "Last cell in row",
+    "Confined region",
+    "Last cell in column"
+   ]
+  },
+  {
+   "id": "starbattle8-hard-98",
+   "regions": [
+    "AAACCCCC",
+    "AAAABBBC",
+    "AEDAABCC",
+    "AEDDDBBC",
+    "EEDFBBBB",
+    "EGFFHBBB",
+    "EGGFHHBH",
+    "EGHHHHHH"
+   ],
+   "solution": [
+    2,
+    5,
+    7,
+    4,
+    0,
+    3,
+    1,
+    6
+   ],
+   "techniquesUsed": [
+    "Would block",
+    "3 columns, 3 regions",
+    "Confined region",
+    "2 rows, 2 regions",
+    "Row inside one region",
+    "Last cell in row",
+    "Star rules out",
+    "Column inside one region",
+    "Last cell in column"
+   ]
+  },
+  {
+   "id": "starbattle8-hard-99",
+   "regions": [
+    "CCCAAABB",
+    "CCCCAABD",
+    "CFFFFADD",
+    "CFFFFADD",
+    "EEGFFADH",
+    "EGGGFAHH",
+    "EGGFFHHH",
+    "GGGGGHHH"
+   ],
+   "solution": [
+    3,
+    6,
+    0,
+    7,
+    1,
+    4,
+    2,
+    5
+   ],
+   "techniquesUsed": [
+    "Would block",
+    "2 regions, 2 columns",
+    "Confined region",
+    "2 regions, 2 rows",
+    "Last cell in region",
+    "Star rules out",
+    "Column inside one region",
+    "Last cell in row",
+    "Last cell in column"
+   ]
+  },
+  {
+   "id": "starbattle8-hard-100",
+   "regions": [
+    "AAABBBBB",
+    "CCAAAAAB",
+    "CAAAAEDB",
+    "CCEEEEDB",
+    "CCCEEDDD",
+    "CCEEEFFD",
+    "CCGEEHFD",
+    "GGGHHHHD"
+   ],
+   "solution": [
+    1,
+    7,
+    0,
+    6,
+    3,
+    5,
+    2,
+    4
+   ],
+   "techniquesUsed": [
+    "Would block",
+    "Confined region",
+    "Last cell in region",
+    "Star rules out",
+    "Last cell in row",
+    "2 rows, 2 regions",
+    "2 columns, 2 regions",
+    "Last cell in column"
+   ]
   }
  ]
 }
