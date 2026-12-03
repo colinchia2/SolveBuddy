@@ -2,7 +2,7 @@
 // Numbered words (Colin 11/10, docs/design/fiveletters_all_words_mockup.html): answers are in play order (word #n =
 // answers[n - 1]); you play them in order, and "All words" lists every number with how it went. A finished word opens
 // read-only; "Play it again" replays it without changing your record. Saved under WORDS_KEY: results { n: { won, g } }.
-import { LEN, TRIES, hintSpot, keyMarks, score } from "../engine/fiveletters/game.ts";
+import { LEN, TRIES, hintLetter, keyMarks, score } from "../engine/fiveletters/game.ts";
 import { goHome, haptic, hapticLevel, loadPack, logPlay } from "./bridge.js";
 import { celebrate, openWipe } from "./celebrate.js";
 
@@ -17,9 +17,11 @@ const results = () => read().results ?? {};
 // The next word to play: the first unplayed number after `from`, wrapping round to the start.
 const nextFree = (from = 0) => { const r = results(); for (let i = 1; i <= TOTAL; i++) { const n = ((from + i - 1) % TOTAL) + 1; if (!r[n]) return n; } return 1; };
 
+// Rapid fire (Colin 12/2): no flip and no wait after Enter, for quick opening guesses. Off by default.
+const rapid = () => !!read().rapid;
 let s, busy = false, hint = null;
 function fresh(n = nextFree(s?.n ?? 0), replay = false) {
-  s = { n, answer: words.answers[n - 1], guesses: [], cur: "", shown: [], done: false, started: Date.now(), replay };
+  s = { n, answer: words.answers[n - 1], guesses: [], cur: "", shown: [], given: [], done: false, started: Date.now(), replay };
   store({ saved: s });
   hint = null;
   say("");
@@ -40,7 +42,8 @@ function render(flipRow = -1, winRow = -1) {
   }
   $("grid").innerHTML = cells.join("");
   const keys = keyMarks(s.guesses, s.answer);
-  const key = (l) => `<button class="k ${flipRow >= 0 ? "" : keys[l] ?? ""}" data-k="${l}">${l.toUpperCase()}</button>`;
+  const ringed = (l) => (s.given ?? []).includes(l) && keys[l] !== "r" && keys[l] !== "n"; // a hinted letter you haven't found yet
+  const key = (l) => `<button class="k ${flipRow >= 0 ? "" : ringed(l) ? "spot" : keys[l] ?? ""}" data-k="${l}">${l.toUpperCase()}</button>`;
   $("pad").innerHTML = ["qwertyuiop", "asdfghjkl"].map((r) => `<div class="kr">${[...r].map(key).join("")}</div>`).join("")
     + `<div class="kr"><button class="k wide" data-k="enter">Enter</button>${[..."zxcvbnm"].map(key).join("")}<button class="k wide" data-k="del" aria-label="Delete">Delete</button></div>`;
   const won = s.guesses.at(-1) === s.answer;
@@ -49,10 +52,17 @@ function render(flipRow = -1, winRow = -1) {
   $("viewBar").hidden = !s.view;
   $("hint").hidden = !hint;
   if (hint) {
-    $("hintStep").textContent = `Step ${hint.step + 1} of 2`;
-    $("hintTitle").textContent = hint.step ? `It's ${/[aefhilmnorsx]/.test(s.answer[hint.spot]) ? "an" : "a"} ${s.answer[hint.spot].toUpperCase()}` : `Look at letter ${hint.spot + 1}`;
-    $("hintBody").textContent = hint.step ? "It stays faint in your row until you type it." : "This is the first letter you haven't found yet.";
-    $("hintNextLabel").textContent = hint.step ? "Done" : "Show me";
+    // One step (Colin 12/2): a letter you don't have yet, or once you have them all, where one goes.
+    const ch = hint.letter ?? s.answer[hint.spot], an = /[aefhilmnorsx]/.test(ch) ? "an" : "a";
+    $("hintStep").textContent = "Hint";
+    $("hintTitle").textContent = hint.letter ? `The word has ${an} ${ch.toUpperCase()}` : `Letter ${hint.spot + 1} is ${an} ${ch.toUpperCase()}`;
+    $("hintBody").textContent = hint.letter ? "Its key is ringed in blue. Where it goes is up to you." : "It stays faint in your row until you type it.";
+    $("hintNextLabel").textContent = "Got it";
+    // Upright (phone, upright iPad) the card sits just above the keyboard, so the ringed key shows. Sideways iPad has its own spot.
+    if (!document.documentElement.classList.contains("land")) {
+      const ph = document.querySelector(".phone").getBoundingClientRect(), pad = $("pad").getBoundingClientRect();
+      $("hint").style.bottom = `${Math.round(ph.bottom - pad.top + 10)}px`;
+    }
   }
 }
 function press(k) {
@@ -78,8 +88,15 @@ function submit() {
   s.cur = "";
   const won = s.guesses[row] === s.answer, lost = !won && s.guesses.length === TRIES;
   s.done = won || lost;
-  busy = true;
   store({ saved: s.done ? null : s });
+  if (rapid()) { // colours at once, ready for the next guess
+    haptic("tap");
+    render();
+    if (won) finish(row);
+    if (lost) lose();
+    return;
+  }
+  busy = true;
   render(row);
   [0, 1, 2, 3, 4].forEach((i) => setTimeout(() => haptic("tap"), i * 140 + 260));
   setTimeout(() => {
@@ -121,19 +138,15 @@ document.addEventListener("keydown", (e) => {
 $("hintBtn").onclick = () => {
   if (s.done || busy) return;
   if (hint) { hint = null; return render(); }
-  const spot = hintSpot(s.guesses, s.answer, s.shown);
-  if (spot < 0) return say("You've found every letter");
+  const h = hintLetter(s.guesses, s.answer, (s.given ??= []), s.shown);
+  if (!h) return say("You've found every letter");
   haptic("pick");
-  hint = { spot, step: 0 };
+  if ("letter" in h) s.given.push(h.letter); else s.shown.push(h.spot);
+  hint = h;
+  store({ saved: s });
   render();
 };
-$("hintNext").onclick = () => {
-  if (!hint) return;
-  if (hint.step) { hint = null; store({ saved: s }); return render(); }
-  hint.step = 1;
-  s.shown.push(hint.spot);
-  render();
-};
+$("hintNext").onclick = () => { hint = null; render(); };
 $("hintClose").onclick = () => { hint = null; render(); };
 $("newBtn").onclick = () => { haptic("pick"); if (!s.done && s.guesses.length && !s.replay) store({ streak: 0 }); fresh(); };
 
@@ -167,6 +180,12 @@ $("words").onclick = (e) => { if (e.target === $("words")) $("words").hidden = t
 $("againBtn").onclick = () => { haptic("pick"); fresh(s.n, true); };
 $("allBtn").onclick = () => { haptic("pick"); showWords(); };
 $("backBtn").onclick = () => goHome();
+// Game settings (the gear): Rapid fire.
+const showRapid = () => $("rapidSw").setAttribute("aria-checked", String(rapid()));
+$("setBtn").onclick = () => { haptic("pick"); showRapid(); $("settings").hidden = false; };
+$("rapidSw").onclick = () => { haptic("pick"); store({ rapid: !rapid() }); showRapid(); };
+$("setDone").onclick = () => { $("settings").hidden = true; };
+$("settings").onclick = (e) => { if (e.target === $("settings")) $("settings").hidden = true; };
 
 // The next word in order each time you open it, unless a game is half played (a half game from before numbers is dropped).
 const saved = read().saved;

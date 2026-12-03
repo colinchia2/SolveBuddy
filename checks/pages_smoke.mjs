@@ -1666,6 +1666,46 @@ for (const u of ["starbattle.html?pack=double&p=3", "starbattle.html?pack=triple
   check(`Five Letters: "${r.bad}", a guess colours 5 tiles (${r.colored}) and its keys (${r.key}), the word wins (${r.won})`, /not in the word list/.test(r.bad) && r.colored === 5 && /\b[rnm]\b/.test(r.key) && r.won);
 }
 
+// Five Letters (Colin 12/2, option A of docs/design/fiveletters_settings_mockup.html): Hint / Next word / All words on top,
+// the keyboard at the very bottom, the hint card above the keyboard; Hint gives a letter you don't have (ringed key),
+// then where one goes; Rapid fire (the gear) colours a guess at once and takes the next one straight away.
+{
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
+  const p = await ctx.newPage();
+  p.on("pageerror", (e) => errors.push(`${p.url()}: ${e.message}`));
+  await p.goto(`${BASE}fiveletters.html`); await p.waitForTimeout(800);
+  await p.evaluate(() => localStorage.setItem("solvebuddy.fiveletters", JSON.stringify({ saved: { n: 1, answer: "trail", guesses: ["crane", "brain"], cur: "", shown: [], given: [], done: false, started: Date.now() } })));
+  await p.reload(); await p.waitForTimeout(1000);
+  const box = (sel) => p.evaluate((q) => { const r = document.querySelector(q).getBoundingClientRect(); return { top: r.top, bottom: r.bottom }; }, sel);
+  const dock = await box("#dock"), grid = await box("#grid"), pad = await box("#pad");
+  const scr = await box(".screen"), layout = dock.bottom < grid.top && pad.top > grid.bottom && pad.bottom >= scr.bottom - 30; // the keyboard ends the screen
+  const ask = async () => { await p.click("#hintBtn"); await p.waitForTimeout(250); return p.evaluate(() => document.getElementById("hintTitle").textContent); };
+  const h1 = await ask();
+  const card = await box("#hint"), ring1 = await p.evaluate(() => document.querySelector('[data-k="t"]').classList.contains("spot"));
+  await p.click("#hintNext"); await p.waitForTimeout(250);
+  const h2 = await ask(); await p.click("#hintNext"); await p.waitForTimeout(250);
+  const h3 = await ask(); await p.click("#hintNext"); await p.waitForTimeout(250);
+  const rings = await p.evaluate(() => [...document.querySelectorAll(".k.spot")].map((k) => k.dataset.k).join(""));
+  check(`Five Letters top bar: buttons above the board (${dock.bottom < grid.top}), keyboard at the bottom (${Math.round(pad.bottom)}), hint card above the keys (${Math.round(card.bottom)} ≤ ${Math.round(pad.top)})`,
+    layout && card.bottom <= pad.top + 2);
+  check(`Five Letters hint: "${h1}" (T ringed ${ring1}), "${h2}", then "${h3}"; ringed keys ${rings}`,
+    h1 === "The word has a T" && ring1 && h2 === "The word has an L" && h3 === "Letter 1 is a T" && rings === "tl");
+  await p.click("#setBtn"); await p.waitForTimeout(200);
+  const off = await p.getAttribute("#rapidSw", "aria-checked");
+  await p.click("#rapidSw"); await p.click("#setDone");
+  const r = await p.evaluate(async () => {
+    const press = (k) => document.querySelector(`[data-k="${k}"]`).click();
+    for (const l of "plait") press(l); press("enter");
+    const flips = document.querySelectorAll(".ft.flip").length, colored = document.querySelectorAll('.ft[data-r="2"].r, .ft[data-r="2"].n, .ft[data-r="2"].m').length;
+    for (const l of "tr") press(l); // straight away
+    const typed = document.querySelectorAll('.ft[data-r="3"].full').length;
+    return { flips, colored, typed, rapid: JSON.parse(localStorage.getItem("solvebuddy.fiveletters")).rapid };
+  });
+  check(`Five Letters Rapid fire: off by default (${off}); on, a guess colours at once (${r.colored} tiles, ${r.flips} flipping) and the next row types straight away (${r.typed})`,
+    off === "false" && r.rapid === true && r.colored === 5 && r.flips === 0 && r.typed === 2);
+  await ctx.close();
+}
+
 // Star Battle route hints (Colin 11/6): a hint walks to the next star and shows pretend marks when it tries one. A long
 // route asks first, and "Just show me the star" puts a right star on the board and closes the hint.
 {

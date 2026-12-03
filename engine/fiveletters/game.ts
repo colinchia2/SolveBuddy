@@ -31,3 +31,14 @@ export function hintSpot(guesses: string[], answer: string, shown: number[]) {
   for (let i = 0; i < LEN; i++) if (!got.has(i)) return i;
   return -1;
 }
+// The hint (Colin 12/2, mockup docs/design/fiveletters_settings_mockup.html): a letter in the word you haven't found yet
+// (not green or orange on the keyboard, not given before), first in word order. Once every letter is found, where one
+// goes instead (hintSpot). null = nothing left to give.
+export function hintLetter(guesses: string[], answer: string, given: string[], shown: number[]):
+  { letter: string } | { spot: number } | null {
+  const keys = keyMarks(guesses, answer);
+  const letter = [...answer].find((ch) => keys[ch] !== "r" && keys[ch] !== "n" && !given.includes(ch));
+  if (letter) return { letter };
+  const spot = hintSpot(guesses, answer, shown);
+  return spot < 0 ? null : { spot };
+}

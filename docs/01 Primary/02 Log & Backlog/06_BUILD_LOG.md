@@ -2,6 +2,20 @@
 
 Newest first.
 
+## 2026-12-03 — Five Letters: buttons on top, Rapid fire, a letter hint
+- Colin picked option A of https://claude.ai/artifact/WYGz8LtY3fn8rwBp9jmnUA (`docs/design/fiveletters_settings_mockup.html`).
+- Hint, Next word and All words moved to a slim row under the title (`.dock.top`); a gear top right opens Game settings;
+  the keyboard ends the screen. The hint card sits just above the keyboard (placed from the keyboard's real position)
+  so the ringed key shows; sideways iPad keeps its own spot. Upright iPad: slim top row and the board at 0.78 so the
+  keyboard still fits.
+- Hint is now one step: `hintLetter()` in engine/fiveletters/game.ts gives a letter in the word you haven't found
+  (not green/orange, not given before, in word order) and rings its key blue (`s.given`); once you have them all, it
+  says where one goes (old faint-letter way, `s.shown`).
+- Rapid fire (Game settings, off by default, saved as `rapid` in `solvebuddy.fiveletters`): no flip, no wait; a guess
+  colours at once and the next row takes typing straight away. Wins still celebrate.
+- Checks: run_all "Five Letters hint: T, then L, then spot 1, then nothing"; pages_smoke top bar layout, hint letters +
+  ringed keys, Rapid fire. All PASS.
+
 ## 2026-12-03 — Tap the streak on Library
 - Colin: tap "6 weeks" on the home screen and land on the streak detail.
 - The streak is now a button (same look, dims on press, a "pick" buzz). `openStatsView("week")` in bridge.js leaves the

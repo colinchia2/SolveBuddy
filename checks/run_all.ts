@@ -528,6 +528,12 @@ check("Nonogram's iPad clue bar sits in the empty space, with bigger numbers", /
   const w = JSON.parse(readFileSync("packs/fiveletters-words.json", "utf8"));
   check("Five Letters scoring: repeated letters and right spots first", score("speed", "abide").join("") === "mmnmn" && score("erase", "speed").join("") === "nmmnn"
     && score("plant", "plant").join("") === "rrrrr" && score("llama", "hello").join("") === "nnmmm" && hintSpot(["plant"], "plumb", []) === 2);
+  // The hint (Colin 12/2): a letter you haven't found (in word order, never one already given), then where one goes.
+  const { hintLetter } = await import("../engine/fiveletters/game.ts");
+  const hl = [hintLetter(["crane", "brain"], "trail", [], []), hintLetter(["crane", "brain"], "trail", ["t"], []),
+    hintLetter(["crane", "brain"], "trail", ["t", "l"], []), hintLetter(["trail"], "trail", [], [])];
+  check(`Five Letters hint: ${JSON.stringify(hl)} = T, then L, then spot 1, then nothing`,
+    JSON.stringify(hl) === '[{"letter":"t"},{"letter":"l"},{"spot":0},null]');
   check(`Five Letters words: ${w.answers.length} answers, all guessable and five letters`, w.answers.length > 500 && w.answers.every((x: string) => x.length === 5 && w.guesses.includes(x)));
 }
 
