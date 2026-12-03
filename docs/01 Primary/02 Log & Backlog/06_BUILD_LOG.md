@@ -2,6 +2,16 @@
 
 Newest first.
 
+## 2026-12-02 — Every game counts toward the week
+- Colin: he finished a game Wednesday but Wednesday showed nothing on Stats. Cause: Five Letters, Groups and Block Drop
+  never wrote to the solve log, so the week and streak never saw them. The day maths was fine (phone's local days).
+- Fix (pages only): `logPlay(g, ms)` in bridge.js logs `{ g, x: 1, ms }`. A Five Letters word counts won or missed (not
+  a replay); a cleared Groups board counts; a Block Drop game over counts. `x` entries count in allSolves() (week,
+  streak, week detail, which names them via EXTRA_GAMES) but stay out of solves() (per-pack stats, ticks, best times).
+- Old plays of these games had no time stamp, so today's earlier word can't be added back.
+- Checks: run_all "every game counts toward the week"; pages_smoke "the won word counts toward the week, the replay
+  doesn't". run_all 72 PASS, pages_smoke all PASS.
+
 ## 2026-11-11 — Star Battle: one-star Hard level (50 puzzles)
 - Colin: "a lot more hard one star star battles". He chose a new Hard level between Easy and Expert, 50 puzzles.
 - Hard = 8×8, one star, needs a group move ("2 regions, 2 rows" etc.) but never a What if. Of 6 tries per slot the one with

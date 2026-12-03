@@ -3,7 +3,7 @@
 // answers[n - 1]); you play them in order, and "All words" lists every number with how it went. A finished word opens
 // read-only; "Play it again" replays it without changing your record. Saved under WORDS_KEY: results { n: { won, g } }.
 import { LEN, TRIES, hintSpot, keyMarks, score } from "../engine/fiveletters/game.ts";
-import { goHome, haptic, hapticLevel, loadPack } from "./bridge.js";
+import { goHome, haptic, hapticLevel, loadPack, logPlay } from "./bridge.js";
 import { celebrate, openWipe } from "./celebrate.js";
 
 const WORDS_KEY = "solvebuddy.fiveletters";
@@ -94,13 +94,19 @@ function finish(row) {
   haptic("success");
   const d = read(), n = (d.streak ?? 0) + 1;
   if (s.replay) store({ saved: null });
-  else store({ played: (d.played ?? 0) + 1, won: (d.won ?? 0) + 1, streak: n, best: Math.max(d.best ?? 0, n), saved: null, results: { ...results(), [s.n]: { won: true, g: s.guesses } } });
+  else {
+    store({ played: (d.played ?? 0) + 1, won: (d.won ?? 0) + 1, streak: n, best: Math.max(d.best ?? 0, n), saved: null, results: { ...results(), [s.n]: { won: true, g: s.guesses } } });
+    logPlay("fiveletters", Date.now() - (s.started ?? Date.now()));
+  }
   celebrate({ title: "Five Letters", level: `In ${s.guesses.length} ${s.guesses.length === 1 ? "try" : "tries"}`, facts: { ms: Date.now() - (s.started ?? Date.now()), hints: 0 }, hasNext: true, onNext: fresh, delay: 1100 });
 }
 function lose() {
   const d = read();
   if (s.replay) store({ saved: null });
-  else store({ played: (d.played ?? 0) + 1, streak: 0, saved: null, results: { ...results(), [s.n]: { won: false, g: s.guesses } } });
+  else {
+    store({ played: (d.played ?? 0) + 1, streak: 0, saved: null, results: { ...results(), [s.n]: { won: false, g: s.guesses } } });
+    logPlay("fiveletters", Date.now() - (s.started ?? Date.now()));
+  }
   say(`The word was ${s.answer.toUpperCase()}`);
   haptic("warn");
 }

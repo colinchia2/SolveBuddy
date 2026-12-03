@@ -1,7 +1,7 @@
 // Stats detail screens (Colin 11/1, mockup https://claude.ai/artifact/34Nyu3RKJkLN5ZdvCsLJ76): tap a card on Stats
 // and its own page opens, one level deeper; "‹ Stats" goes back. The filter (All or one puzzle) carries over, except
 // the streak, which always counts every puzzle. All from the solve log on this device, plain rules, no AI.
-import { GAMES, allSolves, frames, hintAmount, hintShort, loadPack, openPack } from "./bridge.js";
+import { EXTRA_GAMES, GAMES, allSolves, frames, hintAmount, hintShort, loadPack, openPack } from "./bridge.js";
 import { LOOK, WEEK_GOAL, dayKey, esc, fmt, streaks, weekCounts, weekKey, weekStart } from "./screens.js";
 import { DAY, LEVELS, NOT_TRICKS, STAR, card, clockCard, emptyNote, groups, head, hintFree, packInfo, plural, thirds, tips } from "./stats.js";
 
@@ -10,7 +10,7 @@ const md = (t) => new Date(t).toLocaleDateString("en-US", { month: "short", day:
 const dot = (g) => `<i class="sd-dot" style="background:${LOOK[g]?.ink ?? "var(--muted)"}"></i>`;
 const avg = (a) => a.reduce((x, y) => x + y, 0) / Math.max(1, a.length);
 const median = (a) => { const s = [...a].sort((x, y) => x - y); return s[Math.floor(s.length / 2)] ?? 0; };
-const name = (g, pack, one) => (one ? packInfo(g, pack).label : `${GAMES[g]?.name ?? g} · ${packInfo(g, pack).label}`);
+const name = (g, pack, one) => (EXTRA_GAMES[g] ?? (one ? packInfo(g, pack).label : `${GAMES[g]?.name ?? g} · ${packInfo(g, pack).label}`));
 const kpis = (list) => `<div class="sd-kpis">${list.map(([b, s]) => `<div class="sd-kpi"><b>${b}</b><span>${s}</span></div>`).join("")}</div>`;
 const row = (cols, html) => `<div class="sd-row" style="grid-template-columns:${cols}">${html}</div>`;
 const bar = (pct, color) => `<span class="sd-bar"><i style="width:${Math.max(0, Math.min(100, pct)).toFixed(1)}%;background:${color}"></i></span>`;

@@ -2208,6 +2208,8 @@ for (const u of ["starbattle.html?pack=double&p=3", "starbattle.html?pack=triple
   const replaySub = await p.textContent("#sub");
   await type(answers[0]);
   const played = await p.evaluate(() => { const d = JSON.parse(localStorage.getItem("solvebuddy.fiveletters")); return `${d.played}/${Object.keys(d.results).length}`; });
+  const weekPlays = await p.evaluate(() => JSON.parse(localStorage.getItem("solvebuddy.solves") || "[]").filter((e) => e.g === "fiveletters" && e.x).length);
+  check(`Five Letters: the won word counts toward the week, the replay doesn't (${weekPlays} in the log)`, weekPlays === 1);
   check(`Five Letters numbered words: "${sub1}" → won → "${sub2}"; All words ${tiles}; ${sum}; #1 opens "${view.sub}" read-only (${view.pad && view.bar}); replay "${replaySub}" leaves the record at ${played}`,
     sub1 === "#1 · Try 1 of 6" && sub2 === "#2 · Try 1 of 6" && tiles === "won:1 TRY now:PLAYING -:" && /^1 played 1 won 1\.0/.test(sum)
     && view.sub === "#1 · Solved in 1" && view.pad && view.bar && replaySub === "#1 · Try 1 of 6 · replay" && played === "1/1");

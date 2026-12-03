@@ -545,4 +545,20 @@ check("Nonogram's iPad clue bar sits in the empty space, with bigger numbers", /
     && pages.every((h) => h.includes("font/woff2;base64") && !/(href|src)="https?:/.test(h) && !h.includes("fonts.googleapis")));
 }
 
+// Every game counts toward the week (Colin 12/2: a Five Letters word didn't count). Pack-less games log a play that
+// the streak sees and per-pack stats don't.
+{
+  const b = await import("../web/bridge.js"), sc = await import("../web/screens.js");
+  const store: Record<string, string> = {}, old = (globalThis as any).localStorage;
+  (globalThis as any).localStorage = { getItem: (k: string) => store[k] ?? null, setItem: (k: string, v: string) => { store[k] = String(v); }, removeItem: (k: string) => { delete store[k]; } };
+  b.logPlay("fiveletters", 5000); b.logPlay("groups", 5000); b.logPlay("blocks", 5000);
+  const week = sc.weekCounts(b.allSolves())[sc.weekKey(Date.now())] ?? 0, perPack = b.solves().length;
+  (globalThis as any).localStorage = old;
+  const src = (f: string) => readFileSync(`web/${f}.js`, "utf8");
+  const wiredPlays = (src("fiveletters").match(/logPlay\("fiveletters"/g) ?? []).length === 2 && src("groups").includes('logPlay("groups"') && src("blocks").includes('logPlay("blocks"');
+  const games = Object.keys(b.GAMES).every((g) => src(g).includes(`logSolve({ hd: s.hd, g: "${g}"`));
+  check(`every game counts toward the week: 3 plays = ${week} this week, ${perPack} in per-pack stats; won + missed words, Groups, Block Drop and all pack games log`,
+    week === 3 && perPack === 0 && wiredPlays && games);
+}
+
 if (failed) process.exit(1);

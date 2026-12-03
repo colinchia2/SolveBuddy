@@ -1,7 +1,7 @@
 // Groups page (Colin 11/6, mockup https://claude.ai/artifact/VXRHLipgS4hsHdEqGSAUqM): make your own word groups, tap a word to see
 // every group it's in, and play games built from your live groups. Rules in engine/groups/game.ts.
 import { MAX, MIN, SIZE, STARTERS, bestFour, cleanWords, deal, inGroups, same, shuffled, traps } from "../engine/groups/game.ts";
-import { goHome, haptic } from "./bridge.js";
+import { goHome, haptic, logPlay } from "./bridge.js";
 import { celebrate } from "./celebrate.js";
 
 const KEY = "solvebuddy.groups";
@@ -129,6 +129,7 @@ function check() {
     play.sel = [];
     play.say = "";
     draw();
+    if (!play.left.length) logPlay("groups", Date.now() - play.at);
     if (!play.left.length) celebrate({ title: "Groups", level: "", facts: { ms: Date.now() - play.at, hints: 0 }, hasNext: true, onNext: () => start(bestFour(groups())), delay: 700 });
     return;
   }

@@ -182,7 +182,12 @@ export const FRESH_AT = globalThis.SB_FRESH_AT ?? 1793655720685; // 2026-11-02 (
 export function allSolves() {
   try { return JSON.parse(localStorage.getItem(LOG_KEY) || "[]"); } catch { return []; }
 }
-export const solves = () => allSolves().filter((e) => (e?.at ?? 0) >= FRESH_AT);
+export const solves = () => allSolves().filter((e) => (e?.at ?? 0) >= FRESH_AT && !e.x);
+// Games with no packs (Colin 12/2: "complete any game, it counts as one"): a finished Five Letters word (won or missed),
+// a cleared Groups board and a Block Drop game over go in the log marked x, so they count toward the week and the
+// streak (allSolves) but stay out of solves(), which is per pack and per puzzle.
+export const EXTRA_GAMES = { fiveletters: "Five Letters", groups: "Groups", blocks: "Block Drop" };
+export const logPlay = (g, ms) => logSolve({ g, x: 1, ms: Math.max(0, Math.round(ms || 0)) });
 // Hint detail for Stats (Colin 11/1): s.hd = { steps: [asked, reached Explain, reached Show me], tricks: { name: times } }.
 // It rides along in the saved game and the solve log; s.hints (the thirds count) stays the one the screens show.
 // Hint history (Colin 11/1): d.log = each hint in order, { t: ms into the puzzle, k: its trick, n: how far it went

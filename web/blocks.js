@@ -1,7 +1,7 @@
 // Block Drop play page (Colin, 10/22): the falling-blocks game, endless, in the puzzles' look.
 // The rules live in engine/blocks/game.ts; this page owns time (gravity, lock delay), touch and drawing.
 import { W, H, cellsOf, ghost, gravityMs, grounded, hardDrop, holdPiece, lock, move, newGame, rotate, softDrop } from "../engine/blocks/game.ts";
-import { BLOCKS_KEY, blockScores, goHome, isTablet, haptic, smoothClose } from "./bridge.js";
+import { BLOCKS_KEY, blockScores, goHome, isTablet, haptic, logPlay, smoothClose } from "./bridge.js";
 import { openWipe } from "./celebrate.js";
 
 const $ = (id) => document.getElementById(id);
@@ -260,6 +260,7 @@ function gameOver() {
   const old = blockScores();
   const best = s.score > 0 && s.score > (old.best ?? 0);
   store({ best: Math.max(old.best ?? 0, s.score), bestLines: Math.max(old.bestLines ?? 0, s.lines), played: (old.played ?? 0) + 1, saved: null });
+  logPlay("blocks", playedMs());
   haptic("thud");
   for (let y = H - 1; y >= 0; y--) {
     setTimeout(() => {
