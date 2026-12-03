@@ -108,9 +108,9 @@ Read this first in any new session ("pick up SolveBuddy"). Short on purpose.
 1. `node scripts/build_site.ts`, `node checks/run_all.ts` (all PASS), and with `node web/server.ts` running,
    `node checks/pages_smoke.mjs` (hidden Chrome, no tabs; Colin asked not to drive his Chrome).
 2. `git push` = pages live on GitHub Pages; the phone gets them after open, ~15s, quit, reopen twice.
-3. Only if the app shell changed (or to refresh the packed starting copy): in `C:\dev\SolveBuddyApp`,
-   `node scripts/pull-pages.mjs`, bundle check (`npx expo export --platform ios`), fingerprint must still be
-   513e3eaf… (`npx expo-updates fingerprint:generate --platform ios`), then
+3. Only if the app shell changed (or to refresh the packed starting copy): in `~/dev/SolveBuddyApp` (Mac, Node 24 via
+   `fnm exec --using=24`), `node scripts/pull-pages.mjs`, bundle check (`npx expo export --platform ios`), fingerprint
+   must still be a8d890c0… = build 4 (`npx expo-updates fingerprint:generate --platform ios`; 12/3), then
    `npx eas-cli update --channel production --environment production --message "…" --non-interactive`.
    Never an EAS build without Colin's explicit go.
 

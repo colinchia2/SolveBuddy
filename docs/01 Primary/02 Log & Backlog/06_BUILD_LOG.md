@@ -2,6 +2,16 @@
 
 Newest first.
 
+## 2026-12-03 — Three tabs: Library · Stats · Import (Packs tab gone)
+- Colin: Packs only repeated Library, and "Get more packs" looped back to the same list. Mockup (real screens):
+  https://claude.ai/artifact/9WbHxk6tfCnXDQQkNPYxyR (`docs/design/three_tabs_mockup.html`), approved ("good, go").
+- Pages: no "Get more / More … packs" link on a game's packs or a pack; the browser tab bar is three wide.
+  `packs.html` is still built and packed, only so an older app copy (with the Packs tab) still opens it.
+- App (`~/dev/SolveBuddyApp`): the Packs Tab.Screen is gone; a page asking for a tab that isn't there (old "Packs") is
+  ignored (`TAB_NAMES`). OTA, fingerprint a8d890c0 = build 4, unchanged. `scripts/pull-pages.mjs` now reads
+  `~/Code/Buddies/SolveBuddy/_site` (it still pointed at OneDrive from before the Mac move).
+- Checks: pages_smoke "no Get more link, tabs Library · Stats · Import". All PASS.
+
 ## 2026-12-03 — Five Letters: buttons on top, Rapid fire, a letter hint
 - Colin picked option A of https://claude.ai/artifact/WYGz8LtY3fn8rwBp9jmnUA (`docs/design/fiveletters_settings_mockup.html`).
 - Hint, Next word and All words moved to a slim row under the title (`.dock.top`); a gear top right opens Game settings;

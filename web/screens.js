@@ -141,7 +141,7 @@ export const tabIcon = (name, size = 22) => `<svg width="${size}" height="${size
 
 // The tab bar a browser shows (the app hides it and uses Apple's native one).
 export function tabs(current) {
-  const t = [["home", "Library"], ["packs", "Packs"], ["stats", "Stats"], ["import", "Import"]]; // Import 4th (Colin, 10/22)
+  const t = [["home", "Library"], ["stats", "Stats"], ["import", "Import"]]; // Packs tab gone (Colin 12/3: Library lists every pack)
   return `<nav class="tabs" aria-label="Tabs">${t.map(([p, label]) =>
     `<a href="${p}.html"${p === current ? ' aria-current="page"' : ""}>${tabIcon(p)}${label}</a>`).join("")}</nav>`;
 }

@@ -3,7 +3,7 @@
 // half-done ones offer Resume or Restart (approved mockup, canvas row "Game page", Colin 10/21).
 import { GAMES, OPEN_PACK_KEY, blockScores, clearSaved, finalBoard, haptic, hopToStats, inApp, openStatsView, loadPack, openGame, post, savedGame, smoothClose, solves, solvedIn } from "./bridge.js";
 import { boardPreview } from "./preview.js";
-import { $, CHEVRON, DOWNLOAD, FLAME, LOOK, esc, fmt, gameIcon, headerLogo, ring, setParts, streaks, tabs } from "./screens.js";
+import { $, CHEVRON, FLAME, LOOK, esc, fmt, gameIcon, headerLogo, ring, setParts, streaks, tabs } from "./screens.js";
 
 const data = {}; // "sudoku/easy" → the pack file (its puzzles draw the little preview)
 for (const [g, game] of Object.entries(GAMES))
@@ -162,7 +162,7 @@ function renderView(moved) {
         }).join("")}</div></div>`).join("")}
       ${g === "nonogram" ? `<p class="c-lead">Size is the level: bigger pictures, longer clues.</p>` : ""}
       ${g === "shikaku" ? `<p class="c-lead">Size is the level: bigger boards, more patches.</p>` : ""}
-      ${moreLink(`Get more ${game.name} packs`)}`;
+      `; // no "Get more packs" link (Colin 12/3: three tabs, every pack is already here)
   } else {
     const s = game.sets[at.set];
     const { group, short } = setParts(s.name);
@@ -183,7 +183,7 @@ function renderView(moved) {
         </section>`;
       }).join("")}
       <div class="gp-key"><span><i class="solved"></i>Solved, best time</span><span><i class="progress"></i>In progress</span></div>
-      ${moreLink(`More ${game.name} packs`)}`;
+      `;
   }
   v.onclick = (e) => {
     const b = e.target.closest("button");
@@ -192,13 +192,11 @@ function renderView(moved) {
     if (act === "back") go(null);
     else if (act === "packs") go({ g });
     else if (act === "rules") openRules(g);
-    else if (act === "more") inApp ? post({ type: "tab", name: "Packs" }) : (location.href = "packs.html");
     else if (b.dataset.set) go({ g, set: Number(b.dataset.set) });
     else if (b.dataset.p) tapTile(g, b.dataset.k, Number(b.dataset.p), b.dataset.state);
   };
 }
 
-const moreLink = (title) => `<button class="c-link" data-act="more">${DOWNLOAD}${title}</button>`;
 
 function tapTile(g, k, p, state) {
   const q = `?pack=${k}&p=${p}`;

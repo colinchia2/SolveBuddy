@@ -32,9 +32,9 @@ await page.waitForTimeout(600);
 await page.click('[data-game="starbattle"]');
 await page.waitForTimeout(400);
 const packs = await page.evaluate(() => ({ head: [...document.querySelectorAll(".c-ghead")].map((e) => e.textContent),
-  rows: [...document.querySelectorAll(".c-row .g > b")].map((e) => e.textContent), more: !!document.querySelector('.c-link[data-act="more"]') }));
-check(`Star Battle shows 3 packs under ${packs.head.join(", ")} (${packs.rows.join(", ")}), Get more packs link`,
-  packs.rows.join() === "Single,Double,Triple" && packs.head.join() === "Starter" && packs.more);
+  rows: [...document.querySelectorAll(".c-row .g > b")].map((e) => e.textContent), more: !!document.querySelector('.c-link[data-act="more"]'), tabs: [...document.querySelectorAll(".tabs a")].map((a) => a.textContent.trim()) }));
+check(`Star Battle shows 3 packs under ${packs.head.join(", ")} (${packs.rows.join(", ")}), no Get more link (${!packs.more}), tabs ${packs.tabs.join(" · ")} (Colin 12/3)`,
+  packs.rows.join() === "Single,Double,Triple" && packs.head.join() === "Starter" && !packs.more && packs.tabs.join() === "Library,Stats,Import");
 // One pack: the short name, solved tiles with no star badge, the key down to two.
 await page.click('.c-row[data-set="0"]');
 await page.waitForTimeout(400);
