@@ -2,6 +2,14 @@
 
 Newest first.
 
+## 2026-12-03 — Tap the streak on Library
+- Colin: tap "6 weeks" on the home screen and land on the streak detail.
+- The streak is now a button (same look, dims on press, a "pick" buzz). `openStatsView("week")` in bridge.js leaves the
+  same note "See your hints" uses (`{ view, when }`) and switches to Stats (app) or goes to stats.html (browser); Stats'
+  `openFromNote` opens "Your streak" and uses the note up. Pages only.
+- Checks: pages_smoke "Library streak tap opens Stats on Your streak, and Stats opens plain afterwards" and "Streak tap
+  in the app". run_all all PASS, pages_smoke 182 PASS.
+
 ## 2026-12-02 — Many more Star Battles
 - Colin: "at least get it up to like 200 … is it crazy to have 100 of each?" Single is now 100 Easy, 100 Hard and
   100 Expert (was 10/50/10). Double went from 10 to 50 (all Expert).

@@ -238,6 +238,12 @@ export function openSolve(at) {
   if (inApp) goHome();
   else location.href = "stats.html";
 }
+// Tap the streak on Library (Colin 12/2): Stats opens its week and streak screen. Same note as "See your hints".
+export function openStatsView(kind) {
+  try { localStorage.setItem(OPEN_SOLVE_KEY, JSON.stringify({ view: kind, when: Date.now() })); } catch {}
+  if (inApp) post({ type: "tab", name: "Stats" });
+  else location.href = "stats.html";
+}
 export function hopToStats(left) {
   if (!inApp) return false;
   if (left?.openSolve) {

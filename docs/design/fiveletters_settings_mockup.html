@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Five Letters Settings</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: SolveBuddy's own calm app look (port, don't redesign): warm paper, glass buttons, app fonts.
+   IDEA: four real phone screens side by side, a mid-game word on each.
+   PICTURE: the phones themselves; the changed parts get a thin blue ring.
+   COLOUR and TYPE: app tokens from web/common.css; Bricolage titles, Inter text.
+   LAYOUT: phones in a wrapping row, a short caption under each, one line on top. */
+:root { color-scheme: light; --bg: #F6F4F1; --page: #E9E5DF; --ink: #2A211B; --body: #4E433A; --muted: #6B5D52; --line: #E3DCD3;
+  --board: #FFFDF9; --brand: #2F6FD6; --r: #2E9E5B; --n: #E8A33D; --m: #8A7E74;
+  --disp: 'Bricolage Grotesque', system-ui, sans-serif; --text: Inter, system-ui, sans-serif; }
+* { box-sizing: border-box; min-width: 0; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 16px/1.5 var(--text); padding: 28px max(16px, 3vw) 48px; overflow-x: clip; }
+h1 { font: 800 30px/1.1 var(--disp); margin: 0 0 6px; text-align: center; text-wrap: balance; }
+.lede { margin: 0 auto 28px; max-width: 62ch; text-align: center; color: var(--body); }
+.row { display: flex; flex-wrap: wrap; gap: 28px; justify-content: center; }
+figure { margin: 0; width: 300px; max-width: 100%; display: flex; flex-direction: column; gap: 12px; }
+figcaption { font-size: 14px; color: var(--body); line-height: 1.45; } figcaption b { display: block; color: var(--ink); font-size: 16px; margin-bottom: 2px; }
+.phone { height: 600px; border-radius: 30px; overflow: hidden; position: relative; background: linear-gradient(160deg, #EEF0F4, var(--bg) 40%, #EEF1EC);
+  box-shadow: 0 22px 50px rgba(30,30,30,.16); display: flex; flex-direction: column; padding: 34px 14px 14px; gap: 10px; }
+.new { box-shadow: 0 0 0 2px var(--brand) !important; }
+header { display: grid; grid-template-columns: 44px 1fr 44px; align-items: center; }
+.sq { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: rgba(255,255,255,.75); border: 1px solid rgba(255,255,255,.9);
+  box-shadow: 0 2px 8px rgba(42,33,27,.08); color: var(--ink); }
+.title { text-align: center; } .title b { display: block; font: 800 20px/1.1 var(--disp); } .title span { font-size: 12px; color: var(--muted); }
+.tools { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; border-radius: 14px; }
+.tool { height: 36px; border-radius: 12px; background: rgba(255,255,255,.75); border: 1px solid rgba(255,255,255,.9); box-shadow: 0 2px 8px rgba(42,33,27,.07);
+  display: flex; align-items: center; justify-content: center; gap: 5px; font-size: 12.5px; font-weight: 600; color: var(--ink); }
+.tool.hint { color: var(--brand); }
+.say { min-height: 18px; text-align: center; font-size: 13px; font-weight: 600; color: var(--body); }
+.grid { display: grid; grid-template-columns: repeat(5, 44px); gap: 5px; justify-content: center; margin: auto 0; }
+.t { height: 44px; border-radius: 9px; border: 2px solid var(--line); background: var(--board); display: grid; place-items: center; font: 700 20px var(--text); }
+.t.r, .t.n, .t.m { color: #fff; border-color: transparent; } .t.r { background: var(--r); } .t.n { background: var(--n); color: var(--ink); } .t.m { background: var(--m); }
+.t.full { border-color: #B9AEA3; }
+.pad { display: grid; gap: 5px; margin-top: auto; }
+.kr { display: flex; gap: 3px; justify-content: center; }
+.k { flex: 1 1 0; height: 40px; border-radius: 7px; background: #E6E1DA; display: grid; place-items: center; font-size: 13px; font-weight: 600; }
+.k.w { flex: 1.6 1 0; font-size: 10.5px; }
+.k.r, .k.m { color: #fff; } .k.r { background: var(--r); } .k.m { background: var(--m); } .k.n { background: var(--n); }
+.k.spot { box-shadow: inset 0 0 0 2.5px var(--brand); background: #E4EDFB; color: var(--brand); }
+.scrim { position: absolute; inset: 0; background: rgba(42,33,27,.28); display: flex; align-items: flex-end; }
+.sheet { width: 100%; background: var(--bg); border-radius: 22px 22px 0 0; padding: 18px 16px 20px; display: flex; flex-direction: column; gap: 12px; }
+.sheet h2 { margin: 0; font: 800 22px var(--disp); }
+.opt { display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-radius: 14px; background: rgba(255,255,255,.65); }
+.opt span { flex: 1; font-size: 15px; font-weight: 600; } .opt small { display: block; font-size: 12px; font-weight: 400; color: var(--muted); line-height: 1.35; }
+.sw { width: 46px; height: 28px; border-radius: 14px; background: #D6CFC6; position: relative; flex: none; }
+.sw::after { content: ""; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 11px; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.2); }
+.sw.on { background: var(--r); } .sw.on::after { left: 21px; }
+.done { height: 46px; border-radius: 14px; background: var(--ink); color: #fff; display: grid; place-items: center; font-weight: 600; }
+.card { position: absolute; left: 12px; right: 12px; bottom: 182px; background: #fff; border-radius: 18px; padding: 14px 16px; box-shadow: 0 14px 34px rgba(42,33,27,.2); }
+.card small { font-size: 12px; font-weight: 700; color: var(--brand); } .card b { display: block; font: 800 20px/1.2 var(--disp); margin: 2px 0 4px; }
+.card p { margin: 0 0 10px; font-size: 13px; color: var(--body); }
+.card .done { height: 40px; }
+svg { flex: none; }
+</style>
+</head>
+<body>
+<h1>Five Letters: buttons on top, Rapid fire, a better Hint</h1>
+<p class="lede">Same look as today. The blue rings show what's new or has moved. Pick a top bar, A or B; the other two screens work the same with either.</p>
+<div class="row" id="row"></div>
+
+<script>
+{
+const ICON = {
+  back: '<path d="M19 12H5M12 19l-7-7 7-7"/>',
+  gear: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
+  hint: '<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/>',
+  next: '<path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"/>',
+  all: '<path d="M4 4h6v6H4z M14 4h6v6h-6z M4 14h6v6H4z M14 14h6v6h-6z"/>',
+  bolt: '<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',
+};
+const ic = (k, s = 18) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[k]}</svg>`;
+
+// Sample game: the word is TRAIL. Two guesses in, then the row being typed.
+const ROWS = [["CRANE", "mrrmm"], ["BRAIN", "mrrrm"]];
+const keyMark = { C: "m", N: "m", E: "m", B: "m", R: "r", A: "r", I: "r" };
+function grid(typing = "") {
+  const out = [];
+  for (let i = 0; i < 6; i++) {
+    const g = ROWS[i];
+    for (let j = 0; j < 5; j++) {
+      if (g) out.push(`<div class="t ${g[1][j]}">${g[0][j]}</div>`);
+      else if (i === ROWS.length && typing[j]) out.push(`<div class="t full">${typing[j]}</div>`);
+      else out.push('<div class="t"></div>');
+    }
+  }
+  return `<div class="grid">${out.join("")}</div>`;
+}
+function pad(spot = "") {
+  const rows = ["QWERTYUIOP", "ASDFGHJKL", "+ZXCVBNM-"];
+  return `<div class="pad new">${rows.map((r) => `<div class="kr">${[...r].map((c) =>
+    c === "+" ? '<div class="k w">Enter</div>' : c === "-" ? '<div class="k w">Delete</div>'
+    : `<div class="k ${c === spot ? "spot" : keyMark[c] ?? ""}">${c}</div>`).join("")}</div>`).join("")}</div>`;
+}
+const head = (right) => `<header><div class="sq">${ic("back", 20)}</div><div class="title"><b>Five Letters</b><span>#5 · Try 3 of 6</span></div>${right}</header>`;
+const gear = `<div class="sq new">${ic("gear", 20)}</div>`;
+const toolsA = `<div class="tools new"><div class="tool hint">${ic("hint", 16)}Hint</div><div class="tool">${ic("next", 16)}Next word</div><div class="tool">${ic("all", 16)}All words</div></div>`;
+
+const screens = [
+  { cap: "<b>A. Three buttons on top</b>Hint, Next word and All words sit in a slim row under the title. The gear opens settings. The keyboard drops to the very bottom.",
+    html: head(gear) + toolsA + '<div class="say"></div>' + grid("TR") + pad() },
+  { cap: "<b>B. Just Hint and the gear</b>Fewer buttons: Hint sits top right. Next word and All words move into the gear's sheet. Even calmer, but those two need one more tap.",
+    html: `<header style="grid-template-columns:88px 1fr 88px"><div class="sq">${ic("back", 20)}</div><div class="title"><b>Five Letters</b><span>#5 · Try 3 of 6</span></div><div style="display:flex;gap:6px;justify-self:end"><div class="sq new" style="color:var(--brand)">${ic("hint", 20)}</div>${gear}</div></header>`
+      + '<div class="say"></div>' + grid("TR") + pad() },
+  { cap: "<b>Settings (the gear)</b>Rapid fire: no flip and no wait, so you can type a guess, press Enter and type the next one straight away. Off by default. With B, Next word and All words live here too.",
+    html: head(gear) + toolsA + grid() + pad() + `<div class="scrim"><section class="sheet">
+      <h2>Game settings</h2>
+      <div class="opt new">${ic("bolt", 20)}<span>Rapid fire<small>Colours show at once, no flip. Type the next guess straight away.</small></span><div class="sw on"></div></div>
+      <div class="done">Done</div></section></div>` },
+  { cap: "<b>New Hint: one letter you don't have</b>One tap names a letter in the word that you haven't found yet, and rings its key. Once you've found every letter, Hint shows where one goes instead.",
+    html: head(gear) + toolsA + '<div class="say"></div>' + grid("") + pad("T") + `<div class="card new"><small>Hint</small><b>The word has a T</b><p>Its key is ringed in blue. Where it goes is up to you.</p><div class="done">Got it</div></div>` },
+];
+document.getElementById("row").innerHTML = screens.map((s) => `<figure><div class="phone">${s.html}</div><figcaption>${s.cap}</figcaption></figure>`).join("");
+}
+</script>
+</body>
+</html>

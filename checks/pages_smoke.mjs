@@ -2036,6 +2036,13 @@ for (const u of ["starbattle.html?pack=double&p=3", "starbattle.html?pack=triple
   const ride = await p.evaluate(() => { localStorage.removeItem("solvebuddy.openSolve"); window.__out = []; window.sbRefresh({ g: "sudoku", pack: "easy", p: 1, openSolve: 456 });
     return window.__out.some((m) => m.type === "tab" && m.name === "Stats"); });
   check(`"See your hints": the close carries the solve, and Library switches to Stats from it alone (${ride})`, ride);
+  // Streak tap in the app (Colin 12/2): Library asks for the Stats tab, and Stats (its sbRefresh) opens "Your streak".
+  await p.evaluate(() => localStorage.setItem("solvebuddy.solves", JSON.stringify([0, 1, 2].map((i) => ({ g: "sudoku", pack: "easy", p: i + 1, ms: 1, hints: 0, at: Date.now() - 7 * 864e5 - i * 1000 })))));
+  await p.goto(`${BASE}home.html`); await p.waitForTimeout(700);
+  const asked = await p.evaluate(() => { window.__out = []; document.getElementById("streak").click(); return window.__out.some((m) => m.type === "tab" && m.name === "Stats"); });
+  await p.goto(`${BASE}stats.html`); await p.waitForTimeout(700);
+  const opened = await p.evaluate(() => { window.sbRefresh(); return document.querySelector(".sd-top h2")?.textContent; });
+  check(`Streak tap in the app: Library switches to Stats (${asked}), which opens "${opened}"`, asked && opened === "Your streak");
   await ctx.close();
 }
 
@@ -2108,7 +2115,12 @@ for (const u of ["starbattle.html?pack=double&p=3", "starbattle.html?pack=triple
     return { streak: document.getElementById("streak").innerText.trim(), shown: b.solves().length, kept: b.allSolves().length,
       saved: !!b.savedGame("sudoku", "easy", 4), solved: b.solvedIn("sudoku", "easy").size, blocks: b.blockScores().best };
   });
+  // Tap the streak on Library (Colin 12/2): Stats opens on "Your streak"; the note is used up, so Stats opens plain next time.
+  await p.click("#streak"); await p.waitForURL(/stats\.html/); await p.waitForTimeout(800);
+  const tapped = await p.evaluate(() => document.querySelector(".sd-top h2")?.textContent);
   await p.goto(`${BASE}stats.html`); await p.waitForTimeout(800);
+  const plainAfter = await p.evaluate(() => !document.querySelector(".sd-top") && !!document.getElementById("streakTxt"));
+  check(`Library streak tap opens Stats on "${tapped}", and Stats opens plain afterwards (${plainAfter})`, tapped === "Your streak" && plainAfter);
   const streak = await p.evaluate(() => document.getElementById("streakTxt")?.innerText.replace(/\s+/g, " ").trim());
   const after = await p.evaluate(async () => { const b = await import("./bridge.js"); b.logSolve({ g: "sudoku", pack: "easy", p: 1, ms: 90000, hints: 0 }); return { shown: b.solves().length, kept: b.allSolves().length }; });
   check(`Start fresh: old solves hidden (${home.shown} shown, ${home.kept} kept, ${home.solved} ticked), streak still "${home.streak}" / "${streak}", old half-done game gone (${!home.saved}), Block Drop best ${home.blocks}; a new solve → ${after.shown} shown, ${after.kept} kept`,

@@ -306,8 +306,14 @@ let hintsY = 0;
 function openFromNote() {
   let n = null;
   try { n = JSON.parse(localStorage.getItem(OPEN_SOLVE_KEY) || "null"); } catch {}
+  const fresh = Date.now() - (n?.when ?? 0) <= 60000;
+  if (n?.view) { // the streak on Library (Colin 12/2)
+    try { localStorage.removeItem(OPEN_SOLVE_KEY); } catch {}
+    if (!fresh) return false;
+    backY = 0; view = n.view; render(); scrollTo(0, 0);
+    return true;
+  }
   if (!n?.at) return false;
-  const fresh = Date.now() - n.when <= 60000;
   if (fresh && !solves().some((e) => e.at === n.at)) return false; // the solve itself hasn't reached this page yet
   try { localStorage.removeItem(OPEN_SOLVE_KEY); } catch {}
   if (!fresh) return false;

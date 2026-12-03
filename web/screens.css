@@ -22,6 +22,8 @@ html:not(.app) .brandbar { top: -12px; } /* in a browser .page scrolls, and stic
 .logo { width: 40px; height: 40px; display: block; overflow: visible; }
 .brandbar .wordmark { margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 24px; letter-spacing: -0.01em; }
 .streak { margin-left: auto; display: flex; align-items: center; gap: 4px; font-size: 13px; font-weight: 600; padding: 0 4px; color: var(--body); } /* no box (Colin 10/23) */
+button.streak { background: none; border: 0; font-family: inherit; line-height: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+button.streak:active { opacity: .6; } /* tap = the streak screen on Stats (Colin 12/2) */
 /* The "hello" (Buddy standard §2, same as TasteBuddy's WigglyLogo): 650ms, linear between evenly spaced keyframes.
    The face wiggles, the right eye winks, the smile drops 7.5% of the box (7.5 of the 100 viewBox) and stretches 125%. */
 @keyframes sbHello { 0% { transform: none; } 20% { transform: rotate(-14deg) scale(1.12); } 40% { transform: rotate(12deg) scale(1.12); }

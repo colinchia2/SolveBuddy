@@ -1,5 +1,6 @@
 # SolveBuddy — project status
 
+**2026-12-03:** Tapping the streak on Library opens the streak screen on Stats (pages only, pushed). Build log 12/3.
 **2026-12-02:** Star Battle: Single 100 each of Easy, Hard and Expert; Double 50; Triple now Hard 50 + Expert 50 (pages only, pushed). Build log 12/2.
 **2026-12-02:** Five Letters, Groups and Block Drop now count toward the week and streak (pages only, pushed). Build log 12/2.
 **2026-11-11:** Star Battle one-star has a Hard level with 50 puzzles, between Easy and Expert (pages only, pushed). Build log 11/11.
