@@ -2,6 +2,12 @@
 
 Newest first.
 
+## 2026-12-03 — Artifact cleanup
+- Colin asked to delete the artifacts used only for quick decisions. All 29 SolveBuddy mockup / try-it / checklist
+  artifacts are gone (iPad, hints, Five Letters, Star Battle, Stats, Three Tabs, Streak Pop-up, 10/27 check…). Kept:
+  the original "SolveBuddy" design (10/22, the family handoff links it). Older artifact links in this log and the
+  primer no longer open; the decisions are written here and the mockup HTML is in `docs/design/`.
+
 ## 2026-12-03 — Streak pop-up for the week's first three puzzles
 - Colin: when a puzzle counts toward this week's streak, show that first. Mockup
   https://claude.ai/artifact/NsU1paGUWNuftCuj83ETQv (`docs/design/streak_popup_mockup.html`); approved, plus "tap

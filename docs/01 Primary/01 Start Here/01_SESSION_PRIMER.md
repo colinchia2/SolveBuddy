@@ -3,6 +3,13 @@
 Read this first in any new session ("pick up SolveBuddy"). Short on purpose.
 
 ## Right now (11/1: backlog triaged by Colin)
+- **12/2–12/3 (contained build, all pushed; Colin happy, "this looks so good"):** his voice note is done: every game
+  counts toward the week, 100/50 Star Battles per level, tap the streak, Five Letters top buttons + Rapid fire + letter
+  hint, three tabs (app OTA on build 4, fingerprint a8d890c0), and a streak pop-up before Solved on the week's first 3
+  puzzles. Nothing in progress, no OTA waiting. Next up = backlog "Next up" (the snake game first).
+- **Mockups live in `docs/design/` now.** The 12/3 cleanup deleted the old mockup and checklist artifacts, so
+  claude.ai/artifact links in older log entries no longer open. Publish a new artifact for Colin to see a mockup on his
+  phone, and keep the HTML in `docs/design/`.
 - **11/5–11/9 (contained build, all shipped and checked by Colin on phone and iPad):** the 11/5 voice note is done
   except the snake game, which is now `08_BACKLOG.md` "Next up" #1 (build log 11/6 entries). New rules for hints are in
   the backlog's "Decided" (11/5–11/6). Test gotcha: run the page test with Node 24 (`fnm exec --using=24`).

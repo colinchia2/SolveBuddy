@@ -9,17 +9,16 @@ Top item = what's next. Lists set by Colin's triage on 11/1 (priority High / Med
      and look, not a copy of that app.
    - Plan he agreed: a mockup and a few test levels he can play first, then about 30 levels. A code solver proves every
      level can be solved and powers the hints, like the other games. It can ride in the starbattle page, so no app update.
-2. **Talk through the app's structure (Packs vs Library vs Get more)** · High · M
-   - Colin said this comes first, before more building. He finds Packs confusing: tapping a pack on the Packs tab
-     jumps to Library; "which ones do I have vs what am I downloading?". Talk first, no building until he decides.
-3. **Clean up old hosting code** · Low · S
+2. **Clean up old hosting code** · Low · S
    - Still needed for now: Five Letters and Groups (11/6) ride in the starbattle page. Only after an app update adds
      "fiveletters" and "groups" to App.js GAMES can `bridge.js` HOSTED and the hosting in `scripts/build_site.ts` go.
-4. **A daily puzzle for streaks (streaks already show)** · M
-5. **Stats tab still uses the older glass cards** · S
+3. **A daily puzzle for streaks (streaks already show)** · M
+4. **Stats tab still uses the older glass cards** · S
    - Bring it in line with the 10/23 calmer screens.
-6. **Make Shikaku puzzles by hand in Import** · M
+5. **Make Shikaku puzzles by hand in Import** · M
    - Today only Claude adds them from a screenshot.
+6. **Remove the old packs.html page** · Low · S · only once both devices have the 12/3 three-tabs OTA
+   - Nothing links to it any more; leaving it costs nothing, so no rush.
 7. **App opens instantly on weak signal** · S · needs an app build, only on Colin's go
    - app.json `fallbackToCacheTimeout` 3000 makes launch wait up to 3 s for an update. Set it to 0. (Fonts part shipped 11/10.)
 
@@ -53,6 +52,10 @@ Top item = what's next. Lists set by Colin's triage on 11/1 (priority High / Med
 11. **Five Letters and Groups on the Stats tab** · Low · S · optional (Colin 11/9)
     - Today each keeps its own numbers (`solvebuddy.fiveletters`: played, won, streak; Groups: none). Log their games
       like the other puzzles so they show on Stats and count toward streaks.
+
+## Done 12/2–12/3 (contained build, Colin's voice note; build log 12/2–12/3)
+- Every game counts toward the week · many more Star Battles · tap the streak · Five Letters top buttons, Rapid fire
+  and letter hint · three tabs (the Packs question: Packs tab dropped, Colin 12/3) · streak pop-up before Solved.
 
 ## Done (marked by Colin 11/1)
 - Freeze fix (10/29 OTA, app `f9bce34`).
