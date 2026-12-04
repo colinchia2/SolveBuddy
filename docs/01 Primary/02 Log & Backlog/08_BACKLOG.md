@@ -56,6 +56,7 @@ Top item = what's next. Lists set by Colin's triage on 11/1 (priority High / Med
 ## Done 12/2–12/3 (contained build, Colin's voice note; build log 12/2–12/3)
 - Every game counts toward the week · many more Star Battles · tap the streak · Five Letters top buttons, Rapid fire
   and letter hint · three tabs (the Packs question: Packs tab dropped, Colin 12/3) · streak pop-up before Solved.
+- Level lists open at once: only the first 30 levels pop in, the rest are there and tappable right away (12/3).
 
 ## Done (marked by Colin 11/1)
 - Freeze fix (10/29 OTA, app `f9bce34`).
@@ -136,6 +137,8 @@ Top item = what's next. Lists set by Colin's triage on 11/1 (priority High / Med
 - 11/6 (Colin): **Five Letters is green**, not blue, with fun letter animations. Our own word lists, not Wordle's.
 - 11/6 (Colin): **Groups are his own**, made in the app from things he sees, not made for him. 4 to 8 words a group,
   yellow / green / blue / purple for difficulty, a word in two groups is a trap, search and filter on every list.
+- 12/3 (Colin): **a level list is ready in 2–3 seconds, and any level you can see you can tap.** Never make him wait
+  for a long cascade (300+ Star Battle levels took ~10 s). Only the first screenful pops in; `run_all` guards it.
 
 ## Open questions
 None. The handoff §9 ones are answered or now on the lists above.

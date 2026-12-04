@@ -7,6 +7,8 @@ Read this first in any new session ("pick up SolveBuddy"). Short on purpose.
   counts toward the week, 100/50 Star Battles per level, tap the streak, Five Letters top buttons + Rapid fire + letter
   hint, three tabs (app OTA on build 4, fingerprint a8d890c0), and a streak pop-up before Solved on the week's first 3
   puzzles. Nothing in progress, no OTA waiting. Next up = backlog "Next up" (the snake game first).
+- **12/3 (contained build, pushed + published):** level lists open at once: only the first 30 levels pop in, the rest
+  are there and tappable right away (build log 12/3). Nothing in progress.
 - **Mockups live in `docs/design/` now.** The 12/3 cleanup deleted the old mockup and checklist artifacts, so
   claude.ai/artifact links in older log entries no longer open. Publish a new artifact for Colin to see a mockup on his
   phone, and keep the HTML in `docs/design/`.
@@ -138,7 +140,8 @@ Read this first in any new session ("pick up SolveBuddy"). Short on purpose.
 6. **Every fix ships with a free check** in `checks/run_all.ts`. Run `npm run checks` before committing.
 
 ## How to run things
-- Node 24 runs the TypeScript files directly. No install step.
+- Node 24 runs the TypeScript files directly. No install step. On the Mac the default `node` is 20, so run every
+  script as `fnm exec --using=24 node …` (12/3). The test server serves pages under `/web/` (e.g. `/web/home.html`).
 - `node scripts/step1_full_grid.ts`, `step2_erase.ts`, `step3_grade.ts` show each Sudoku step working.
 - `node scripts/step4_make_easy.ts` / `node scripts/starbattle_make_easy.ts` remake the Easy packs (overwrites).
 - **Test page:** `node web/server.ts`, then open http://localhost:4321. Plays both packs with real hints.
