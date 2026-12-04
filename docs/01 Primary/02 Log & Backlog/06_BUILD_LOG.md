@@ -2,6 +2,15 @@
 
 Newest first.
 
+## 2026-12-03 — Level lists open at once (no long cascade)
+- Colin: with 300+ Star Battle levels, the pop-in cascade took ~10 s to reach the bottom and you couldn't tap a level
+  until it appeared. Now only the first 30 tiles pop in (0.02 s apart, the last starts at 0.65 s); every later tile
+  has class `now` (no animation) and is there at once. `CASCADE` in home.js; `.ptile` / `.ptile.now` in screens.css.
+  All pack games share this list, so all got it. Timing change only, so no mockup.
+- Check: run_all "level tiles: first 30 pop in, the last starts at 0.65s (under 1s), every later one appears at once".
+  Measured in hidden Chrome: Single (300 tiles) all fully shown 0.1 s after opening; tapping the last (Expert #100)
+  opens it. run_all all PASS, pages_smoke 0 FAIL. Pages only.
+
 ## 2026-12-03 — Artifact cleanup
 - Colin asked to delete the artifacts used only for quick decisions. All 29 SolveBuddy mockup / try-it / checklist
   artifacts are gone (iPad, hints, Five Letters, Star Battle, Stats, Three Tabs, Streak Pop-up, 10/27 check…). Kept:

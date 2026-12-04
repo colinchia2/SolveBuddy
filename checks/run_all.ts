@@ -573,4 +573,16 @@ check("Nonogram's iPad clue bar sits in the empty space, with bigger numbers", /
     week === 3 && perPack === 0 && wiredPlays && games);
 }
 
+// Level lists: only the first screenful pops in one by one; every later level is there at once (Colin 12/3: 450
+// Star Battle levels took ~15s to appear). The last tile that waits must start within 1 second.
+{
+  const home = readFileSync("web/home.js", "utf8"), css = readFileSync("web/screens.css", "utf8");
+  const cap = Number(home.match(/const CASCADE = (\d+);/)?.[1]);
+  const m = css.match(/\.ptile \{[^}]*calc\(([\d.]+)s \+ var\(--i\) \* ([\d.]+)s\)/);
+  const lastStart = m ? Number(m[1]) + cap * Number(m[2]) : Infinity;
+  const restInstant = /\.ptile\.now \{ animation: none; \}/.test(css) && home.includes('n0 < CASCADE ? "" : " now"');
+  check(`level tiles: first ${cap} pop in, the last starts at ${lastStart.toFixed(2)}s (under 1s), every later one appears at once`,
+    cap > 0 && cap <= 40 && lastStart < 1 && restInstant);
+}
+
 if (failed) process.exit(1);

@@ -67,6 +67,7 @@ const bars = (n, h = [8, 12, 16, 20]) => n ? `<span class="bars" aria-hidden="tr
 
 // Where you are: null = the game tiles; { g } = pick a pack; { g, set } = inside a pack.
 let at = null;
+const CASCADE = 30; // level tiles that pop in one after another; checks/run_all.ts keeps the last one under 1s
 let picked = null; // the tile tapped in a pack: { g, k, p, state }
 
 // One puzzle's state: solved (and its best time), half-done (saved), or new.
@@ -175,7 +176,8 @@ function renderView(moved) {
           <div class="gp-level-head">${bars(LEVEL_BARS[k], [6, 9, 12, 15])}<b>${s.note ?? label(g, k)}</b><span>${d}/${n}</span></div>
           <div class="gp-tiles">${data[`${g}/${k}`].puzzles.map((_, j) => {
             const p = j + 1, t = tileState(g, k, p);
-            return `<button class="ptile ${t.state}" style="--i:${i++}" data-k="${k}" data-p="${p}" data-state="${t.state}"
+            const n0 = i++; // only the first screenful cascades in; the rest are there at once, ready to tap (Colin 12/3)
+            return `<button class="ptile ${t.state}${n0 < CASCADE ? "" : " now"}" style="--i:${Math.min(n0, CASCADE)}" data-k="${k}" data-p="${p}" data-state="${t.state}"
               aria-label="${esc(label(g, k))} ${p}, ${t.state === "solved" ? `solved, best ${fmt(t.ms)}` : t.state === "progress" ? "in progress, resume" : "new"}">
               <b>${p}</b>${t.state === "solved" ? `<small>${fmt(t.ms)}</small>` : t.state === "progress" ? "<small>Resume</small>" : ""}
             </button>`;
