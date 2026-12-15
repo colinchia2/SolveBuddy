@@ -6,7 +6,7 @@ Newest first.
 - Colin: Star Battle lists still cascaded tile by tile and he had to wait to tap. The 12/3 fix had kept a 30-tile
   cascade (~1 s), and the app's packed copy was from the morning before that fix. Now no pack row or level tile
   animates on its own (`sbTileIn`, `CASCADE` and `--i` gone from screens.css / home.js); the whole list slides in as
-  one piece (`.gameview.enter`, 0.25 s), which never blocks taps or scrolling. All games share this list.
+  one piece (`.gameview.enter`, 0.25 s), which never blocks taps or scrolling. All games share this list. The Import tab's own tile fade-in is gone too.
 - Check: run_all "lists open at once: no tile cascades, the screen slides in as one piece in 0.25s, taps never
   blocked" (replaces the 12/3 cascade check; fails on the old code). Hidden Chrome: Star Battle Single, 300 tiles,
   0 animating, last tile tapped and opened (Expert #100) under 0.5 s after opening. run_all 75 PASS, pages_smoke PASS.

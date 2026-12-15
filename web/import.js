@@ -78,7 +78,6 @@ function renderList() {
   const total = allImports(bundled).length;
   const groups = groupByDay(items, view.newest);
   const shown = FILTERS.find(([g]) => g === view.game)[1];
-  let i = 0;
   return `<div class="imp-list">
     <button class="primary c-new" data-act="new">${ICON.cam("#fff", 20)}New import</button>
     <p class="c-under">Snap one you're stuck on, then play it here or get a hint.</p>
@@ -87,7 +86,7 @@ function renderList() {
       <button class="c-pill" data-act="sort" aria-label="Sort by day added, ${view.newest ? "newest" : "oldest"} first">${view.newest ? "Newest" : "Oldest"}${view.newest ? ICON.down : ICON.up}</button></div>
     ${groups.length ? groups.map((g) => `<div class="day"><span>${esc(g.day)}</span><div class="btiles">${g.items.map((it) => {
       const st = itemState(it);
-      return `<div class="btile imp" style="--i:${i++}">
+      return `<div class="btile imp">
         <button class="imp-open" data-open="${esc(it.id)}" aria-label="Open ${esc(itemTitle(it))}, ${STATE_WORD[st.state]}, ${esc(rowNote(it, st))}">
           <span class="top">${gameIcon(LOOK[it.game], 30, 16)}<span class="state ${st.state}">${STATE_WORD[st.state]}</span></span>
           <span class="n">${GAME_NAMES[it.game]}</span><span class="c">${esc(itemShape(it))}</span>

@@ -576,7 +576,7 @@ check("Nonogram's iPad clue bar sits in the empty space, with bigger numbers", /
 // Lists open at once (Colin 12/15: even a short cascade felt slow with 450 Star Battle levels). No pack row or level
 // tile animates on its own or waits its turn; the whole screen slides in as one piece, quickly, and never blocks taps.
 {
-  const home = readFileSync("web/home.js", "utf8"), css = readFileSync("web/screens.css", "utf8");
+  const home = readFileSync("web/home.js", "utf8") + readFileSync("web/import.js", "utf8"), css = readFileSync("web/screens.css", "utf8") + readFileSync("web/import.html", "utf8");
   const rule = (sel) => css.match(new RegExp(`(^|\\n)${sel.replace(".", "\\.")} \\{[^}]*\\}`))?.[0] ?? "";
   const noTileAnim = ![".c-row", ".ptile", ".btile"].some((sel) => /animation/.test(rule(sel))) && !/sbTileIn|var\(--i\)/.test(css)
     && !/CASCADE|--i:/.test(home);
