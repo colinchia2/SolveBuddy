@@ -67,7 +67,6 @@ const bars = (n, h = [8, 12, 16, 20]) => n ? `<span class="bars" aria-hidden="tr
 
 // Where you are: null = the game tiles; { g } = pick a pack; { g, set } = inside a pack.
 let at = null;
-const CASCADE = 30; // level tiles that pop in one after another; checks/run_all.ts keeps the last one under 1s
 let picked = null; // the tile tapped in a pack: { g, k, p, state }
 
 // One puzzle's state: solved (and its best time), half-done (saved), or new.
@@ -152,13 +151,13 @@ function renderView(moved) {
           const n = setSize(g, s), d = setDone(g, s);
           if (g === "nonogram" || g === "shikaku") { // size is the level (no "zoom" label, Colin 10/24)
             const k = s.levels[0];
-            return `<button class="c-row" data-set="${i}" style="--i:${i}" aria-label="${esc(s.name)} pack, ${d} of ${n} done">
+            return `<button class="c-row" data-set="${i}" aria-label="${esc(s.name)} pack, ${d} of ${n} done">
               ${packThumb(g, s)}
               <span class="g"><b>${esc(short)}</b><small class="nsub">${bars(LEVEL_BARS[k], [5, 7, 9, 11])}${esc(label(g, k))} · ${n} puzzles</small></span>
               <span class="cnt">${ring(d, n)}${d}/${n}</span>${CHEVRON}</button>`;
           }
           const sub = [setBoard(g, s), s.note ?? s.levels.map((k) => label(g, k)).join(", ")].filter(Boolean).join(" · ");
-          return `<button class="c-row" data-set="${i}" style="--i:${i}" aria-label="${esc(s.name)} pack, ${d} of ${n} done">
+          return `<button class="c-row" data-set="${i}" aria-label="${esc(s.name)} pack, ${d} of ${n} done">
             ${packThumb(g, s)}<span class="g"><b>${esc(short)}</b><small>${esc(sub)}</small></span><span class="cnt">${ring(d, n)}${d}/${n}</span>${CHEVRON}</button>`;
         }).join("")}</div></div>`).join("")}
       ${g === "nonogram" ? `<p class="c-lead">Size is the level: bigger pictures, longer clues.</p>` : ""}
@@ -167,7 +166,6 @@ function renderView(moved) {
   } else {
     const s = game.sets[at.set];
     const { group, short } = setParts(s.name);
-    let i = 0;
     v.innerHTML = `${nav(many ? "packs" : "back")}
       <div class="c-title"><h1>${esc(short)}</h1><span>${[game.name, group, `${setDone(g, s)} of ${setSize(g, s)} done`].filter(Boolean).map(esc).join(" · ")}</span></div>
       ${s.levels.map((k) => {
@@ -176,8 +174,7 @@ function renderView(moved) {
           <div class="gp-level-head">${bars(LEVEL_BARS[k], [6, 9, 12, 15])}<b>${s.note ?? label(g, k)}</b><span>${d}/${n}</span></div>
           <div class="gp-tiles">${data[`${g}/${k}`].puzzles.map((_, j) => {
             const p = j + 1, t = tileState(g, k, p);
-            const n0 = i++; // only the first screenful cascades in; the rest are there at once, ready to tap (Colin 12/3)
-            return `<button class="ptile ${t.state}${n0 < CASCADE ? "" : " now"}" style="--i:${Math.min(n0, CASCADE)}" data-k="${k}" data-p="${p}" data-state="${t.state}"
+            return `<button class="ptile ${t.state}" data-k="${k}" data-p="${p}" data-state="${t.state}"
               aria-label="${esc(label(g, k))} ${p}, ${t.state === "solved" ? `solved, best ${fmt(t.ms)}` : t.state === "progress" ? "in progress, resume" : "new"}">
               <b>${p}</b>${t.state === "solved" ? `<small>${fmt(t.ms)}</small>` : t.state === "progress" ? "<small>Resume</small>" : ""}
             </button>`;

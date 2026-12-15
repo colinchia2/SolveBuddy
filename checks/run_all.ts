@@ -573,16 +573,17 @@ check("Nonogram's iPad clue bar sits in the empty space, with bigger numbers", /
     week === 3 && perPack === 0 && wiredPlays && games);
 }
 
-// Level lists: only the first screenful pops in one by one; every later level is there at once (Colin 12/3: 450
-// Star Battle levels took ~15s to appear). The last tile that waits must start within 1 second.
+// Lists open at once (Colin 12/15: even a short cascade felt slow with 450 Star Battle levels). No pack row or level
+// tile animates on its own or waits its turn; the whole screen slides in as one piece, quickly, and never blocks taps.
 {
   const home = readFileSync("web/home.js", "utf8"), css = readFileSync("web/screens.css", "utf8");
-  const cap = Number(home.match(/const CASCADE = (\d+);/)?.[1]);
-  const m = css.match(/\.ptile \{[^}]*calc\(([\d.]+)s \+ var\(--i\) \* ([\d.]+)s\)/);
-  const lastStart = m ? Number(m[1]) + cap * Number(m[2]) : Infinity;
-  const restInstant = /\.ptile\.now \{ animation: none; \}/.test(css) && home.includes('n0 < CASCADE ? "" : " now"');
-  check(`level tiles: first ${cap} pop in, the last starts at ${lastStart.toFixed(2)}s (under 1s), every later one appears at once`,
-    cap > 0 && cap <= 40 && lastStart < 1 && restInstant);
+  const rule = (sel) => css.match(new RegExp(`(^|\\n)${sel.replace(".", "\\.")} \\{[^}]*\\}`))?.[0] ?? "";
+  const noTileAnim = ![".c-row", ".ptile", ".btile"].some((sel) => /animation/.test(rule(sel))) && !/sbTileIn|var\(--i\)/.test(css)
+    && !/CASCADE|--i:/.test(home);
+  const slide = Number(css.match(/\.gameview\.enter \{ animation: sbSlideIn ([\d.]+)s/)?.[1]);
+  const noBlock = !/\.gameview[^{]*\{[^}]*pointer-events:\s*none/.test(css);
+  check(`lists open at once: no tile cascades, the screen slides in as one piece in ${slide}s, taps never blocked`,
+    noTileAnim && slide > 0 && slide <= 0.3 && noBlock);
 }
 
 if (failed) process.exit(1);
