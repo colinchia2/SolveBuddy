@@ -1,6 +1,6 @@
 # SolveBuddy — project status
 
-**2026-12-15:** Every list (packs and levels, all games) opens at once: no tile pops in on its own; the whole screen slides in as one piece in 0.25 s and taps work right away (pages pushed + app OTA). Build log 12/15.
+**2026-12-15:** Every list (packs, levels and Import, all games) opens at once: no tile pops in on its own; the whole screen slides in as one piece in 0.25 s and taps work right away (pages pushed + app OTA). Build log 12/15.
 **2026-12-03:** Level lists open at once: only the first 30 levels pop in (under 1 s), the rest are there and tappable right away (pages only, pushed). Build log 12/3.
 **2026-12-03:** Streak pop-up before the Solved card on the week's first 3 puzzles ("1 of 3", "2 of 3", "Streak kept!") (pages only, pushed). Build log 12/3.
 **2026-12-03:** Three tabs (Library · Stats · Import): Packs tab and "Get more packs" gone (pages pushed + app OTA). Build log 12/3.

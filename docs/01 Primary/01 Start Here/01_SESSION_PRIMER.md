@@ -119,7 +119,8 @@ Read this first in any new session ("pick up SolveBuddy"). Short on purpose.
 2. `git push` = pages live on GitHub Pages; the phone gets them after open, ~15s, quit, reopen twice.
 3. Only if the app shell changed (or to refresh the packed starting copy): in `~/dev/SolveBuddyApp` (Mac, Node 24 via
    `fnm exec --using=24`), `node scripts/pull-pages.mjs`, bundle check (`npx expo export --platform ios`), fingerprint
-   must still be a8d890c0… = build 4 (`npx expo-updates fingerprint:generate --platform ios`; 12/3), then
+   must still be a8d890c0… = build 4 (`npx expo-updates fingerprint:generate --platform ios`; 12/3; the overall hash is
+   the LAST "hash" in its output, the first ones are per-file: 12/15), then
    `npx eas-cli update --channel production --environment production --message "…" --non-interactive`.
    Never an EAS build without Colin's explicit go.
 
