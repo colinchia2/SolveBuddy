@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>SolveBuddy snake games</title>
+<meta name="claude:search" content="A playable mockup of two snake puzzle games for a phone. In Snake Burrows you drag colored snakes by either end into the hole of their color, past stones, striped snakes and ice. In Snake Drop you steer a snake that falls with gravity, eat the fruit and reach the way out. Six levels each, with undo and hints, on a warm cream screen with blue buttons.">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Tokens from web/common.css; light only, like the app. */
+:root{color-scheme:light;--bg:#F6F4F1;--ink:#2A211B;--body:#4E433A;--muted:#6B5D52;--brand:#2F6FD6;--brand-dark:#1F57B5;--brand-soft:#DCEAFE}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 Inter,system-ui,sans-serif;overflow:hidden}
+main{height:100%;max-width:460px;margin:auto;padding:10px 16px max(14px,env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:10px;position:relative}
+button{font:600 15px Inter,system-ui,sans-serif;color:inherit;cursor:pointer;border:0;background:none;padding:0}
+button:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+#tabs{display:grid;grid-template-columns:1fr 1fr;background:#E9E3DB;border-radius:14px;padding:3px}
+#tabs button{height:44px;border-radius:11px;color:var(--body)}
+#tabs [aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 2px 6px rgba(42,33,27,.12)}
+h1{font:800 22px/1.15 'Bricolage Grotesque',system-ui,sans-serif;margin:0;text-align:center}
+#note{margin:2px 0 0;text-align:center;font-size:14px;color:var(--body)}
+#levels{display:flex;justify-content:center;gap:6px}
+#levels button{width:44px;height:44px;border-radius:12px;background:#fff;border:1px solid #E6DACD;font-variant-numeric:tabular-nums}
+#levels .done{background:var(--brand-soft);color:var(--brand-dark);border-color:transparent}
+#levels [aria-pressed=true]{background:var(--brand);color:#fff;border-color:transparent}
+#stage{flex:1;min-height:0;position:relative}
+canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;display:block}
+main>#fx{pointer-events:none}
+#pad{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+#pad button,.dock button{height:52px;border-radius:14px;background:#fff;border:1px solid #E6DACD;display:flex;align-items:center;justify-content:center;gap:8px}
+#pad button:active,.dock button:active{background:var(--brand-soft)}
+.dock{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+#hintBtn{color:var(--brand-dark)}
+svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#card{position:absolute;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom,0px));background:#fff;border-radius:18px;padding:12px 12px 12px 16px;display:flex;align-items:center;gap:10px;box-shadow:0 10px 30px rgba(42,33,27,.2);animation:up .22s ease-out}
+#card p{margin:0;flex:1;font-weight:500}
+#card button{min-height:44px;padding:0 14px;border-radius:12px}
+#card .go{background:var(--brand);color:#fff}
+#card .no{color:var(--body);padding:0 8px}
+[hidden]{display:none!important}
+#card.win{animation:rise .55s cubic-bezier(.2,1.35,.4,1)}
+#card.win p{font:800 22px/1.15 'Bricolage Grotesque',system-ui,sans-serif}
+#tick{width:36px;height:36px;color:#fff;background:#43AA4E;border-radius:50%;padding:8px;stroke-width:3.4}
+#tick path{stroke-dasharray:24;animation:tick .4s .25s ease-out backwards}
+@keyframes tick{from{stroke-dashoffset:24}}
+@keyframes rise{from{transform:translateY(110px) scale(.94);opacity:0}}
+@keyframes up{from{transform:translateY(30px);opacity:0}}
+@media(prefers-reduced-motion:reduce){#card,#card.win,#tick path{animation:none}}
+@media(max-height:620px){#note{font-size:13px}main{gap:7px}#levels button{height:38px}#pad button,.dock button{height:44px}}
+</style></head><body>
+<main>
+  <div id="tabs"><button id="tab-burrows">Snake Burrows</button><button id="tab-drop">Snake Drop</button></div>
+  <div><h1 id="title"></h1><p id="note"></p></div>
+  <div id="levels"></div>
+  <div id="stage"><canvas id="cv" aria-label="Game board"></canvas></div>
+  <div id="pad"></div>
+  <div class="dock">
+    <button id="undo"><svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3"/></svg>Undo</button>
+    <button id="hintBtn"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M8 14a6 6 0 1 1 8 0c-.8.8-1 1.500-1 2.500H9c0-1-.2-1.700-1-2.500Z"/></svg>Hint</button>
+    <button id="restart"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.300 6M20 5v6h-6"/></svg>Restart</button>
+  </div>
+  <canvas id="fx" aria-hidden="true"></canvas>
+  <div id="card" role="status" hidden><svg id="tick" viewBox="0 0 24 24" hidden><path d="M4 12.500l5.500 5.500L20 7"/></svg><p id="msg"></p><button class="no" id="no">Close</button><button class="go" id="go"></button></div>
+</main>
+<script>// Rules + solvers for the two snake mockups. Plain script: inlined in the page, and loaded by make_levels.mjs.
+const Burrows = {
+  // State: {w,h,gone, walls:[cell], stones:[{c,n}], holes:[{c,col,ice}], snakes:[{cells,cols:[outer,inner?],ice}]}
+  start(L) { return { w: L.w, h: L.h, gone: 0, walls: L.walls, stones: L.stones, holes: L.holes.map(h => ({ ...h })),
+    snakes: L.snakes.map((s, id) => ({ id, cells: [...s.cells], cols: [...s.cols], ice: s.ice || 0 })) }; },
+  copy(s) { return { ...s, holes: s.holes.map(h => ({ ...h })), snakes: s.snakes.map(x => ({ ...x, cells: [...x.cells], cols: [...x.cols] })) }; },
+  nbrs(s, c) { const x = c % s.w, y = c / s.w | 0, o = []; if (x) o.push(c - 1); if (x < s.w - 1) o.push(c + 1); if (y) o.push(c - s.w); if (y < s.h - 1) o.push(c + s.w); return o; },
+  grid(s, skip = -1) { const g = new Uint8Array(s.w * s.h); for (const c of s.walls) g[c] = 1; for (const t of s.stones) if (s.gone < t.n) g[t.c] = 1;
+    for (const h of s.holes) g[h.c] = 1; s.snakes.forEach((k, i) => { if (i !== skip) for (const c of k.cells) g[c] = 1; }); return g; },
+  frozen(s, k) { return (k.ice || 0) > s.gone; },
+  holeAt(s, c, col) { return s.holes.findIndex(h => h.c === c && h.col === col && !this.frozen(s, h)); },
+  // end 0 = head leads, 1 = tail leads. Returns true if it moved.
+  step(s, i, end, c) { const k = s.snakes[i]; if (this.frozen(s, k) || this.grid(s)[c]) return false;
+    if (!this.nbrs(s, end ? k.cells.at(-1) : k.cells[0]).includes(c)) return false;
+    if (end) { k.cells.push(c); k.cells.shift(); } else { k.cells.unshift(c); k.cells.pop(); } return true; },
+  exit(s, i, hi) { s.holes.splice(hi, 1); s.gone++; const k = s.snakes[i]; if (k.cols.length > 1) k.cols.shift(); else s.snakes.splice(i, 1); },
+  // Every shape snake i can slide into while the others stay put; stops at the first way into its hole.
+  reach(s, i, wantExit = true) { const k = s.snakes[i]; if (this.frozen(s, k)) return { list: [] };
+    const g = this.grid(s, i), N = s.w * s.h, key = a => { let v = 0; for (const c of a) v = v * N + c; return v; };
+    const q = [{ a: k.cells, p: null, e: 0, c: 0 }], seen = new Set([key(k.cells)]);
+    const targets = new Map(s.holes.flatMap((h, hi) => h.col === k.cols[0] && !this.frozen(s, h) ? [[h.c, hi]] : []));
+    for (let n = 0; n < q.length && n < 6000; n++) { const u = q[n];
+      for (const e of [0, 1]) { const from = e ? u.a.at(-1) : u.a[0];
+        for (const c of this.nbrs(s, from)) {
+          if (wantExit && targets.has(c)) return { exit: { node: u, e, hole: targets.get(c), c } };
+          if (g[c] || u.a.includes(c)) continue;
+          const a = e ? [...u.a.slice(1), c] : [c, ...u.a.slice(0, -1)], kk = key(a);
+          if (!seen.has(kk)) { seen.add(kk); q.push({ a, p: u, e, c }); } } } }
+    return { list: q.slice(1) }; },
+  path(u) { const o = []; for (; u.p; u = u.p) o.unshift([u.e, u.c]); return o; },
+  key(s) { return s.gone + '|' + s.holes.map(h => h.c) + '|' + s.snakes.map(k => k.id + ':' + k.cols.length + ':' + k.cells).join(';'); },
+  // Take every snake that can already reach its hole.
+  settle(s, log) { for (let again = true; again;) { again = false;
+    for (let i = 0; i < s.snakes.length; i++) { const r = this.reach(s, i); if (!r.exit) continue;
+      const id = s.snakes[i].id; log.push({ id, steps: this.path(r.exit.node), exit: r.exit.c, e: r.exit.e });
+      s.snakes[i].cells = [...r.exit.node.a]; this.exit(s, i, r.exit.hole); again = true; break; } } return s; },
+  // Fewest "move this one aside" moves first. Returns {log, aside} or null (gave up or none).
+  solve(s0, ms = 1500) { const t = Date.now(), l0 = [], a = this.settle(this.copy(s0), l0); if (!a.snakes.length) return { log: l0, aside: 0 };
+    const q = [{ s: a, log: l0, d: 0 }], seen = new Set([this.key(a)]);
+    for (let n = 0; n < q.length; n++) { const u = q[n];
+      for (let i = 0; i < u.s.snakes.length; i++) for (const node of this.reach(u.s, i, false).list) {
+        if (Date.now() - t > ms) return null;
+        const v = this.copy(u.s); v.snakes[i].cells = [...node.a]; const k0 = this.key(v); if (seen.has(k0)) continue; seen.add(k0);
+        const log = [...u.log, { id: v.snakes[i].id, steps: this.path(node) }]; this.settle(v, log);
+        if (!v.snakes.length) return { log, aside: u.d + 1 };
+        const kk = this.key(v); if (kk !== k0) { if (seen.has(kk)) continue; seen.add(kk); }
+        q.push({ s: v, log, d: u.d + 1 }); } }
+    return null; },
+  replay(L, log) { const s = this.start(L); for (const m of log) { const i = s.snakes.findIndex(k => k.id === m.id);
+      for (const [e, c] of m.steps) if (!this.step(s, i, e, c)) return false;
+      if (m.exit != null) { const k = s.snakes[i], hi = this.holeAt(s, m.exit, k.cols[0]);
+        if (hi < 0 || this.frozen(s, k) || !this.nbrs(s, m.e ? k.cells.at(-1) : k.cells[0]).includes(m.exit)) return false; this.exit(s, i, hi); } }
+    return !s.snakes.length; },
+};
+
+const Drop = {
+  // Map: # ground, * fruit, ^ thorns, O exit, B crate, . air. snake: cells, head first.
+  start(L) { const w = L.map[0].length, h = L.map.length, s = { w, h, ground: new Set(), thorn: new Set(), exit: -1, fruit: [], crates: [], snake: [...L.snake], won: false, dead: false };
+    L.map.forEach((r, y) => [...r].forEach((ch, x) => { const c = y * w + x; if (ch === '#') s.ground.add(c); if (ch === '^') s.thorn.add(c); if (ch === 'O') s.exit = c; if (ch === '*') s.fruit.push(c); if (ch === 'B') s.crates.push(c); })); return s; },
+  copy(s) { return { ...s, fruit: [...s.fruit], crates: [...s.crates], snake: [...s.snake] }; },
+  key(s) { return s.snake + '|' + s.fruit + '|' + s.crates; },
+  // dir: 0 up 1 right 2 down 3 left. Returns the new state, or null if that way is blocked. frames = one state per row fallen.
+  move(s0, d, frames) { if (s0.won || s0.dead) return null; const { w, h } = s0, hd = s0.snake[0], x = hd % w, y = hd / w | 0;
+    const go = (x, y) => { const X = x + [0, 1, 0, -1][d], Y = y + [-1, 0, 1, 0][d]; return X < 0 || X >= w || Y < 0 || Y >= h ? -1 : Y * w + X; };
+    const c = go(x, y); if (c < 0 || s0.ground.has(c) || s0.thorn.has(c) || s0.snake.slice(0, -1).includes(c)) return null;
+    const s = this.copy(s0), eats = s.fruit.includes(c);
+    if (c === s.snake.at(-1)) return null;
+    if (c === s.exit && s.fruit.length) return null;
+    const b = s.crates.indexOf(c);
+    if (b >= 0) { if (d === 2) return null; const n = go(c % w, c / w | 0); if (n < 0 || s.ground.has(n) || s.thorn.has(n) || n === s.exit || s.fruit.includes(n) || s.crates.includes(n) || s.snake.includes(n)) return null; s.crates[b] = n; }
+    s.snake.unshift(c); if (eats) s.fruit = s.fruit.filter(f => f !== c); else s.snake.pop();
+    if (c === s.exit) { s.won = true; return s; }
+    if (frames) frames.push(this.copy(s));
+    for (;;) { const solid = n => s.ground.has(n) || s.fruit.includes(n); let snakeUp = false; const up = new Set();
+      for (let ch = true; ch;) { ch = false;
+        if (!snakeUp && s.snake.some(p => { const n = p + w; return solid(n) || up.has(n); })) { snakeUp = true; ch = true; }
+        for (const k of s.crates) if (!up.has(k)) { const n = k + w; if (solid(n) || s.thorn.has(n) || up.has(n) || n === s.exit || (snakeUp && s.snake.includes(n))) { up.add(k); ch = true; } } }
+      const lost = s.crates.filter(k => !up.has(k)); if (snakeUp && !lost.length) break;
+      s.crates = s.crates.map(k => up.has(k) ? k : k + w).filter(k => k < w * h);
+      if (!snakeUp) { s.snake = s.snake.map(p => p + w); if (s.snake.some(p => s.thorn.has(p)) || s.snake.every(p => p >= w * h)) s.dead = true;
+        else if (s.snake[0] === s.exit && !s.fruit.length) s.won = true; }
+      if (frames) frames.push(this.copy(s)); if (s.dead || s.won) break; }
+    s.crates.sort((a, b) => a - b); return s; },
+  // Shortest way out. Returns moves, null = truly none, undefined = gave up.
+  solve(s0, cap = 250000) { const q = [{ s: s0, p: null, d: -1 }], seen = new Set([this.key(s0)]);
+    for (let n = 0; n < q.length; n++) { if (n > cap) return undefined; const u = q[n];
+      for (let d = 0; d < 4; d++) { const v = this.move(u.s, d); if (!v || v.dead) continue; const node = { s: v, p: u, d };
+        if (v.won) { const o = []; for (let z = node; z.p; z = z.p) o.unshift(z.d); return o; }
+        const k = this.key(v); if (!seen.has(k)) { seen.add(k); q.push(node); } } } return null; },
+};
+if (typeof module !== 'undefined') module.exports = { Burrows, Drop };
+</script>
+<script>
+{
+const LEVELS = {"burrows":[{"note":"Drag a snake by either end to the hole of its color","w":5,"h":6,"walls":[23,21],"stones":[],"holes":[{"c":26,"col":"green"},{"c":28,"col":"purple"},{"c":20,"col":"yellow"}],"snakes":[{"cells":[17,12,7],"cols":["green"]},{"cells":[16,11],"cols":["purple"]},{"cells":[22,27],"cols":["yellow"]}],"solution":[{"id":1,"steps":[[1,6],[1,1],[1,2],[1,3],[1,4],[1,9],[1,14],[1,19],[1,24],[1,29]],"exit":28,"e":1},{"id":2,"steps":[[1,28],[1,29],[1,24],[1,19],[1,18],[1,13],[1,8],[1,3],[1,2],[1,1],[1,0],[1,5],[1,10],[1,15]],"exit":20,"e":1},{"id":0,"steps":[[0,22],[0,27]],"exit":26,"e":0}]},{"note":"Some snakes have to wait their turn","w":6,"h":7,"walls":[31,34,28,25,33,32],"stones":[],"holes":[{"c":39,"col":"purple"},{"c":40,"col":"green"},{"c":29,"col":"pink"},{"c":3,"col":"teal"}],"snakes":[{"cells":[27,21,15],"cols":["purple"]},{"cells":[17,16,22,23],"cols":["green"]},{"cells":[26,20,14,8],"cols":["pink"]},{"cells":[38,37,36],"cols":["teal"]}],"solution":[{"id":3,"steps":[[1,30],[1,24],[1,18],[1,19],[1,13],[1,7],[1,1],[1,2]],"exit":3,"e":1},{"id":0,"steps":[[1,9],[1,3],[1,2],[1,1],[1,0],[1,6],[1,12],[1,18],[1,24],[1,30],[1,36],[1,37],[1,38]],"exit":39,"e":1},{"id":1,"steps":[[0,11],[0,10],[0,9],[0,3],[0,2],[0,1],[0,0],[0,6],[0,12],[0,18],[0,24],[0,30],[0,36],[0,37],[0,38],[0,39]],"exit":40,"e":0},{"id":2,"steps":[[0,27],[0,21],[0,22],[0,23]],"exit":29,"e":0}]},{"note":"Stones break after that many snakes are home","w":6,"h":7,"walls":[7,10,22,19],"stones":[{"c":14,"n":3},{"c":15,"n":3},{"c":30,"n":2},{"c":35,"n":2}],"holes":[{"c":1,"col":"orange"},{"c":41,"col":"yellow"},{"c":2,"col":"blue"},{"c":40,"col":"green"},{"c":0,"col":"teal"}],"snakes":[{"cells":[36,37,38],"cols":["orange"]},{"cells":[24,18,12,13],"cols":["yellow"]},{"cells":[26,20,21],"cols":["blue"]},{"cells":[11,5,4,3],"cols":["green"]},{"cells":[17,23,29],"cols":["teal"]}],"solution":[{"id":4,"steps":[[1,28],[1,27],[1,33],[1,32],[1,31]]},{"id":3,"steps":[[0,17],[0,23],[0,29],[0,28],[0,34]],"exit":40,"e":0},{"id":2,"steps":[[0,27],[0,28],[0,29],[0,23],[0,17],[0,11],[0,5],[0,4],[0,3]],"exit":2,"e":0},{"id":0,"steps":[[1,39],[1,40],[1,34],[1,35],[1,29],[1,23],[1,17],[1,11],[1,5],[1,4],[1,3],[1,2]],"exit":1,"e":1},{"id":1,"steps":[[0,25],[0,26],[0,27],[0,28],[0,29],[0,35]],"exit":41,"e":0},{"id":4,"steps":[[1,30],[1,24],[1,18],[1,12],[1,6]],"exit":0,"e":1}]},{"note":"A striped snake has another one inside","w":6,"h":8,"walls":[22,19,37,40,16,13],"stones":[{"c":27,"n":3},{"c":26,"n":3}],"holes":[{"c":43,"col":"orange"},{"c":23,"col":"red"},{"c":11,"col":"purple"},{"c":1,"col":"blue"},{"c":47,"col":"teal"},{"c":45,"col":"yellow"}],"snakes":[{"cells":[2,3,4],"cols":["orange","red"]},{"cells":[24,30,36,42],"cols":["purple"]},{"cells":[29,35,41],"cols":["blue"]},{"cells":[8,9,10],"cols":["teal"]},{"cells":[18,12,6],"cols":["yellow"]}],"solution":[{"id":1,"steps":[[0,25],[0,31],[0,32],[0,38],[0,39],[0,33],[0,34],[0,28]]},{"id":4,"steps":[[0,24],[0,25],[0,31],[0,32],[0,38],[0,44]],"exit":45,"e":0},{"id":3,"steps":[[0,7],[0,6],[0,12],[0,18],[0,24],[0,25],[0,31],[0,32],[0,38],[0,44],[0,45],[0,46]],"exit":47,"e":0},{"id":0,"steps":[[0,8],[0,7],[0,6],[0,12],[0,18],[0,24],[0,30],[0,36],[0,42]],"exit":43,"e":0},{"id":1,"steps":[[0,27],[0,21],[0,15],[0,9],[0,10]],"exit":11,"e":0},{"id":0,"steps":[[1,31],[1,32],[1,33],[1,27],[1,21],[1,15],[1,9],[1,10],[1,11],[1,17]],"exit":23,"e":1},{"id":2,"steps":[[0,28],[0,27],[0,26],[0,20],[0,14],[0,8],[0,7]],"exit":1,"e":0}]},{"note":"Frozen snakes thaw after that many are home","w":7,"h":8,"walls":[16,18,15,19,12,8,47,43],"stones":[{"c":28,"n":2},{"c":34,"n":2}],"holes":[{"c":21,"col":"teal"},{"c":7,"col":"purple"},{"c":6,"col":"green"},{"c":52,"col":"yellow"},{"c":13,"col":"pink"},{"c":42,"col":"blue"},{"c":14,"col":"red"}],"snakes":[{"cells":[39,32,25],"cols":["teal","purple"]},{"cells":[45,46,53],"cols":["green"]},{"cells":[11,4,3,2,9],"cols":["yellow"]},{"cells":[49,50,51],"cols":["pink"]},{"cells":[20,27,26,33],"cols":["blue"]},{"cells":[38,31,24,17],"cols":["red"],"ice":4}],"solution":[{"id":1,"steps":[[0,44],[0,37],[0,30],[0,29],[0,22]]},{"id":4,"steps":[[1,40],[1,41],[1,48],[1,55],[1,54],[1,53],[1,46],[1,45],[1,44],[1,37],[1,36],[1,35]],"exit":42,"e":1},{"id":3,"steps":[[1,44],[1,45],[1,46],[1,53],[1,54],[1,55],[1,48],[1,41],[1,40],[1,33],[1,26],[1,27],[1,20]],"exit":13,"e":1},{"id":0,"steps":[[0,46],[0,45],[0,44],[0,37],[0,36],[0,35],[0,28]],"exit":21,"e":0},{"id":1,"steps":[[1,37],[1,44],[1,45],[1,46],[1,39],[1,40],[1,41],[1,34],[1,27],[1,20],[1,13]],"exit":6,"e":1},{"id":2,"steps":[[1,10],[0,5],[0,6],[0,13],[0,20],[0,27],[0,26],[0,25],[0,32],[0,39],[0,46],[0,45]],"exit":52,"e":0},{"id":0,"steps":[[1,37],[1,44],[1,45],[1,46],[1,39],[1,40],[1,41],[1,34],[1,27],[1,20],[1,13],[1,6],[1,5],[1,4],[1,3],[1,2],[1,1],[1,0]],"exit":7,"e":1},{"id":5,"steps":[[0,37],[1,23],[1,22],[1,21]],"exit":14,"e":1}]},{"note":"Holes can be frozen too","w":7,"h":9,"walls":[30,32,9,11,13,7,45,24],"stones":[{"c":10,"n":4},{"c":21,"n":2},{"c":27,"n":2}],"holes":[{"c":0,"col":"teal"},{"c":57,"col":"orange","ice":3},{"c":49,"col":"pink"},{"c":41,"col":"blue"},{"c":3,"col":"red"},{"c":2,"col":"purple"},{"c":4,"col":"green"},{"c":56,"col":"yellow"}],"snakes":[{"cells":[25,26,33,40],"cols":["teal","orange"]},{"cells":[12,19,18,17],"cols":["pink"]},{"cells":[50,43,42],"cols":["blue"]},{"cells":[47,54,53],"cols":["red"]},{"cells":[55,62,61,60,59],"cols":["purple"]},{"cells":[36,35,28,29],"cols":["green"]},{"cells":[22,23,16,15,14],"cols":["yellow"],"ice":5}],"solution":[{"id":0,"steps":[[1,39],[1,38],[1,37],[1,44],[1,51],[0,31]]},{"id":3,"steps":[[0,48]]},{"id":2,"steps":[[0,51],[0,52],[0,53],[0,46],[0,39],[0,40]],"exit":41,"e":0},{"id":1,"steps":[[0,5],[0,6],[1,26],[1,33],[1,40],[1,39],[1,46],[1,53],[1,52],[1,51],[1,50]],"exit":49,"e":1},{"id":5,"steps":[[0,43],[0,50],[0,51],[0,52],[0,53],[0,46],[0,39],[0,40],[0,33],[0,26],[0,19],[0,12],[0,5]],"exit":4,"e":0},{"id":3,"steps":[[0,41],[0,40],[0,33],[0,26],[0,19],[0,12],[0,5],[0,4]],"exit":3,"e":0},{"id":4,"steps":[[0,54],[0,47],[0,40],[0,33],[0,26],[0,25],[0,18],[0,17],[0,10],[0,3]],"exit":2,"e":0},{"id":0,"steps":[[1,43],[0,39],[0,40],[0,33],[0,26],[0,25],[0,18],[0,17],[0,10],[0,3],[0,2],[0,1]],"exit":0,"e":0},{"id":0,"steps":[[1,17],[1,18],[1,19],[1,26],[1,33],[1,40],[1,39],[1,38],[1,37],[1,36],[1,43],[1,50]],"exit":57,"e":1},{"id":6,"steps":[[0,21],[0,28],[0,35],[0,42],[0,49]],"exit":56,"e":0}]}],"drop":[{"note":"Eat all the fruit, then reach the way out","map":["........","........","..###...",".*..O...","....###.","....###.","########","########"],"snake":[43,42,41],"solution":[0,3,0,3,0,1,0,1,0,1]},{"note":"Gravity pulls you down when nothing holds you up","map":["........",".....*..","###...#.","*...O...","...###..","...###..","###..###","###..###"],"snake":[42,41,40],"solution":[0,3,0,3,0,1,0,1,0,1,0,0,1,1,2,3]},{"note":"Longer snakes reach higher","map":[".........",".......*.","####.....","####.....","*....O###","....####.","...*####.","###..####","###..####"],"snake":[56,55,54],"solution":[0,3,0,3,0,1,1,2,1,0,0,1,0,1,1,0,1,0,3,3,2,2]},{"note":"Watch the thorns","map":[".........","...^....*",".*#####..",".....O...","....*#...","###......","......^..","####..###","####..###"],"snake":[57,56,55],"solution":[0,1,0,3,0,0,3,0,3,0,0,1,0,1,1,1,2,1,1,2,1,0,0,3,0,3,3]},{"note":"Crates can be pushed, and stood on","map":[".........","....*....","....####.",".##......",".##^O....","...###...","......*B.","####..###","####..###"],"snake":[57,56,55],"solution":[1,1,1,0,1,0,1,2,2,3,0,3,0,0,3,3,0,3,0,3,0,0,1,1,2,3,2,2,1,2]},{"note":"All of it together","map":["..........",".*......O.","*.......##",".....##..#",".....#####","##........","..........","...B.*.^.^","####...###","####...###"],"snake":[72,71,70],"solution":[0,1,1,2,3,0,3,0,0,3,0,3,0,1,1,1,2,1,1,0,3,3,0,0,0,3,3,0,0,0,1,1,1,1,0,1,1,1]}]};
+const COL = { red:'#E5484D', blue:'#2F8CF0', green:'#43AA4E', yellow:'#F0B411', purple:'#8B5CE0', orange:'#F47B20', pink:'#EC6BAE', teal:'#0FA08F' };
+const $ = id => document.getElementById(id), cv = $('cv'), g = cv.getContext('2d'), calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+let saved = {}; try { saved = JSON.parse(localStorage.snakeMock || '{}'); } catch {}
+let game = saved.game || 'burrows', at = { burrows: 0, drop: 0, ...saved.at }, done = { burrows: {}, drop: {}, ...saved.done };
+const save = () => { try { localStorage.snakeMock = JSON.stringify({ game, at, done }); } catch {} };
+let S, past, W = 0, H = 0, u = 40, ox = 0, oy = 0, drag = null, play = [], going = [], pops = [], vis = {}, hint = null, over = false, shake = 0, now = 0, cardGo = null, frames = [], falling = false, party = null, bits = [], land = 0, carry = 0, swap = 0;
+const L = () => LEVELS[game][at[game]], E = () => game === 'burrows' ? Burrows : Drop;
+const xy = c => { const w = S.w, x = ((c % w) + w) % w; return [ox + (x + .5) * u, oy + (Math.floor(c / w) + .5) * u]; };
+
+function say(text, go, fn) { $('msg').textContent = text; $('go').hidden = !go; $('go').textContent = go || ''; $('no').hidden = over; $('tick').toggleAttribute('hidden', !over); $('card').className = over ? 'win' : ''; cardGo = fn; $('card').hidden = false; }
+function hush() { $('card').hidden = true; hint = null; }
+function open() { S = E().start(L()); past = []; play = []; going = []; pops = []; frames = []; falling = false; drag = null; over = false; vis = {}; party = null; bits = []; land = 0; carry = 0; hush();
+  $('title').textContent = (game === 'burrows' ? 'Snake Burrows' : 'Snake Drop') + ', level ' + (at[game] + 1); $('note').textContent = L().note;
+  for (const k of ['burrows', 'drop']) $('tab-' + k).setAttribute('aria-pressed', k === game); $('pad').hidden = game !== 'drop';
+  $('levels').innerHTML = LEVELS[game].map((_, i) => `<button id="lv${i}" aria-label="Level ${i + 1}" aria-pressed="${i === at[game]}" class="${done[game][i] ? 'done' : ''}">${i + 1}</button>`).join('');
+  save(); size(); }
+// The old board slides off, then the new one slides in. The new one takes touches right away.
+function turnTo(way, set = () => {}) { const me = ++swap; if (calm || !cv.animate) { set(); return open(); } const x = way * 46; drag = null;
+  cv.animate([{ transform: 'none', opacity: 1 }, { transform: `translateX(${-x}px)${way ? '' : ' scale(.97)'}`, opacity: 0 }], { duration: 150, easing: 'ease-in', fill: 'forwards' }).onfinish = e => { if (me !== swap) return; set(); open(); e.target?.cancel?.(); cv.getAnimations().forEach(a => a.cancel());
+    cv.animate([{ transform: `translateX(${x}px)${way ? '' : ' scale(.97)'}`, opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 340, easing: 'cubic-bezier(.2,.9,.3,1)' }); }; }
+function size() { const r = $('stage').getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 3); W = r.width; H = r.height; cv.width = W * d; cv.height = H * d; g.setTransform(d, 0, 0, d, 0, 0);
+  u = Math.min((W - 8) / S.w, (H - 8) / S.h, 64); ox = (W - u * S.w) / 2; oy = (H - u * S.h) / 2; vis = {}; }
+// Level done: a wave runs out from the last hole with confetti, then the card rises.
+function win() { over = true; feel('success'); done[game][at[game]] = 1; $('lv' + at[game]).classList.add('done'); save(); const last = at[game] === LEVELS[game].length - 1, me = party = { c: party0, t: 0 };
+  hush(); const [x, y] = xy(party0), cols = Object.values(COL);
+  if (!calm) for (let i = 0; i < 80; i++) { const a = -Math.PI / 2 + (Math.random() - .5) * 2.6, v = 3.5 + Math.random() * 8.5; bits.push({ x, y, vx: Math.cos(a) * v * u, vy: Math.sin(a) * v * u, r: Math.random() * 6, s: (Math.random() - .5) * 12, w: 5 + Math.random() * 6, c: cols[i % 8], t: 0, life: 1.3 + Math.random() * .8, round: i % 3 === 0 }); }
+  setTimeout(() => { if (party === me) say(last ? 'Solved! That was the last one' : 'Solved!', last ? 'Play it again' : 'Next level', () => turnTo(last ? 0 : 1, () => { if (!last) at[game]++; })); }, calm ? 0 : 750); }
+let party0 = 0;
+
+/* ---- Snake Burrows ---- */
+const settled = (id, cells) => { const v = vis[id]; return !v || v.t >= 1; };
+// Vibration (Colin 12/27): light on every move, firmer when a snake gets home, the strongest when the level is done.
+// In the app these become bridge.js haptic(kind): tap, thud, success. A web page on an iPhone can't vibrate.
+const felt = []; function feel(kind) { felt.push(kind); try { navigator.vibrate?.({ tap: 8, thud: 22, success: [25, 50, 45] }[kind]); } catch {} }
+function slide(i, e, c, last, quick) { const k = S.snakes[i], from = [...k.cells]; if (!Burrows.step(S, i, e, c)) return false; feel('tap'); const dur = last ? 95 : quick ? 44 : 58; vis[k.id] = { from, e, dur, soft: last, t: Math.min(.9, carry / dur) }; return true; }
+function home(i, e, c) { const k = S.snakes[i], hi = Burrows.holeAt(S, c, k.cols[0]); if (hi < 0 || Burrows.frozen(S, k)) return false;
+  const body = e ? [...k.cells].reverse() : [...k.cells]; going.push({ path: [c, ...body], s0: 1, col: COL[k.cols[0]], ring: COL[k.cols[0]], p: 0, q: 0, hole: c }); party0 = c; const g0 = S.gone; Burrows.exit(S, i, hi);
+  for (const t of S.stones) if (t.n > g0 && t.n <= S.gone) pops.push({ c: t.c, t: 0 }); return true; }
+// The leading end chases the finger. Forgiving on purpose: a near miss of the hole counts, pulling back retraces the
+// way it came, pushing an end that is stuck moves the other end, and a flick keeps sliding until something stops it.
+function follow() { const i = S.snakes.findIndex(k => k.id === drag.id); if (i < 0) return drag = null; const k = S.snakes[i]; if (!settled(k.id)) return;
+  const grid = Burrows.grid(S), e = drag.e, body = e ? [...k.cells].reverse() : k.cells, s0 = body[0], tx = drag.x + drag.ox, ty = drag.y + drag.oy;
+  const dist = c => { const [x, y] = xy(c); return Math.hypot(x - tx, y - ty); }, mine = c => Burrows.holeAt(S, c, k.cols[0]) >= 0;
+  const go = (end, c, last, quick) => { if (!drag.kept) { past.push(Burrows.copy(S)); drag.kept = true; hush(); } if (grid[c]) { home(i, end, c); drag = null; } else { if (end === drag.e) drag.trail.push(body.at(-1)); slide(i, end, c, last, quick); } };
+  // First step toward its own hole if that is at most n steps away.
+  const toHole = (c0, n) => { let row = [[c0, null]]; const been = new Set([c0]); while (n-- > 0) { const nx = []; for (const [c, f] of row) for (const m of Burrows.nbrs(S, c)) { if (been.has(m)) continue; been.add(m); if (mine(m)) return f ?? m; if (!grid[m]) nx.push([m, f ?? m]); } row = nx; } return null; };
+  if (drag.slide) { const next = Burrows.nbrs(S, s0).find(c => c - s0 === drag.slide), near = toHole(s0, 2); if (near != null) return go(e, near); if (next == null || grid[next]) return drag = null; const after = Burrows.nbrs(S, next).find(c => c - next === drag.slide); return go(e, next, after == null || grid[after] && !mine(after), true); }
+  if (!drag.moved) return;
+  const q = [s0], from = new Map([[s0, -1]]); let best = s0, bd = dist(s0) - u * .12, magnet = null, md = 1e9; const far = new Map([[s0, 0]]);
+  for (let n = 0; n < q.length; n++) { const c = q[n], hole = c !== s0 && grid[c], d = dist(c); if (hole) { if (d < md && d < u * (far.get(c) > 5 ? 1.15 : drag.up ? 2.4 : 1.65)) { md = d; magnet = c; } continue; } if (d < bd) { bd = d; best = c; }
+    for (const m of Burrows.nbrs(S, c)) if (!from.has(m) && (!grid[m] || mine(m))) { from.set(m, c); far.set(m, far.get(c) + 1); q.push(m); } }
+  // Pull back over its own body: go back the way it came (unless its hole is close: the hole wins).
+  if (magnet == null && drag.trail.length) { const back = drag.trail.at(-1), d0 = dist(s0); if (!grid[back] && (body.slice(1).some(c => dist(c) < u * .7 && dist(c) < d0) || drag.trail.some(c => dist(c) < u * .6))) { drag.trail.pop(); return slide(i, 1 - e, back, false); } }
+  if (magnet != null) best = magnet;
+  if (best === s0) { if (!drag.kept && !drag.swapped && Math.hypot(drag.x - drag.x0, drag.y - drag.y0) > u * .45) { const o = body.at(-1), dx = drag.x - drag.x0, dy = drag.y - drag.y0, way = Math.abs(dx) > Math.abs(dy) ? Math.sign(dx) : Math.sign(dy) * S.w; const c = Burrows.nbrs(S, o).find(c => c - o === way), own = Burrows.nbrs(S, s0).find(c => c - s0 === way), stuck = own == null || grid[own];
+      if (stuck && c != null && (!grid[c] || mine(c))) { const [ax, ay] = xy(o); drag.swapped = true; drag.e = 1 - e; drag.ox = ax - drag.x0; drag.oy = ay - drag.y0; return follow(); } }
+    if (drag.up) { if (drag.flick) { drag.slide = drag.flick; return follow(); } drag = null; } return; }
+  let c = best, len = 1; while (from.get(c) !== s0) { c = from.get(c); len++; } go(drag.e, c, len === 1 && !(drag.up && drag.flick), len > 2); }
+function burrowHint() { const start = !past.length, r = start ? { log: L().solution } : Burrows.solve(S, 1500); if (!r) return say('I can\u2019t see the next step from here. Undo a move, then ask again.', 'Undo', undo);
+  const m = r.log[0], k = S.snakes.find(z => z.id === m.id); hint = { m }; const name = k.cols[0];
+  say(m.exit != null ? `The ${name} snake can get to its hole now.` : `Move the ${name} snake out of the way first.`, 'Show me', () => { past.push(Burrows.copy(S)); play = [...m.steps.map(([e, c]) => ({ id: m.id, e, c })), ...(m.exit != null ? [{ id: m.id, e: m.e, c: m.exit, out: true }] : [])]; hush(); }); }
+
+/* ---- Snake Drop ---- */
+function turn(d) { if (game !== 'drop' || over || S.won || frames.length || falling || going.length) return; const f = [], n = Drop.move(S, d, f); if (!n) { shake = calm ? 0 : 1; return; }
+  past.push(S); hush();
+  if (n.won && !f.length) { going.push({ path: [n.exit, ...S.snake], s0: 1, col: '#2F6FD6', ring: '#F0B411', p: 0, q: 0, hole: n.exit }); party0 = n.exit; S = n; return; }
+  frames = f.map((s, i) => ({ s, k: i })); next(); }
+// k 0 = the slither itself; 1, 2, 3... = one row of falling each, quicker every row, like real gravity.
+function next() { const f = frames.shift(); if (!f) return; if (!f.k) feel('tap'); const n = f.s, k = f.k, dur = k ? 150 * (Math.sqrt(k) - Math.sqrt(k - 1)) : 115, t = Math.min(.9, carry / dur);
+  vis.s = { from: S.snake, e: k ? undefined : 0, dur, t, soft: !k && !frames.length, fell: k }; vis.b = { from: S.crates, dur, t }; S = n; }
+function landed() { if (frames.length) return next(); if (S.dead && !falling) { falling = true; shake = calm ? 0 : 1; setTimeout(() => { if (!S.dead) return; const was = S.snake; S = past.pop(); vis = {}; glide(was, S.snake, 's'); falling = false; say('Ouch! I put you back one move.'); }, 550); }
+  else if (S.won) { if (!going.length && !over) { going.push({ path: S.snake, s0: 0, col: '#2F6FD6', ring: '#F0B411', p: 0, q: 0, hole: S.exit }); party0 = S.exit; } }
+  else if (vis.s.fell) { feel('tap'); if (calm) return; land = 1; for (const c of S.snake) if (S.ground.has(c + S.w)) { const [x, y] = xy(c); for (const d of [-1, 1]) bits.push({ x: x + d * u * .3, y: y + u * .42, vx: d * u * (.8 + Math.random()), vy: -u * (.5 + Math.random() * .8), r: 0, s: 0, w: u * .13, c: '#D9C3A5', t: 0, life: .35, round: true }); } } }
+const glide = (a, b, id) => { if (a && b && a.length === b.length && !calm) vis[id] = { from: [...a], dur: 190, soft: true, t: 0, back: true }; };
+function dropHint() { let back = 0, s = S, r = !past.length ? L().solution : Drop.solve(s); 
+  while (!r && back < past.length) { back++; s = past[past.length - back]; r = back === past.length ? L().solution : Drop.solve(s); }
+  if (back) return say(`You can\u2019t finish from here. Go back ${back} ${back === 1 ? 'move' : 'moves'}.`, 'Go back', () => { const was = S.snake; for (let i = 0; i < back; i++) S = past.pop(); vis = {}; glide(was, S.snake, 's'); hush(); });
+  const dirs = [], dots = []; let z = S; for (const d of r.slice(0, 6)) { const n = Drop.move(z, d); dirs.push(d); dots.push(n.snake[0]); const ate = n.fruit.length < z.fruit.length; z = n; if (ate || n.won) break; }
+  hint = { dots, d: dirs[0] }; const word = ['up', 'right', 'down', 'left'][dirs[0]], ends = z.won ? 'to the way out' : z.fruit.length < S.fruit.length ? 'to the fruit' : 'to set up the next part';
+  say(`Start by going ${word}. Follow the dots ${ends}.`, 'Show me', () => { hush(); play = dirs.map(d => ({ d })); }); }
+
+function undo() { if (falling || !past.length) return; play = []; going = []; pops = []; frames = []; drag = null; over = false; party = null; bits = []; const was = S; S = past.pop(); vis = {}; hush();
+  if (game === 'drop') { if (!was.won) glide(was.snake, S.snake, 's'); } else for (const k of S.snakes) glide(was.snakes.find(z => z.id === k.id)?.cells, k.cells, k.id); }
+
+/* ---- drawing ---- */
+const rr = (x, y, w, h, r, f) => { g.beginPath(); g.roundRect(x, y, w, h, r); g.fillStyle = f; g.fill(); };
+const mix = (hex, k) => { const n = parseInt(hex.slice(1), 16), t = k > 0 ? 255 : 0, a = Math.abs(k); return `rgb(${[n >> 16, n >> 8 & 255, n & 255].map(v => Math.round(v + (t - v) * a))})`; };
+const label = (t, x, y, s, f = '#2A211B') => { g.fillStyle = f; g.font = `700 ${s}px Inter,sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(t, x, y + s * .05); };
+const soft = v => v.soft ? 1 - (1 - v.t) ** 1.8 : v.t;
+function pts(cells, v) { const t = v ? soft(v) : 1; return cells.map((c, i) => { const b = xy(c); if (!v || t >= 1 || v.from[i] == null) return b; const a = xy(v.from[i]); return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]; }); }
+// The stretch of path P from a to b (in squares). .nose = a point half a square behind the head, for the way it faces.
+function part(P, a, b, tailLeads) { const n = P.length - 1, at = s => { s = Math.max(0, Math.min(n, s)); const i = Math.min(n, Math.floor(s)), j = Math.min(n, i + 1), f = s - i; return [P[i][0] + (P[j][0] - P[i][0]) * f, P[i][1] + (P[j][1] - P[i][1]) * f]; };
+  const o = [at(a)]; for (let i = Math.floor(a) + 1; i < b; i++) if (i - a > .02 && b - i > .02) o.push(P[i]); if (b - a > .001) o.push(at(b)); const nose = at(tailLeads ? b - .5 : a + .5); if (tailLeads) o.reverse(); o.nose = nose; return o; }
+function body(cells, v) { const n = cells.length; if (!v || v.t >= 1 || v.e === undefined) { const p = pts(cells, v); return part(p, 0, n - 1); }
+  const o = 1 - soft(v), P = (v.e ? [cells.at(-1), ...[...v.from].reverse()] : [cells[0], ...v.from]).map(xy); return part(P, o, Math.min(P.length - 1, n - 1 + o), v.e); }
+function line(p, w, col) { g.beginPath(); g.moveTo(...p[0]); for (let i = 1; i < p.length - 1; i++) { const d = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]); g.arcTo(...p[i], ...p[i + 1], Math.min(u * .34, d(p[i], p[i - 1]), d(p[i], p[i + 1]))); }
+  if (p.length === 1) g.lineTo(p[0][0] + .01, p[0][1]); else g.lineTo(...p.at(-1)); g.lineWidth = w; g.lineCap = g.lineJoin = 'round'; g.strokeStyle = col; g.stroke(); }
+function snake(p, col, inner, face, ice, sad, fat = 1) { if (!p.length) return; const w = u * .72 * fat;
+  g.save(); g.translate(0, u * .07); line(p, w, 'rgba(42,33,27,.2)'); g.restore();
+  line(p, w, mix(col, -.18)); g.save(); g.translate(0, -u * .03); line(p, w * .9, col);
+  if (inner) line(p, w * .42, inner); else { g.setLineDash([.01, u * .5]); g.lineDashOffset = -u * .5; line(p.slice(0), w * .3, mix(col, .28)); g.setLineDash([]); } g.restore();
+  if (face) { const [hx, hy] = p[0], n = p.nose || p[1] || [hx, hy + 1], d = Math.hypot(hx - n[0], hy - n[1]) || 1, fx = (hx - n[0]) / d, fy = (hy - n[1]) / d;
+    g.beginPath(); g.arc(hx, hy - u * .03, w * .5, 0, 7); g.fillStyle = col; g.fill();
+    const q = (a, b) => [hx + fx * a * u - fy * b * u, hy - u * .03 + fy * a * u + fx * b * u];
+    for (const s of [-1, 1]) { const [ex, ey] = q(.06, s * .16); g.beginPath(); g.arc(ex, ey, u * .115, 0, 7); g.fillStyle = '#fff'; g.fill(); const [px, py] = q(.09, s * .16); g.beginPath(); g.arc(px, py, u * .06, 0, 7); g.fillStyle = '#2A211B'; g.fill(); }
+    const a = q(.24, -.09), b = q((sad ? 1 : -1) * (fy < -.5 ? 1 : -1) > 0 ? .33 : .14, 0), c = q(.24, .09); g.beginPath(); g.moveTo(...a); g.quadraticCurveTo(...b, ...c); g.lineWidth = Math.max(1.5, u * .045); g.strokeStyle = '#2A211B'; g.lineCap = 'round'; g.stroke(); }
+  if (ice) { g.globalAlpha = .62; line(p, w * 1.08, '#D9F1FF'); g.globalAlpha = 1; g.save(); g.translate(-u * .1, -u * .14); line(p, u * .05, 'rgba(255,255,255,.95)'); g.restore(); badge(p[p.length >> 1], ice); } }
+function badge([x, y], n) { g.beginPath(); g.arc(x, y, u * .24, 0, 7); g.fillStyle = '#fff'; g.fill(); g.lineWidth = 2; g.strokeStyle = '#5CA9D6'; g.stroke(); label(n, x, y, u * .3, '#1F5F88'); }
+function hole([x, y], col, k = 1, ice = 0) { const r = u * .44 * k; if (r <= 0) return; g.beginPath(); g.arc(x, y + u * .04, r, 0, 7); g.fillStyle = mix(col, -.3); g.fill(); g.beginPath(); g.arc(x, y, r, 0, 7); g.fillStyle = col; g.fill();
+  g.lineWidth = r * .16; g.strokeStyle = mix(col, .38); for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4; g.beginPath(); g.moveTo(x + Math.cos(a) * r * .66, y + Math.sin(a) * r * .66); g.lineTo(x + Math.cos(a + .18) * r * .88, y + Math.sin(a + .18) * r * .88); g.stroke(); }
+  g.beginPath(); g.arc(x, y, r * .58, 0, 7); g.fillStyle = '#2B1E1A'; g.fill(); g.beginPath(); g.arc(x, y + r * .14, r * .46, 0, 7); g.fillStyle = '#150E0C'; g.fill();
+  if (ice) { g.beginPath(); g.arc(x, y, r * 1.04, 0, 7); g.fillStyle = 'rgba(214,240,255,.72)'; g.fill(); badge([x, y], ice); } }
+function dots(list) { list.forEach((c, i) => { const [x, y] = xy(c), k = .1 + .03 * Math.sin(now / 160 - i); g.beginPath(); g.arc(x, y, u * (k + .05), 0, 7); g.fillStyle = '#fff'; g.fill(); g.beginPath(); g.arc(x, y, u * k, 0, 7); g.fillStyle = '#2F6FD6'; g.fill(); }); }
+
+const blend = (a, b, k) => { const f = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)), A = f(a), B = f(b); return `rgb(${A.map((v, i) => Math.round(v + (B[i] - v) * k))})`; };
+function wave(c) { if (!party || calm) return 0; const a = party.c, d = Math.hypot(c % S.w - a % S.w, (c / S.w | 0) - (a / S.w | 0)), z = party.t * 13 - d; return z > 0 && z < 3 ? Math.sin(z / 3 * Math.PI) : 0; }
+// Holes with a snake on its way in: they swell a little, then close up behind it with a ring.
+function holes() { for (const m of going) { const q = m.q, k = q ? 1 + .14 * Math.sin(Math.min(1, q * 2.5) * Math.PI) - Math.max(0, (q - .3) / .7) ** 2 * 1.02 : 1 + .06 * Math.sin(m.p * 1.6); hole(xy(m.hole), m.ring, k);
+  if (q) { const [x, y] = xy(m.hole); g.globalAlpha = 1 - q; g.beginPath(); g.arc(x, y, u * (.45 + q * .45), 0, 7); g.lineWidth = u * .1 * (1 - q) + .5; g.strokeStyle = m.ring; g.stroke(); g.globalAlpha = 1; } } }
+function slurp() { for (const m of going) { if (m.q) continue; const P = m.path.map(xy), end = P.length - 1 - m.p; if (end <= 0) continue; const a = Math.max(0, m.s0 - m.p); snake(part(P, a, end), m.col, null, m.p < m.s0 + .15, 0, false, Math.min(1, .3 + .7 * end)); } }
+const fx = $('fx').getContext('2d'); let wet = false;
+function confetti() { if (!bits.length && !wet) return; const r = $('fx').getBoundingClientRect(), q = cv.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2); if ($('fx').width !== Math.round(r.width * d) || $('fx').height !== Math.round(r.height * d)) { $('fx').width = Math.round(r.width * d); $('fx').height = Math.round(r.height * d); }
+  const g = fx; g.setTransform(d, 0, 0, d, 0, 0); g.clearRect(0, 0, r.width, r.height); g.translate(q.left - r.left, q.top - r.top); wet = bits.length > 0;
+  for (const b of bits) { g.save(); g.translate(b.x, b.y); g.rotate(b.r); g.globalAlpha = Math.min(1, (b.life - b.t) * 3); g.fillStyle = b.c; if (b.round) { g.beginPath(); g.arc(0, 0, b.w / 2, 0, 7); g.fill(); } else { g.scale(1, Math.cos(b.r * 1.7)); g.fillRect(-b.w / 2, -b.w / 3, b.w, b.w * .66); } g.restore(); } }
+
+function drawBurrows() { const w = S.w, h = S.h, wall = new Set(S.walls);
+  rr(ox - 4, oy - 4, u * w + 8, u * h + 8, u * .3, '#CDB899'); 
+  for (let c = 0; c < w * h; c++) { const x = ox + (c % w) * u, y = oy + (c / w | 0) * u; if (wall.has(c)) continue; const k = wave(c); rr(x + 1 - k * 2, y + 1 - k * u * .16, u - 2 + k * 4, u - 2 + k * 4, u * .14, k > .02 ? blend('#EADBC2', '#FFE9A8', k) : '#EADBC2'); }
+  for (const c of wall) { const x = ox + (c % w) * u, y = oy + (c / w | 0) * u; rr(x + 1, y + 3, u - 2, u - 3, u * .16, '#5F636B'); rr(x + 1, y, u - 2, u - 5, u * .16, '#888D96'); rr(x + u * .13, y + u * .1, u * .74, u * .68, u * .1, '#969BA4'); }
+  for (const o of S.holes) hole(xy(o.c), COL[o.col], 1, Burrows.frozen(S, o) ? o.ice - S.gone : 0);
+  holes();
+  const stone = (c, k, n) => { const [x, y] = xy(c), s = u * .9 * k; g.globalAlpha = Math.min(1, k); rr(x - s / 2, y - s / 2 + 2, s, s, u * .18, '#A39A8E'); rr(x - s / 2, y - s / 2 - 1, s, s - 3, u * .18, '#DAD3C9'); if (n) label(n, x, y - 1, u * .42); g.globalAlpha = 1; };
+  for (const t of S.stones) if (S.gone < t.n) stone(t.c, 1, t.n - S.gone);
+  for (const p of pops) { g.globalAlpha = 1 - p.t; const [x, y] = xy(p.c); for (let i = 0; i < 6; i++) { const a = i * 1.05 + .3, d = p.t * u * .6; rr(x + Math.cos(a) * d - u * .1, y + Math.sin(a) * d - u * .1, u * .2, u * .2, 3, '#A39B93'); } g.globalAlpha = 1; }
+  for (const k of S.snakes) { const p = body(k.cells, vis[k.id]); snake(p, COL[k.cols[0]], k.cols[1] && COL[k.cols[1]], true, Burrows.frozen(S, k) ? k.ice - S.gone : 0);
+    if (!Burrows.frozen(S, k)) { const [x, y] = p.at(-1); g.beginPath(); g.arc(x, y - u * .03, u * .15, 0, 7); g.lineWidth = u * .06; g.strokeStyle = 'rgba(255,255,255,.85)'; g.stroke(); }
+    if (drag?.id === k.id || hint?.m?.id === k.id) { const [x, y] = drag ? (drag.e ? p.at(-1) : p[0]) : hint.m.steps.length ? (hint.m.steps[0][0] ? p.at(-1) : p[0]) : (hint.m.e ? p.at(-1) : p[0]); g.beginPath(); g.arc(x, y, u * .5 + Math.sin(now / 150) * 2, 0, 7); g.lineWidth = 3; g.strokeStyle = '#2F6FD6'; g.stroke(); } }
+  slurp();
+  if (hint?.m) dots([...hint.m.steps.map(z => z[1]), ...(hint.m.exit != null ? [hint.m.exit] : [])]); }
+
+function drawDrop() { const w = S.w, h = S.h, bw = u * w, bh = u * h; g.save(); g.beginPath(); g.roundRect(ox - 4, oy - 4, bw + 8, bh + 8, u * .35); g.clip();
+  const sky = g.createLinearGradient(0, oy, 0, oy + bh); sky.addColorStop(0, '#8CCBF5'); sky.addColorStop(1, '#E9F6FD'); g.fillStyle = sky; g.fillRect(ox - 4, oy - 4, bw + 8, bh + 8);
+  g.fillStyle = 'rgba(255,241,184,.6)'; g.beginPath(); g.arc(ox + bw * .84, oy + bh * .13, u * .6, 0, 7); g.fill();
+  for (const [col, y, a] of [['#B9DFC4', .62, .1], ['#9ACFA6', .74, .07]]) { g.fillStyle = col; g.beginPath(); g.moveTo(ox - 4, oy + bh + 9); for (let i = 0; i <= 20; i++) g.lineTo(ox - 4 + (bw + 8) * i / 20, oy + bh * (y + Math.sin(i * .55 + y * 20) * a)); g.lineTo(ox + bw + 9, oy + bh + 9); g.fill(); }
+  if (party && !calm) { const [x, y] = xy(party.c), k = Math.min(1, party.t * 1.1); g.globalAlpha = 1 - k; const gl = g.createRadialGradient(x, y, 0, x, y, u * (1 + k * 9)); gl.addColorStop(0, '#FFF3B0'); gl.addColorStop(.7, 'rgba(255,236,150,.75)'); gl.addColorStop(1, 'rgba(255,236,150,0)'); g.fillStyle = gl; g.fillRect(ox - 4, oy - 4, bw + 8, bh + 8); g.globalAlpha = 1; }
+  if (S.won) holes(); else if (S.exit >= 0) { const [x, y] = xy(S.exit), open = !S.fruit.length; hole([x, y], open ? '#F0B411' : '#A79C90', open ? 1 + Math.sin(now / 200) * .05 : 1); if (!open) { badge([x, y], S.fruit.length); } }
+  for (const c of S.ground) { const x = ox + (c % w) * u, y = oy + (c / w | 0) * u - (S.ground.has(c - w) ? 0 : wave(c) * u * .1), low = oy + (c / w | 0) * u + u - y, top = !S.ground.has(c - w), lf = c % w > 0 && S.ground.has(c - 1), rt = c % w < w - 1 && S.ground.has(c + 1), bt = S.ground.has(c + w), r = u * .22;
+    g.beginPath(); g.roundRect(x - .5, y - .5, u + 1, low + 1, [top && !lf ? r : 0, top && !rt ? r : 0, !bt && !rt ? r : 0, !bt && !lf ? r : 0]); g.fillStyle = '#A8714A'; g.fill();
+    g.fillStyle = '#8F5C3A'; const k = c * 7 % 5; g.beginPath(); g.ellipse(x + u * (.25 + k * .1), y + u * .66, u * .1, u * .06, 0, 0, 7); g.fill();
+    if (top) { g.beginPath(); g.roundRect(x - .5, y - .5, u + 1, u * .3, [lf ? 0 : r, rt ? 0 : r, u * .1, u * .1]); g.fillStyle = '#4FA454'; g.fill(); g.fillStyle = '#7CC67A'; g.fillRect(x + (lf ? -.5 : r), y + 1, u - (lf ? -1 : r) - (rt ? 0 : r), u * .08); } }
+  for (const c of S.thorn) { const [x, y] = xy(c); g.fillStyle = '#6B2F5B'; for (const [dx, k] of [[-.27, .75], [.27, .75], [0, 1]]) { g.beginPath(); g.moveTo(x + (dx - .2) * u, y + u * .5); g.lineTo(x + dx * u, y + u * (.5 - .85 * k)); g.lineTo(x + (dx + .2) * u, y + u * .5); g.fill(); g.fillStyle = '#8C4378'; } }
+  for (const c of S.fruit) { const [x, y0] = xy(c), y = y0 + Math.sin(now / 350 + c) * u * .02; g.fillStyle = '#C9333A'; g.beginPath(); g.arc(x - u * .1, y + u * .05, u * .25, 0, 7); g.arc(x + u * .1, y + u * .05, u * .25, 0, 7); g.fill(); g.fillStyle = '#EE5A5F'; g.beginPath(); g.arc(x - u * .12, y, u * .16, 0, 7); g.fill(); g.strokeStyle = '#6B4226'; g.lineWidth = u * .06; g.lineCap = 'round'; g.beginPath(); g.moveTo(x, y - u * .14); g.lineTo(x + u * .04, y - u * .32); g.stroke(); g.fillStyle = '#4FA454'; g.beginPath(); g.ellipse(x + u * .16, y - u * .28, u * .13, u * .07, -.5, 0, 7); g.fill(); }
+  pts(S.crates, vis.b).forEach(([x, y]) => { const s = u * .94; rr(x - s / 2, y - s / 2, s, s, u * .1, '#A9692B'); rr(x - s * .4, y - s * .4, s * .8, s * .8, u * .05, '#E0A253'); g.strokeStyle = '#A9692B'; g.lineWidth = u * .1; g.beginPath(); g.moveTo(x - s * .36, y + s * .36); g.lineTo(x + s * .36, y - s * .36); g.stroke(); });
+  if (S.won && going.length) slurp(); else if (!S.won || vis.s?.t < 1) { const p = body(S.snake, vis.s), q = Math.sin(land * Math.PI) * land; p.forEach(z => z[1] += q * u * .05); snake(p, '#2F6FD6', null, true, 0, S.dead, 1 + q * .12); } if (hint?.dots) dots(hint.dots); g.restore(); }
+
+let last = 0; function loop(t) { requestAnimationFrame(loop); const dt = Math.min(50, t - last); last = t; now = calm ? 0 : t; if (!W) return;
+  carry = 0; let hit = false; for (const k in vis) { const v = vis[k]; if (v.t < 1) { v.t += dt / v.dur; if (v.t >= 1) { carry = Math.max(carry, (v.t - 1) * v.dur); v.t = 1; if (k === 's' && !v.back) hit = true; } } } if (hit) landed();
+  for (const m of going) if (m.p < m.path.length - 1) m.p += dt / 62 * Math.min(1.7, .75 + m.p * .22); else { if (!m.q) feel('thud'); m.q += dt / 300; } going = going.filter(m => m.q < 1); pops.forEach(p => p.t += dt / 420); pops = pops.filter(p => p.t < 1);
+  if (party) party.t += dt / 1000; land = Math.max(0, land - dt / 240); const sec = dt / 1000; for (const b of bits) { b.t += sec; b.vy += u * 15 * sec; b.vx *= 1 - 1.2 * sec; b.x += b.vx * sec; b.y += b.vy * sec; b.r += b.s * sec; } bits = bits.filter(b => b.t < b.life);
+  if (drag) follow();
+  if (play.length) { if (game === 'drop') { if (!frames.length && (!vis.s || vis.s.t >= 1)) turn(play.shift().d); }
+    else { const m = play[0], i = S.snakes.findIndex(k => k.id === m.id); if (i < 0) play = []; else if (settled(m.id)) { play.shift(); m.out ? home(i, m.e, m.c) : slide(i, m.e, m.c, !play.length); } } }
+  if (!over && (game === 'burrows' ? !S.snakes.length : S.won) && going.every(m => m.q > .35) && (game === 'burrows' || party0 === S.exit && !(vis.s?.t < 1))) win();
+  shake = Math.max(0, shake - dt / 250); g.clearRect(0, 0, W, H); g.save(); g.translate(Math.sin(shake * 18) * shake * 5, 0); game === 'burrows' ? drawBurrows() : drawDrop(); confetti(); g.restore(); }
+
+/* ---- touch ---- */
+const spot = e => { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; }; let sw = null;
+cv.addEventListener('pointerdown', e => { if (over) return; try { cv.setPointerCapture(e.pointerId); } catch {} const [x, y] = spot(e); play = []; if (game === 'drop') { sw = [x, y]; return; }
+  let best = null, bd = u * 1.35; for (const k of S.snakes) k.cells.forEach(c => { const [a, b] = xy(c), d = Math.hypot(a - x, b - y); if (d < bd) { bd = d; best = k; } }); if (!best) return;
+  if (Burrows.frozen(S, best)) { if (bd > u * .6) return; shake = calm ? 0 : 1; const n = best.ice - S.gone; return say(`Frozen. Get ${n} more ${n === 1 ? 'snake' : 'snakes'} home to thaw it.`); }
+  const d = c => { const [a, b] = xy(c); return Math.hypot(a - x, b - y); }; drag = { id: best.id, e: d(best.cells.at(-1)) < d(best.cells[0]) ? 1 : 0, x, y, x0: x, y0: y, ox: 0, oy: 0, trail: [], log: [[e.timeStamp, x, y]] }; });
+cv.addEventListener('pointermove', e => { const [x, y] = spot(e); if (drag && !drag.up) { drag.x = x; drag.y = y; if (Math.hypot(x - drag.x0, y - drag.y0) > u * .18) drag.moved = true; drag.log.push([e.timeStamp, x, y]); if (drag.log.length > 12) drag.log.shift(); } if (sw) { const dx = x - sw[0], dy = y - sw[1]; if (Math.max(Math.abs(dx), Math.abs(dy)) > 28 && !frames.length && (!vis.s || vis.s.t >= 1)) { turn(Math.abs(dx) > Math.abs(dy) ? dx > 0 ? 1 : 3 : dy > 0 ? 2 : 0); sw = [x, y]; } } });
+for (const n of ['pointerup', 'pointercancel']) cv.addEventListener(n, e => { sw = null; if (!drag || drag.up) return; if (!drag.moved || n === 'pointercancel') return drag = null;
+  // Speed over the last ~90 ms decides if it was a flick. Either way the snake finishes the trip.
+  const old = drag.log.find(z => e.timeStamp - z[0] < 90), dt = old ? Math.max(8, e.timeStamp - old[0]) : 1, vx = old ? (drag.x - old[1]) / dt : 0, vy = old ? (drag.y - old[2]) / dt : 0;
+  drag.up = true; if (Math.hypot(vx, vy) > .35) drag.flick = Math.abs(vx) > Math.abs(vy) ? Math.sign(vx) : Math.sign(vy) * S.w; });
+$('pad').innerHTML = [[3, 'left', 'M15 5l-7 7 7 7'], [0, 'up', 'M5 15l7-7 7 7'], [2, 'down', 'M5 9l7 7 7-7'], [1, 'right', 'M9 5l7 7-7 7']].map(([d, n, p]) => `<button id="go-${n}" data-d="${d}" aria-label="${n}"><svg viewBox="0 0 24 24"><path d="${p}"/></svg></button>`).join('');
+$('pad').addEventListener('pointerdown', e => { const b = e.target.closest('button'); if (b) { play = []; turn(+b.dataset.d); } });
+addEventListener('keydown', e => { const d = ['ArrowUp', 'ArrowRight', 'ArrowDown', 'ArrowLeft'].indexOf(e.key); if (d >= 0) { e.preventDefault(); turn(d); } });
+$('levels').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { const n = +b.id.slice(2), way = Math.sign(n - at[game]); turnTo(way, () => { at[game] = n; }); } });
+for (const k of ['burrows', 'drop']) $('tab-' + k).onclick = () => { if (k === game) return; turnTo(k === 'drop' ? 1 : -1, () => { game = k; }); };
+$('undo').onclick = undo; $('restart').onclick = () => turnTo(0); $('no').onclick = hush; $('go').onclick = () => cardGo?.();
+$('hintBtn').onclick = () => { if (over || falling || frames.length || play.length || going.length) return; game === 'burrows' ? burrowHint() : dropHint(); };
+const ro = new ResizeObserver(() => S && size()); ro.observe($('stage')); open(); requestAnimationFrame(loop);
+window.__t = { felt, get heads() { return game === 'drop' ? (S.won ? {} : { s: body(S.snake, vis.s).nose }) : Object.fromEntries(S.snakes.map(k => [k.id + '-' + k.cols.length, body(k.cells, vis[k.id]).nose])); }, get u() { return u; }, get S() { return S; }, get over() { return over; }, get L() { return LEVELS; }, put(s) { S = s; past = []; vis = {}; drag = null; going = []; size(); }, get busy() { return !!(drag?.up || play.length || frames.length || going.length || Object.values(vis).some(v => v.t < 1)); }, xy };
+}
+</script></body></html>

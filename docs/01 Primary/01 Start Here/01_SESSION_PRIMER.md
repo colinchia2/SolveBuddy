@@ -3,6 +3,9 @@
 Read this first in any new session ("pick up SolveBuddy"). Short on purpose.
 
 ## Right now (11/1: backlog triaged by Colin)
+- **12/27: Snake Burrows + Snake Drop built (30 levels each, build log 12/27).** Waiting on Colin's phone test and his OK on
+  the names. After that: his two non-puzzle game ideas, each its own app, rough playable version first: a zombie shooter
+  (shoot through gates that multiply your guns or guys) and a shop builder (collect, sell, upgrade: farm / hotel / lemons).
 - **12/2–12/3 (contained build, all pushed; Colin happy, "this looks so good"):** his voice note is done: every game
   counts toward the week, 100/50 Star Battles per level, tap the streak, Five Letters top buttons + Rapid fire + letter
   hint, three tabs (app OTA on build 4, fingerprint a8d890c0), and a streak pop-up before Solved on the week's first 3

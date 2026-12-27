@@ -61,6 +61,9 @@ export const LOOK = {
   fiveletters: { bg: "#DDF1E4", ink: "#2E9E5B", path: "M3 9h5v6H3z M9.5 9h5v6h-5z M16 9h5v6h-5z", size: "Endless" },
   // Shikaku (Colin 10/24): a square cut into rectangles, in its own green.
   shikaku: { bg: "#DDF1E4", ink: "#2E7D4F", path: "M4 4h16v16H4z M4 11h9 M13 4v16 M13 15h7", size: "8–12" },
+  // Snake Burrows and Snake Drop (Colin 12/27): a snake winding into its hole; a snake dropping onto a ledge.
+  burrows: { bg: "#F6E3D0", ink: "#A0561F", path: "M3 18h8a3.5 3.5 0 0 0 0-7H8a3.5 3.5 0 0 1 0-7h5 M18 7.5a3 3 0 1 0 0-6 3 3 0 0 0 0 6z", size: "Levels" },
+  snakedrop: { bg: "#DCEAF6", ink: "#2C6FA8", path: "M4 4h7a3 3 0 0 1 3 3v7 M10.5 11l3.5 3.5 3.500-3.500 M4 20h16", size: "Levels" },
 };
 // Shikaku's patch colours (docs/design/shikaku_mockup.html): [soft fill, strong colour]; touching patches never share
 // one, and a solved puzzle shows each patch solid in its strong colour.

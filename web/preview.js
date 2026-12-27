@@ -1,5 +1,6 @@
 // A small picture of a puzzle's board for the Resume / View solved sheet (Colin, 10/22: "add a photo of the current
 // board"). Drawn from the save (or your finished board / the answer when solved), the same colours as each game.
+import { burrowsPicture, dropPicture } from "./snakeart.js";
 import { shikakuBoard, shikakuColors, shikakuPicture } from "./screens.js";
 
 const SB_COLORS = { A: "#D8C3EA", B: "#FFD08A", C: "#A6D8D0", D: "#C6E2A6", E: "#F5C2C9", F: "#FFB48A", G: "#BFD3F2", H: "#E9D9B8",
@@ -49,6 +50,8 @@ export function boardPreview(g, puzzle, board) {
     const solid = !board || !!board.done;
     return `<div class="pv pv-shk">${solid ? shikakuPicture(puzzle.size, patches, 200, true) : shikakuBoard(puzzle, patches, 200)}</div>`;
   }
+  // The snake games: the level as you left it, or as it starts once solved (a finished board is empty).
+  if (g === "burrows" || g === "snakedrop") return `<div class="pv pv-snk">${(g === "burrows" ? burrowsPicture : dropPicture)(puzzle, board?.board)}</div>`;
   if (g === "watersort") {
     const tubes = board?.tubes ?? sortedTubes(puzzle.tubes);
     return `<div class="pv pv-ws">${tubes.map((t) => `<span class="pv-tube">${t.map((x) => `<i style="background:${WS_COLORS[x] ?? "#ccc"}"></i>`).join("")}</span>`).join("")}</div>`;

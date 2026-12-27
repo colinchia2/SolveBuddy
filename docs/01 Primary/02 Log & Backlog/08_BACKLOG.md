@@ -3,15 +3,11 @@
 Top item = what's next. Lists set by Colin's triage on 11/1 (priority High / Med / Low, blank = not set; size S / M / L).
 
 ## Next up
-1. **The snake game** · High · L · Colin 11/9: "it's just the snake game now"
-   - From his 11/5 voice note (he showed the "Snake Puzzle" app icon). Our guess at how it plays, which he said yes to:
-     move a snake to eat fruit, it grows, gravity pulls it down, reach the exit. Make it our own game, with its own name
-     and look, not a copy of that app.
-   - Plan he agreed: a mockup and a few test levels he can play first, then about 30 levels. A code solver proves every
-     level can be solved and powers the hints, like the other games. It can ride in the starbattle page, so no app update.
+1. **Snake Burrows + Snake Drop: Colin's phone test** · High · S
+   - Built 12/27 (build log). Left: fix what he finds, and settle the names (placeholders).
 2. **Clean up old hosting code** · Low · S
    - Still needed for now: Five Letters and Groups (11/6) ride in the starbattle page. Only after an app update adds
-     "fiveletters" and "groups" to App.js GAMES can `bridge.js` HOSTED and the hosting in `scripts/build_site.ts` go.
+     "fiveletters", "groups", "burrows" and "snakedrop" to App.js GAMES can `bridge.js` HOSTED and the hosting in `scripts/build_site.ts` go.
 3. **A daily puzzle for streaks (streaks already show)** · M
 4. **Stats tab still uses the older glass cards** · S
    - Bring it in line with the 10/23 calmer screens.
@@ -48,7 +44,7 @@ Top item = what's next. Lists set by Colin's triage on 11/1 (priority High / Med
    - Later: Arrow, rules from a photo.
 9. **After-puzzle review: "here's what you could have done"** · Low · L
 10. **New games** · Low · L
-    - Binairo. (Five Letters and Groups shipped 11/6; the snake game is in Next up.)
+    - Binairo. (Five Letters and Groups shipped 11/6; the snake games 12/27.)
 11. **Five Letters and Groups on the Stats tab** · Low · S · optional (Colin 11/9)
     - Today each keeps its own numbers (`solvebuddy.fiveletters`: played, won, streak; Groups: none). Log their games
       like the other puzzles so they show on Stats and count toward streaks.

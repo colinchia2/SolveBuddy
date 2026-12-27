@@ -20,6 +20,8 @@ const TILES = [
   { id: "shikaku", rules: "Cut the square into rectangles. Each one holds exactly one number and covers that many squares. Drag to draw a patch, drag from a patch to make it bigger, tap one to take it away." },
   { id: "fiveletters", rules: "Guess the five-letter word in six tries. Green is the right letter in the right spot, orange is in the word but elsewhere, grey isn't in it." },
   { id: "groups", rules: "Make your own groups of words. A game mixes 16 words from 4 of your groups, and you sort them back. A word in two groups is a trap." },
+  { id: "burrows", rules: "Drag each snake, by either end, to the hole of its colour. Snakes can't cross. Numbered stones and ice go once that many snakes are home, and a striped snake has another one inside." },
+  { id: "snakedrop", rules: "Swipe or use the arrows to steer. Eat all the fruit, then reach the way out. Each fruit makes you longer, and gravity pulls you down when nothing holds you up. Keep off the thorns." },
 ];
 // Games on the list but not built yet: one quiet line under the tiles (calmer screens, Colin 10/23). Never a game
 // that's playable (the page test checks).
@@ -104,7 +106,7 @@ function render() {
     ? `<button class="tile" data-game="fiveletters" aria-label="Play Five Letters">${gameIcon(LOOK.fiveletters, 38, 21)}<span><span class="name">Five Letters</span><span class="count">New word each time</span></span></button>`
     : t.id === "blocks"
     ? `<button class="tile" data-game="blocks" aria-label="Play Block Drop">${gameIcon(LOOK.blocks, 38, 21)}<span><span class="name">Block Drop</span><span class="count">${blockScores().best ? `Best ${blockScores().best.toLocaleString()}` : "Endless"}</span></span></button>`
-    : `<button class="tile" data-game="${t.id}" aria-label="Open ${GAMES[t.id].name}">${gameIcon(LOOK[t.id], 38, 21)}<span><span class="name">${GAMES[t.id].name}</span><span class="count">${total(t.id)} ${t.id === "watersort" ? "levels" : "puzzles"}</span></span></button>`).join("");
+    : `<button class="tile" data-game="${t.id}" aria-label="Open ${GAMES[t.id].name}">${gameIcon(LOOK[t.id], 38, 21)}<span><span class="name">${GAMES[t.id].name}</span><span class="count">${total(t.id)} ${["watersort", "burrows", "snakedrop"].includes(t.id) ? "levels" : "puzzles"}</span></span></button>`).join("");
   $("soon").hidden = !SOON.length;
   $("soon").innerHTML = `<b>Coming soon</b>${SOON.map(esc).join(" · ")}`;
   document.querySelectorAll("[data-game]").forEach((b) => (b.onclick = () => {
@@ -208,6 +210,8 @@ function tapTile(g, k, p, state) {
   const title = setName === label(g, k) ? `${setName} #${p}` : `${setName} · ${label(g, k)} #${p}`;
   const note = state === "solved" ? `Your best time: ${fmt(t.ms)}`
     : g === "watersort" ? `${fmt(saved.ms ?? 0)} so far · ${saved.moves ?? 0} moves`
+    : g === "burrows" ? `${fmt(saved.ms ?? 0)} so far · ${saved.board?.gone ?? 0} of ${puzzle.holes.length} snakes home`
+    : g === "snakedrop" ? `${fmt(saved.ms ?? 0)} so far · ${saved.board?.fruit?.length ?? 0} fruit left`
     : g === "nonogram" ? `${fmt(saved.ms ?? 0)} so far · ${Object.values(saved.marks ?? {}).filter((v) => v === 1).length} squares filled`
     : g === "shikaku" ? `${fmt(saved.ms ?? 0)} so far · ${(saved.patches ?? []).length} of ${puzzle.clues.length} patches drawn`
     : g === "starbattle" ? `${fmt(saved.ms ?? 0)} so far · ${Object.values(saved.marks ?? {}).filter((v) => v === 2).length} of ${puzzle.regions.length * (data[`${g}/${k}`].stars ?? 1)} stars`

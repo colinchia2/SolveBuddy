@@ -447,6 +447,16 @@ if (existsSync(sbExpertFile)) {
     spawnSync(process.execPath, ["checks/shikaku.ts"], { encoding: "utf8" }).status === 0);
 }
 
+// The snake games (12/27): 60 different levels, each solved from its stored answer and by following Hint (snakes.ts).
+{
+  const { spawnSync } = await import("node:child_process");
+  check("Snake Burrows + Snake Drop: all 60 levels finish, Hint works from any mess you make",
+    spawnSync(process.execPath, ["checks/snakes.ts"], { encoding: "utf8" }).status === 0);
+  const t = readFileSync("web/snakes.js", "utf8");
+  check("Snake games save hint detail, replay hints, and only draw while something moves",
+    (t.match(/hintStep\(s, /g) ?? []).length >= 3 && t.includes("logSolve({ hd: s.hd, g: GAME") && t.includes("s.hd = saved.hd") && /replaySource\(\(\) => \(\{ board: /.test(t) && /if \(!moving\(\) && t > until\) \{ running = false; \}/.test(t));
+}
+
 // Weekly streak + hint detail (Colin 11/1): a week counts at 3 puzzles (any days, Mon–Sun); this week joins the streak
 // once it's done; every game saves how far each hint went and its trick, in the saved game and the solve log.
 {
@@ -568,7 +578,8 @@ check("Nonogram's iPad clue bar sits in the empty space, with bigger numbers", /
   (globalThis as any).localStorage = old;
   const src = (f: string) => readFileSync(`web/${f}.js`, "utf8");
   const wiredPlays = (src("fiveletters").match(/logPlay\("fiveletters"/g) ?? []).length === 2 && src("groups").includes('logPlay("groups"') && src("blocks").includes('logPlay("blocks"');
-  const games = Object.keys(b.GAMES).every((g) => src(g).includes(`logSolve({ hd: s.hd, g: "${g}"`));
+  const games = Object.keys(b.GAMES).every((g) => src(g).includes(`logSolve({ hd: s.hd, g: "${g}"`)
+    || (src(g).includes(`start("${g}")`) && src(g).includes('from "./snakes.js"') && src("snakes").includes("logSolve({ hd: s.hd, g: GAME"))); // the two snake games share snakes.js
   check(`every game counts toward the week: 3 plays = ${week} this week, ${perPack} in per-pack stats; won + missed words, Groups, Block Drop and all pack games log`,
     week === 3 && perPack === 0 && wiredPlays && games);
 }

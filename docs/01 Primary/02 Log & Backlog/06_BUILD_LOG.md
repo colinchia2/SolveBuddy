@@ -2,6 +2,18 @@
 
 Newest first.
 
+## 2026-12-27 — Two snake games: Snake Burrows and Snake Drop
+- Colin asked for both after playing the mockup (https://claude.ai/artifact/4a4PLFqqmEoyn2STwP7ygL, source in
+  `docs/design/snakes/`): "Perfect, go". 30 levels each, 10 Easy / Medium / Hard. Names are placeholders he hasn't confirmed.
+- **Snake Burrows**: drag snakes by either end to the hole of their colour; stones, striped snakes, ice come in one at a
+  time. His rules: solid blocks are gray (not green); swipes forgive a near miss of the snake or the hole; a flick keeps
+  sliding until something stops it. **Snake Drop**: gravity snake; swipe or arrows; a fatal fall puts you back one move.
+- Both pages are `web/snakes.js` (one canvas, drawn only while something moves) on the usual frame. Rules and solvers:
+  `engine/burrows/`, `engine/snakedrop/`. Levels: `node scripts/snake_make_levels.ts` (~3 min, overwrites the packs).
+- Vibration (Colin): light per move, firmer when a snake gets home, success when the level is done.
+- In the app they ride in the starbattle page (bridge.js HOSTED), so no app update.
+- Checks: `checks/snakes.ts` (in run_all) and `checks/snakes_pages.mjs` (hidden Chrome: `touch`, `burrows`, `snakedrop`).
+
 ## 2026-12-15 — Every list opens at once (cascade gone for good)
 - Colin: Star Battle lists still cascaded tile by tile and he had to wait to tap. The 12/3 fix had kept a 30-tile
   cascade (~1 s), and the app's packed copy was from the morning before that fix. Now no pack row or level tile

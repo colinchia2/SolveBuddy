@@ -1,5 +1,6 @@
 # SolveBuddy — project status
 
+**2026-12-27:** Two new games: Snake Burrows and Snake Drop, 30 levels each (pages only). Waiting on Colin's phone test. Build log 12/27.
 **2026-12-15:** Every list (packs, levels and Import, all games) opens at once: no tile pops in on its own; the whole screen slides in as one piece in 0.25 s and taps work right away (pages pushed + app OTA). Build log 12/15.
 **2026-12-03:** Level lists open at once: only the first 30 levels pop in (under 1 s), the rest are there and tappable right away (pages only, pushed). Build log 12/3.
 **2026-12-03:** Streak pop-up before the Solved card on the week's first 3 puzzles ("1 of 3", "2 of 3", "Streak kept!") (pages only, pushed). Build log 12/3.

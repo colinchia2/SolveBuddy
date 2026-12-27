@@ -47,7 +47,7 @@ export const post = (msg) => globalThis.ReactNativeWebView?.postMessage(JSON.str
 // it, App.js GAMES). The app's offline starbattle page carries Nonogram too and switches on ?game=nonogram
 // (scripts/build_site.ts); Shikaku rides in it the same way (?game=shikaku, Colin 10/24). Once the app lists them
 // itself, drop them from here.
-export const HOSTED = { nonogram: "starbattle", shikaku: "starbattle", fiveletters: "starbattle", groups: "starbattle" };
+export const HOSTED = { nonogram: "starbattle", shikaku: "starbattle", fiveletters: "starbattle", groups: "starbattle", burrows: "starbattle", snakedrop: "starbattle" };
 export function openGame(game, query) {
   if (inApp && HOSTED[game]) post({ type: "open", page: HOSTED[game], query: `?game=${game}${query ? `&${query.replace(/^\?/, "")}` : ""}` });
   else if (inApp) post({ type: "open", page: game, query });
@@ -154,6 +154,13 @@ export const GAMES = {
     ["easy", "shikaku8-easy.json", "Easy"], ["medium", "shikaku10-medium.json", "Medium"], ["hard", "shikaku12-hard.json", "Hard"]],
     // (The Patches 8×8 pack was taken out 10/27: Colin doesn't want LinkedIn's look as a pack. Shape clues stay for imports.)
     sets: [{ name: "8×8", levels: ["easy"] }, { name: "10×10", levels: ["medium"] }, { name: "12×12", levels: ["hard"] }] },
+  // The two snake games (Colin 11/5, 12/27; web/snakes.js): 10 levels each of Easy, Medium and Hard.
+  burrows: { name: "Snake Burrows", packs: [
+    ["easy", "burrows-easy.json", "Easy"], ["medium", "burrows-medium.json", "Medium"], ["hard", "burrows-hard.json", "Hard"]],
+    sets: [{ name: "Starter", levels: ["easy", "medium", "hard"] }] },
+  snakedrop: { name: "Snake Drop", packs: [
+    ["easy", "snakedrop-easy.json", "Easy"], ["medium", "snakedrop-medium.json", "Medium"], ["hard", "snakedrop-hard.json", "Hard"]],
+    sets: [{ name: "Starter", levels: ["easy", "medium", "hard"] }] },
 };
 // Block Drop (Colin, 10/22) is endless, with no packs: its tile opens the game, and it keeps its own best scores.
 export const BLOCKS_KEY = "solvebuddy.blocks";

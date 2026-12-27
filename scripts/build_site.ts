@@ -42,7 +42,7 @@ mkdirSync(join(OUT, "app"));
 const font = (family: string, file: string, weights: string) => `@font-face{font-family:'${family}';font-style:normal;font-weight:${weights};font-display:swap;src:url(data:font/woff2;base64,${readFileSync(join(ROOT, "fonts", file)).toString("base64")}) format('woff2')}`;
 const FONTS = `<style>${font("Bricolage Grotesque", "bricolage.woff2", "700 800")}${font("Inter", "inter.woff2", "400 700")}</style>`;
 const built: Record<string, { html: string; code: string }> = {};
-for (const page of ["home", "packs", "stats", "sudoku", "starbattle", "watersort", "blocks", "import", "nonogram", "shikaku", "fiveletters", "groups"]) {
+for (const page of ["home", "packs", "stats", "sudoku", "starbattle", "watersort", "blocks", "import", "nonogram", "shikaku", "fiveletters", "groups", "burrows", "snakedrop"]) {
   const code = (await build({ entryPoints: [join(ROOT, "web", `${page}.js`)], bundle: true, format: "esm", target: "es2022",
     minify: true, write: false })).outputFiles[0].text;
   const html = readFileSync(join(ROOT, "web", `${page}.html`), "utf8")
@@ -58,7 +58,7 @@ for (const page of ["home", "packs", "stats", "sudoku", "starbattle", "watersort
 // A game the phone app doesn't know as a page yet rides inside one it does (bridge.js HOSTED): the app opens only the
 // game pages built into it (App.js GAMES), so the app's starbattle page also carries Nonogram and Shikaku and becomes
 // one of them when opened with ?game=nonogram or ?game=shikaku. No app change; once the app lists them, this can go.
-const HOSTS: Record<string, string[]> = { starbattle: ["nonogram", "shikaku", "fiveletters", "groups"] };
+const HOSTS: Record<string, string[]> = { starbattle: ["nonogram", "shikaku", "fiveletters", "groups", "burrows", "snakedrop"] };
 for (const [host, guests] of Object.entries(HOSTS)) {
   const h = built[host].html;
   const tail = h.indexOf("<script type=\"module\">");
