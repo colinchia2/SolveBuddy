@@ -21,6 +21,24 @@
   .arrows button:active { background: var(--brand-soft); }
   .toast { position: absolute; z-index: 5; left: 50%; bottom: 92px; transform: translateX(-50%); padding: 10px 16px; border-radius: 14px; background: var(--ink); color: #fff; font-weight: 600; font-size: 14px; white-space: nowrap; pointer-events: none; }
   .toast[hidden] { display: none; }
+  .count.bad { color: var(--conflict-star); }
+  /* Stuck (Colin 12/28): sits where the arrows and buttons were, so the board stays in view. */
+  #stuck { display: flex; flex-direction: column; align-items: stretch; gap: 10px; max-height: none; overflow: visible; }
+  #stuck[hidden] { display: none; }
+  .stuck-top { display: flex; align-items: center; gap: 14px; padding-right: 34px; }
+  .stuck-top b { display: block; font: 800 24px/1.1 "Bricolage Grotesque", sans-serif; }
+  .stuck-top p { margin-top: 4px; font-size: 14px; line-height: 1.35; color: var(--body); }
+  .knot { width: 96px; height: 83px; flex: none; overflow: visible; }
+  .khead { transform-origin: 96px 86px; animation: knotSway 1.6s ease-in-out infinite alternate; }
+  .kstars { animation: knotStars 1s ease-in-out infinite alternate; }
+  @keyframes knotSway { from { transform: rotate(-9deg); } to { transform: rotate(9deg); } }
+  @keyframes knotStars { from { transform: translateX(-4px); } to { transform: translateX(4px); } }
+  @media (prefers-reduced-motion: reduce) { .khead, .kstars { animation: none; } }
+  .stuck-do { display: flex; gap: 10px; }
+  .stuck-do button { flex: 1; min-height: 46px; white-space: nowrap; }
+  #stuckClose { position: absolute; top: 12px; right: 12px; width: 34px; height: 34px; }
+  .phone:has(#stuck:not([hidden])) .arrows { visibility: hidden; }
+  html.tablet.land .phone:has(#stuck:not([hidden])) .arrows { visibility: visible; }
   .rules-sub { margin: 4px 0 0; font: 700 14px Inter, sans-serif; color: var(--ink); }
   .rules-list { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: var(--body); }
   html.tablet .phone { min-height: 100vh; }
@@ -85,6 +103,14 @@
     <button class="dark" id="hintNext"><span id="hintNextLabel"></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14 M13 6l6 6-6 6"/></svg></button>
   </section>
 
+  <section class="hint" id="stuck" hidden role="alert" aria-label="Stuck">
+    <button class="x" id="stuckClose" aria-label="Keep looking"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2A211B" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12 M18 6L6 18"/></svg></button>
+    <div class="stuck-top"><svg class="knot" viewBox="0 0 120 104" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><g class="k1"><path d="M14 92C30 98 44 90 54 74S78 40 92 44s16 26-2 32" stroke="#1D4A9C" stroke-width="19"/><path d="M14 92C30 98 44 90 54 74S78 40 92 44s16 26-2 32" stroke="#2F6FD6" stroke-width="14"/></g><g><path d="M90 76C70 82 34 74 26 58s10-24 24-10 22 34 44 44" stroke="#1D4A9C" stroke-width="19"/><path d="M90 76C70 82 34 74 26 58s10-24 24-10 22 34 44 44" stroke="#2F6FD6" stroke-width="14"/></g><path d="M54 74S66 55 76 48" stroke="#1D4A9C" stroke-width="19" stroke-linecap="butt"/><path d="M52 77S66 54 79 46" stroke="#2F6FD6" stroke-width="14" stroke-linecap="butt"/><path d="M14 92C30 98 44 90 54 74S78 40 92 44" stroke="#7FA9EA" stroke-width="4" stroke-dasharray=".1 13"/></g>
+<g class="khead"><circle cx="96" cy="86" r="16" fill="#1D4A9C"/><circle cx="96" cy="85" r="14.5" fill="#2F6FD6"/><circle cx="90" cy="81" r="5.6" fill="#fff"/><circle cx="102" cy="81" r="5.6" fill="#fff"/><path d="M87.6 78.6l4.8 4.8m0-4.8l-4.8 4.8M99.600 78.6l4.8 4.8m0-4.8l-4.8 4.8" stroke="#2A211B" stroke-width="2" stroke-linecap="round"/><path d="M90 93q3-4 6 0t6 0" fill="none" stroke="#2A211B" stroke-width="2.200" stroke-linecap="round"/><path d="M98 94v6q2.500 3 5 0v-6" fill="#F27C8A" stroke="#2A211B" stroke-width="1.400"/></g>
+<g class="kstars" fill="#F0B411"><path d="M78 60l2 4 4.500.6-3.200 3.100.8 4.400-4.100-2.100-4 2.100.7-4.400-3.200-3.100 4.500-.6z"/><path d="M97 54l2 4 4.500.6-3.200 3.100.8 4.400-4.100-2.100-4 2.100.7-4.400-3.200-3.100 4.500-.6z"/><path d="M113 63l2 4 4.500.6-3.200 3.100.8 4.400-4.100-2.100-4 2.100.7-4.400-3.200-3.100 4.500-.6z"/></g></svg><div><b>You're stuck!</b><p id="stuckText"></p></div></div>
+    <div class="stuck-do"><button class="ghost" id="stuckOver">Start over</button><button class="dark" id="stuckBack"></button></div>
+  </section>
+
   <div class="scrim" id="rules" hidden>
     <section class="sheet" role="dialog" aria-label="How to play Snake Drop">
       <div class="sheet-top"><h2>How to play</h2><button class="sq" style="background:rgba(255,255,255,.6); border:1px solid rgba(255,255,255,.9)" data-close aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2A211B" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12 M18 6L6 18"/></svg></button></div>
@@ -96,7 +122,8 @@
       <ul class="rules-list">
         <li><strong>Swipe</strong> on the board or use the <strong>arrows</strong>.</li>
         <li>A bad fall puts you <strong>back one move</strong>.</li>
-        <li><strong>Undo</strong> takes back a move; <strong>Hint</strong> shows the way, or how far to go back.</li>
+        <li><strong>Undo</strong> takes back a move; <strong>Hint</strong> shows the way.</li>
+        <li>If a level can't be won any more, it tells you, and one tap takes you <strong>back</strong>.</li>
       </ul>
       <button class="dark" data-close>Got it</button>
     </section>

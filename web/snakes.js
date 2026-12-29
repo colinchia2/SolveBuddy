@@ -37,8 +37,8 @@ function size() { const box = $("stage"); W = box.clientWidth; H = box.clientHei
   // Centred, but the hint card (it covers the bottom bar and a little above it) never reaches the board: the board sits
   // higher, and on a short screen it's a little smaller. Sideways on iPad the card is beside the board.
   const root = document.documentElement.classList, side = root.contains("tablet") && root.contains("land"), room = side ? 0 : isB ? (root.contains("tablet") ? 150 : 104) : 44;
-  u = Math.min((W - 8) / S.w, (H - 8 - room) / S.h, root.contains("tablet") ? 120 : 64); ox = (W - u * S.w) / 2;
-  const slack = H - u * S.h; oy = side ? 4 : Math.max(4, Math.min(slack / 2, slack - room)); vis = {}; wake(); }
+  u = Math.min((W - 22) / S.w, (H - 22 - room) / S.h, root.contains("tablet") ? 120 : 64); ox = (W - u * S.w) / 2;
+  const slack = H - u * S.h; oy = side ? 11 : Math.max(11, Math.min(slack / 2, slack - room - 7)); vis = {}; wake(); }
 
 // The board is only drawn while something moves, so an open puzzle doesn't use the battery.
 let running = false, until = 0, last = 0;
@@ -104,11 +104,15 @@ function load(i, name = packName, first = false) {
   if (first && query.get("view")) { const best = solves().filter((e) => e.g === GAME && e.pack === name && e.p === i + 1).map((e) => e.ms);
     S = E.start(level()); past = []; s.solved = true; s.elapsed = best.length ? Math.min(...best) : 0; $("time").textContent = fmt(s.elapsed);
     solvedBar(s.elapsed, () => { clearSaved(GAME, packName, idx + 1); load(idx); }); }
-  picker(); size(); render(); wake(); }
+  picker(); size(); render(); wake(); if (!s.solved) { learn(); lookStuck(); } }
 // The old board slides off, then the new one slides in and takes touches right away.
 function turnTo(way, then) { const me = ++swap; drag = null; if (calm || !cv.animate) return then(); const far = `translateX(${-way * 46}px)${way ? "" : " scale(.97)"}`, near = `translateX(${way * 46}px)${way ? "" : " scale(.97)"}`;
   cv.animate([{ transform: "none", opacity: 1 }, { transform: far, opacity: 0 }], { duration: 150, easing: "ease-in", fill: "forwards" }).onfinish = () => { if (me !== swap) return; then(); cv.getAnimations().forEach((a) => a.cancel());
     cv.animate([{ transform: near, opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 340, easing: "cubic-bezier(.2,.9,.3,1)" }); }; }
+// Start over: the board resets the moment you tap, then slides in. (It used to wait for the slide out, and the twice-a-second
+// save could put the old board back in between, so it sometimes took two tries. Colin 12/28.)
+function restart(kept) { swap++; cv.getAnimations?.().forEach((a) => a.cancel()); clearSaved(GAME, packName, idx + 1); load(idx); if (kept) Object.assign(s, { started: Date.now() - kept.ms, hints: kept.hints, hd: kept.hd }); render();
+  if (!calm && cv.animate) cv.animate([{ transform: "scale(.94)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 340, easing: "cubic-bezier(.2,.9,.3,1)" }); }
 // Level done: a glow runs out from the last hole with confetti, then the Solved card rises.
 function win() { s.solved = true; s.elapsed = (s.pausedAt ?? Date.now()) - s.started; s.hint = null; play = []; afterPlay = null; party = { c: party0, t: 0 }; haptic("success");
   const [x, y] = xy(party0), cols = Object.values(COL);
@@ -127,6 +131,18 @@ function burrowHint() { const r = atStart() ? { log: level().solution } : Burrow
   const out = m.exit != null; return { move: m, ring: { id: m.id, e: m.steps[0]?.[0] ?? m.e }, trail: [...m.steps.map((z) => z[1]), ...(out ? [m.exit] : [])], k: out ? "Clear way home" : "Move aside", level: 1,
     nudge: out ? `The ${name} snake can get home now.` : `The ${name} snake is in the way.`, title: out ? `Take the ${name} snake to its hole.` : `Move the ${name} snake over here.`,
     body: out ? `Its way is clear. Follow the dots.${inside(k.cols)}` : other ? `That clears the way for the ${other} snake.` : "That makes room for the next move.", after: out ? "Home!" : "Out of the way." }; }
+/* ---- Stuck (Snake Drop, Colin 12/28): the moment a level can't be won any more, say so. Every board you can reach from
+   the start is worked out once per level, a little at a time, so checking a move is instant. ---- */
+let can = null, canFor = null, stuckT = 0;
+function learn() { if (isB || REPLAY || canFor === level()) return; const L = canFor = level(), q = [Drop.start(L)], id = new Map([[Drop.key(q[0]), 0]]), from = [[]], good = []; can = null; let n = 0;
+  (function some() { if (canFor !== L) return; const t = performance.now(); while (n < q.length && performance.now() - t < 7) { for (let d = 0; d < 4; d++) { const v = Drop.move(q[n], d); if (!v || v.dead) continue; if (v.won) { good.push(n); continue; } const k = Drop.key(v); let i = id.get(k); if (i == null) { i = q.length; id.set(k, i); q.push(v); from.push([]); } from[i].push(n); } n++; }
+    if (n < q.length) return void setTimeout(some, 4);
+    const ok = new Uint8Array(q.length), todo = [...good]; for (const i of good) ok[i] = 1; while (todo.length) for (const p of from[todo.pop()]) if (!ok[p]) { ok[p] = 1; todo.push(p); }
+    can = (z) => { const i = id.get(Drop.key(z)); return i == null ? !!Drop.solve(z) : !!ok[i]; }; lookStuck(); })(); }
+function lookStuck() { if (isB || REPLAY || !can || !s || s.solved || S.won || S.dead) return; const was = s.stuck;
+  if (can(S)) { if (was) { s.stuck = null; render(); } return; }
+  let i = past.length - 1; while (i >= 0 && !can(past[i])) i--; s.stuck = { back: i < 0 ? 0 : past.length - i, shut: was?.shut ?? false }; if (!was) { haptic("warn"); s.hint = null; } render(); }
+const soonStuck = () => { clearTimeout(stuckT); const at = S; stuckT = setTimeout(() => { if (S === at) lookStuck(); }, 260); };
 const WAY = ["up", "right", "down", "left"];
 function dropHint() { let b = 0, r = atStart() ? [...level().solution].map(Number) : Drop.solve(S);
   // Stuck: the fewest moves back to a board that can still be finished (if one can, every earlier one can too).
@@ -138,7 +154,7 @@ function dropHint() { let b = 0, r = atStart() ? [...level().solution].map(Numbe
   const isExit = goal === S.exit, there = ate != null || z.won; return { dirs, ring: { c: goal }, trail: dots, k: isExit ? "To the way out" : "Next fruit", level: 1,
     nudge: isExit ? "Head for the way out." : S.fruit.length > 1 ? "Go for this fruit next." : "Go for the last fruit.", title: `Start by going ${WAY[dirs[0]]}.`,
     body: dirs.length > 7 ? `It takes ${dirs.length} moves. The dots show the first few; Show me plays them all.` : there ? `Follow the dots ${isExit ? "to the way out" : "to the fruit"}.` : "Follow the dots. They set up the rest of the way.", after: ate != null ? "Got it! You're longer now." : "That's the first part. Ask again for the rest." }; }
-function openHint() { if (s.solved || s.pausedAt || !idle()) return; if (s.hint) { s.hint = null; return render(); }
+function openHint() { if (s.solved || s.pausedAt || !idle()) return; if (s.stuck) { s.stuck.shut = false; return render(); } if (s.hint) { s.hint = null; return render(); }
   s.hints = (s.hints ?? 0) + 1 / 3; s.hint = isB ? burrowHint() : dropHint(); hintStep(s, 1, s.hint.k); render(); }
 function advanceHint() { const h = s.hint; if (!h || play.length) return;
   if (h.restart) { S = E.start(level()); past = []; vis = {}; s.hint = null; return render(); }
@@ -150,7 +166,7 @@ function advanceHint() { const h = s.hint; if (!h || play.length) return;
   h.busy = true; render(); afterPlay = () => { if (s.hint !== h || s.solved) return; h.busy = false; h.level = 3; render(); }; wake(); }
 
 function undo(quiet) { if (falling || !past.length || s.solved) return; if (quiet !== true) { haptic("tap"); s.hint = null; } play = []; going = []; pops = []; frames = []; drag = null; afterPlay = null; const was = S; S = past.pop(); vis = {};
-  if (!isB) { if (!was.won) glide(was.snake, S.snake, "s"); } else for (const k of S.snakes) glide(was.snakes.find((z) => z.id === k.id)?.cells, k.cells, k.id); render(); wake(); }
+  if (!isB) { if (!was.won) glide(was.snake, S.snake, "s"); } else for (const k of S.snakes) glide(was.snakes.find((z) => z.id === k.id)?.cells, k.cells, k.id); lookStuck(); render(); wake(); }
 
 function render() { showHintsUsed(s.solved ? 0 : s.hints); const h = s.hint;
   ring = h && h.level < 3 && !h.busy ? h.ring ?? null : null; trail = h && h.level === 2 && !h.busy ? h.trail ?? null : null;
@@ -159,6 +175,7 @@ function render() { showHintsUsed(s.solved ? 0 : s.hints); const h = s.hint;
   if (h) { const [title, body, next] = h.stuck ? [h.title, h.body, isB ? "Undo a move" : h.restart ? "Start again" : "Go back"] : h.level === 1 ? [h.nudge, "", "Explain"] : h.level === 2 ? [h.title, h.body, "Show me"] : [h.after, "", "Done"];
     $("hintStep").textContent = h.stuck ? "Hint" : ["Nudge", "Explain", "Show me"][h.level - 1]; $("hintChip").hidden = true; [1, 2, 3].forEach((k) => $("d" + k).classList.toggle("on", h.level >= k));
     $("hintTitle").textContent = title; $("hintBody").textContent = body; $("hintBody").hidden = !body; $("hintNextLabel").textContent = next; }
+  if (!isB) { const k = s.stuck; $("stuck").hidden = !k || k.shut; $("count").classList.toggle("bad", !!k); if (k) { $("count").textContent = "Stuck!"; $("stuckBack").hidden = !k.back; $("stuckBack").textContent = k.back === 1 ? "Go back 1 move" : `Go back ${k.back} moves`; $("stuckText").textContent = k.back ? "There's no way to finish from here." : "There's no way to finish from here. The wrong turn was a long way back."; } }
   $("rules").hidden = !s.rules; $("settings").hidden = !s.settingsOpen; document.querySelectorAll("[data-set]").forEach((b) => b.setAttribute("aria-checked", String(!!settings[b.dataset.set])));
   $("timer").classList.toggle("notime", !settings.timer); $("paused").hidden = !s.pausedAt; if (s.pausedAt) $("pausedText").textContent = `${$("sub").textContent} · ${fmt(s.pausedAt - s.started)}`; wake(); }
 
@@ -181,9 +198,11 @@ function snake(p, col, inner, face, ice, sad, fat = 1) { if (!p.length) return; 
   if (inner) line(p, w * .42, inner); else { g.setLineDash([.01, u * .5]); g.lineDashOffset = -u * .5; line(p.slice(0), w * .3, mix(col, .28)); g.setLineDash([]); } g.restore();
   if (face) { const [hx, hy] = p[0], n = p.nose || p[1] || [hx, hy + 1], d = Math.hypot(hx - n[0], hy - n[1]) || 1, fx = (hx - n[0]) / d, fy = (hy - n[1]) / d;
     g.beginPath(); g.arc(hx, hy - u * .03, w * .5, 0, 7); g.fillStyle = col; g.fill();
-    const q = (a, b) => [hx + fx * a * u - fy * b * u, hy - u * .03 + fy * a * u + fx * b * u];
-    for (const s of [-1, 1]) { const [ex, ey] = q(.06, s * .16); g.beginPath(); g.arc(ex, ey, u * .115, 0, 7); g.fillStyle = '#fff'; g.fill(); const [px, py] = q(.09, s * .16); g.beginPath(); g.arc(px, py, u * .06, 0, 7); g.fillStyle = '#2A211B'; g.fill(); }
-    const a = q(.24, -.09), b = q((sad ? 1 : -1) * (fy < -.5 ? 1 : -1) > 0 ? .33 : .14, 0), c = q(.24, .09); g.beginPath(); g.moveTo(...a); g.quadraticCurveTo(...b, ...c); g.lineWidth = Math.max(1.5, u * .045); g.strokeStyle = '#2A211B'; g.lineCap = 'round'; g.stroke(); }
+    // The face always looks at you the right way up (Colin 12/28: going up used to turn the smile into a frown). It leans the
+    // way the snake is going. Smile = fine; frown and crossed eyes = hurt, or stuck.
+    const X = hx + fx * u * .1, Y = hy - u * .1 + fy * u * .07, dark = '#2A211B'; g.lineCap = 'round'; g.strokeStyle = dark;
+    for (const s of [-1, 1]) { const ex = X + s * u * .135; g.beginPath(); g.arc(ex, Y, u * .115, 0, 7); g.fillStyle = '#fff'; g.fill(); if (sad) { const r = u * .055; g.lineWidth = Math.max(1.5, u * .045); g.beginPath(); g.moveTo(ex - r, Y - r); g.lineTo(ex + r, Y + r); g.moveTo(ex + r, Y - r); g.lineTo(ex - r, Y + r); g.stroke(); } else { g.beginPath(); g.arc(ex + fx * u * .045, Y + fy * u * .045, u * .06, 0, 7); g.fillStyle = dark; g.fill(); } }
+    const my = Y + u * (sad ? .245 : .18); g.beginPath(); g.moveTo(X - u * .1, my); g.quadraticCurveTo(X, my + u * (sad ? -.1 : .11), X + u * .1, my); g.lineWidth = Math.max(1.5, u * .045); g.stroke(); }
   if (ice) { g.globalAlpha = .62; line(p, w * 1.08, '#D9F1FF'); g.globalAlpha = 1; g.save(); g.translate(-u * .1, -u * .14); line(p, u * .05, 'rgba(255,255,255,.95)'); g.restore(); badge(p[p.length >> 1], ice); } }
 function badge([x, y], n) { g.beginPath(); g.arc(x, y, u * .24, 0, 7); g.fillStyle = '#fff'; g.fill(); g.lineWidth = 2; g.strokeStyle = '#5CA9D6'; g.stroke(); label(n, x, y, u * .3, '#1F5F88'); }
 function hole([x, y], col, k = 1, ice = 0) { const r = u * .44 * k; if (r <= 0) return; g.beginPath(); g.arc(x, y + u * .04, r, 0, 7); g.fillStyle = mix(col, -.3); g.fill(); g.beginPath(); g.arc(x, y, r, 0, 7); g.fillStyle = col; g.fill();
@@ -204,6 +223,9 @@ function confetti() { if (!bits.length && !wet) return; const el = $("fx"), r = 
   const g = fx; g.setTransform(d, 0, 0, d, 0, 0); g.clearRect(0, 0, w, h); g.translate((q.left - r.left) / z, (q.top - r.top) / z); wet = bits.length > 0;
   for (const b of bits) { g.save(); g.translate(b.x, b.y); g.rotate(b.r); g.globalAlpha = Math.min(1, (b.life - b.t) * 3); g.fillStyle = b.c; if (b.round) { g.beginPath(); g.arc(0, 0, b.w / 2, 0, 7); g.fill(); } else { g.scale(1, Math.cos(b.r * 1.7)); g.fillRect(-b.w / 2, -b.w / 3, b.w, b.w * .66); } g.restore(); } }
 
+// A thick frame, so it's plain you can't leave the board (Colin 12/28).
+function frame(dark, light) { const t = 7, w = u * S.w, h = u * S.h, r = u * .3; g.beginPath(); g.roundRect(ox - 4 - t / 2, oy - 4 - t / 2, w + 8 + t, h + 8 + t, r + t / 2); g.lineWidth = t; g.strokeStyle = dark; g.stroke();
+  g.beginPath(); g.roundRect(ox - 4 - t + 1.5, oy - 4 - t + 1.5, w + 8 + 2 * t - 3, h + 8 + 2 * t - 3, r + t - 1); g.lineWidth = 2; g.strokeStyle = light; g.stroke(); }
 function drawBurrows() { const w = S.w, h = S.h, wall = new Set(S.walls);
   rr(ox - 4, oy - 4, u * w + 8, u * h + 8, u * .3, '#CDB899'); 
   for (let c = 0; c < w * h; c++) { const x = ox + (c % w) * u, y = oy + (c / w | 0) * u; if (wall.has(c)) continue; const k = wave(c); rr(x + 1 - k * 2, y + 1 - k * u * .16, u - 2 + k * 4, u - 2 + k * 4, u * .14, k > .02 ? blend('#EADBC2', '#FFE9A8', k) : '#EADBC2'); }
@@ -231,12 +253,12 @@ function drawDrop() { const w = S.w, h = S.h, bw = u * w, bh = u * h; g.save(); 
   for (const c of S.thorn) { const [x, y] = xy(c); g.fillStyle = '#6B2F5B'; for (const [dx, k] of [[-.27, .75], [.27, .75], [0, 1]]) { g.beginPath(); g.moveTo(x + (dx - .2) * u, y + u * .5); g.lineTo(x + dx * u, y + u * (.5 - .85 * k)); g.lineTo(x + (dx + .2) * u, y + u * .5); g.fill(); g.fillStyle = '#8C4378'; } }
   for (const c of S.fruit) { const [x, y0] = xy(c), y = y0 + Math.sin(now / 350 + c) * u * .02; g.fillStyle = '#C9333A'; g.beginPath(); g.arc(x - u * .1, y + u * .05, u * .25, 0, 7); g.arc(x + u * .1, y + u * .05, u * .25, 0, 7); g.fill(); g.fillStyle = '#EE5A5F'; g.beginPath(); g.arc(x - u * .12, y, u * .16, 0, 7); g.fill(); g.strokeStyle = '#6B4226'; g.lineWidth = u * .06; g.lineCap = 'round'; g.beginPath(); g.moveTo(x, y - u * .14); g.lineTo(x + u * .04, y - u * .32); g.stroke(); g.fillStyle = '#4FA454'; g.beginPath(); g.ellipse(x + u * .16, y - u * .28, u * .13, u * .07, -.5, 0, 7); g.fill(); }
   pts(S.crates, vis.b).forEach(([x, y]) => { const s = u * .94; rr(x - s / 2, y - s / 2, s, s, u * .1, '#A9692B'); rr(x - s * .4, y - s * .4, s * .8, s * .8, u * .05, '#E0A253'); g.strokeStyle = '#A9692B'; g.lineWidth = u * .1; g.beginPath(); g.moveTo(x - s * .36, y + s * .36); g.lineTo(x + s * .36, y - s * .36); g.stroke(); });
-  if (S.won && going.length) slurp(); else if (!S.won || vis.s?.t < 1) { const p = body(S.snake, vis.s), q = Math.sin(land * Math.PI) * land; p.forEach(z => z[1] += q * u * .05); snake(p, '#2F6FD6', null, true, 0, S.dead, 1 + q * .12); } if (ring?.c != null) { const [x, y] = xy(ring.c); g.beginPath(); g.arc(x, y, u * .5 + Math.sin(now / 150) * 2, 0, 7); g.lineWidth = 3; g.strokeStyle = '#2F6FD6'; g.stroke(); } if (trail) dots(trail); g.restore(); }
+  if (S.won && going.length) slurp(); else if (!S.won || vis.s?.t < 1) { const p = body(S.snake, vis.s), q = Math.sin(land * Math.PI) * land; p.forEach(z => z[1] += q * u * .05); snake(p, '#2F6FD6', null, true, 0, S.dead || !!s.stuck, 1 + q * .12); } if (ring?.c != null) { const [x, y] = xy(ring.c); g.beginPath(); g.arc(x, y, u * .5 + Math.sin(now / 150) * 2, 0, 7); g.lineWidth = 3; g.strokeStyle = '#2F6FD6'; g.stroke(); } if (trail) dots(trail); g.restore(); frame('#6B4A32', '#8F6A4C'); }
 
 
 /* ---- every frame ---- */
 function loop(t) { const dt = Math.max(0, Math.min(50, t - last)); last = t; now = calm ? 0 : t; if (!moving() && t > until) { running = false; } else requestAnimationFrame(loop); if (!W) return;
-  carry = 0; let hit = false; for (const k in vis) { const v = vis[k]; if (v.t < 1) { v.t += dt / v.dur; if (v.t >= 1) { carry = Math.max(carry, (v.t - 1) * v.dur); v.t = 1; if (k === "s" && !v.back) hit = true; } } } if (hit) landed();
+  carry = 0; let hit = false; for (const k in vis) { const v = vis[k]; if (v.t < 1) { v.t += dt / v.dur; if (v.t >= 1) { carry = Math.max(carry, (v.t - 1) * v.dur); v.t = 1; if (k === "s" && !v.back) hit = true; } } } if (hit) { landed(); if (!isB && !frames.length) soonStuck(); }
   for (const m of going) if (m.p < m.path.length - 1) m.p += dt / 62 * Math.min(1.7, .75 + m.p * .22); else { if (!m.q) { haptic("thud"); render(); } m.q += Math.max(dt, .01) / 300; } going = going.filter((m) => m.q < 1); pops.forEach((p) => (p.t += dt / 420)); pops = pops.filter((p) => p.t < 1);
   if (party) party.t += dt / 1000; land = Math.max(0, land - dt / 240); const sec = dt / 1000; for (const b of bits) { b.t += sec; b.vy += u * 15 * sec; b.vx *= 1 - 1.2 * sec; b.x += b.vx * sec; b.y += b.vy * sec; b.r += b.s * sec; } bits = bits.filter((b) => b.t < b.life);
   if (drag) follow();
@@ -244,7 +266,7 @@ function loop(t) { const dt = Math.max(0, Math.min(50, t - last)); last = t; now
     else { const m = play[0], i = S.snakes.findIndex((k) => k.id === m.id); if (i < 0) play = []; else if (settled(m.id)) { play.shift(); m.out ? home(i, m.e, m.c) : slide(i, m.e, m.c, !play.length); } } }
   else if (afterPlay && idle()) { const f = afterPlay; afterPlay = null; f(); }
   if (!s.solved && (isB ? !S.snakes.length : S.won) && going.every((m) => m.q > .35) && (isB || party0 === S.exit && !(vis.s?.t < 1))) win();
-  shake = Math.max(0, shake - dt / 250); g.clearRect(0, 0, W, H); g.save(); g.translate(Math.sin(shake * 18) * shake * 5, 0); isB ? drawBurrows() : drawDrop(); confetti(); g.restore(); }
+  shake = Math.max(0, shake - dt / 250); g.clearRect(0, 0, W, H); g.save(); g.translate(Math.sin(shake * 18) * shake * 5, 0); isB ? (drawBurrows(), frame('#5F636B', '#888D96')) : drawDrop(); confetti(); g.restore(); }
 
 /* ---- touch ---- */
 const spot = (e) => { const r = cv.getBoundingClientRect(), z = r.width / W || 1; return [(e.clientX - r.left) / z, (e.clientY - r.top) / z]; }; let sw = null;
@@ -269,9 +291,10 @@ function picker() { const p = $("picker"); p.querySelectorAll("button, .lbl").fo
 $("backBtn").onclick = goHome; $("undoBtn").onclick = undo;
 const openMore = moreMenu({ settingsNote: "Timer", onSettings: () => { s.settingsOpen = true; render(); },
   now: () => ({ ms: (s.pausedAt ?? Date.now()) - s.started, hints: s.hints ?? 0, hd: s.hd }),
-  onRestart: (kept) => { clearSaved(GAME, packName, idx + 1); turnTo(0, () => { load(idx); if (kept) Object.assign(s, { started: Date.now() - kept.ms, hints: kept.hints, hd: kept.hd }); render(); }); } });
+  onRestart: restart });
 $("settingsBtn").onclick = () => { s.settingsOpen = true; render(); }; $("restartBtn").onclick = () => openMore("confirm");
 $("hintBtn").onclick = () => { haptic("pick"); openHint(); }; $("hintClose").onclick = () => { play = []; afterPlay = null; s.hint = null; render(); }; $("hintNext").onclick = () => { haptic("pick"); advanceHint(); };
+if (!isB) { $("stuckBack").onclick = () => { haptic("pick"); for (let n = s.stuck?.back ?? 0; n > 0; n--) undo(true); }; $("stuckOver").onclick = () => { haptic("pick"); restart({ ms: (s.pausedAt ?? Date.now()) - s.started, hints: s.hints ?? 0, hd: s.hd }); }; $("stuckClose").onclick = () => { if (s.stuck) s.stuck.shut = true; render(); }; }
 $("rulesBtn").onclick = () => { s.rules = true; render(); };
 document.querySelectorAll("#rules [data-close]").forEach((b) => (b.onclick = () => { s.rules = false; render(); }));
 document.querySelectorAll("#settings [data-close]").forEach((b) => (b.onclick = () => { s.settingsOpen = false; render(); }));

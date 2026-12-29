@@ -2,6 +2,14 @@
 
 Newest first.
 
+## 2026-12-28 — Snakes: faces, Start over, Stuck card, frame
+- **Faces:** the mouth flipped when a snake pointed up. Now the face is always upright: smile = fine, frown + crossed eyes = hurt or stuck.
+- **Start over** sometimes took two tries: the twice-a-second save landed during the slide out and brought the old board back.
+  It now resets at once, then slides in. Both games.
+- **Stuck card (Snake Drop):** shows on the very move that makes a level unwinnable, with a knotted snake, Go back N moves and
+  Start over. Every reachable board is worked out in small slices when a level opens, so each check is instant.
+- **Frame:** a thick edge around both boards, so it's plain you can't leave.
+
 ## 2026-12-28 — Snake Drop: a solid way out, and hints that work after a break
 - Colin: two hard levels felt impossible, Hint didn't help, and his tail went into the exit and then didn't.
 - **Exit:** the head was blocked but a falling body passed through. Eight levels' stored answers needed that. Now it's a solid
