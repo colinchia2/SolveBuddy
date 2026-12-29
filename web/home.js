@@ -23,6 +23,9 @@ const TILES = [
   { id: "burrows", rules: "Drag each snake, by either end, to the hole of its colour. Snakes can't cross. Numbered stones and ice go once that many snakes are home, and a striped snake has another one inside." },
   { id: "snakedrop", rules: "Swipe or use the arrows to steer. Eat all the fruit, then reach the way out. Each fruit makes you longer, and gravity pulls you down when nothing holds you up. Keep off the thorns." },
 ];
+// Arcade (Colin 12/28): action games, kept apart from the puzzles. They have no packs and don't count toward the week.
+const zombieLevel = () => { try { return (JSON.parse(localStorage.getItem("zombieSave") || "{}").best || 0) + 1; } catch { return 1; } };
+const ARCADE = [{ id: "zombies", name: "Zombie Gates", note: () => (zombieLevel() > 1 ? `Early version · Level ${zombieLevel()}` : "Early version") }];
 // Games on the list but not built yet: one quiet line under the tiles (calmer screens, Colin 10/23). Never a game
 // that's playable (the page test checks).
 const SOON = ["Binairo", "Shikaku"].filter((n) => !Object.values(GAMES).some((g) => g.name === n));
@@ -107,11 +110,12 @@ function render() {
     : t.id === "blocks"
     ? `<button class="tile" data-game="blocks" aria-label="Play Block Drop">${gameIcon(LOOK.blocks, 38, 21)}<span><span class="name">Block Drop</span><span class="count">${blockScores().best ? `Best ${blockScores().best.toLocaleString()}` : "Endless"}</span></span></button>`
     : `<button class="tile" data-game="${t.id}" aria-label="Open ${GAMES[t.id].name}">${gameIcon(LOOK[t.id], 38, 21)}<span><span class="name">${GAMES[t.id].name}</span><span class="count">${total(t.id)} ${["watersort", "burrows", "snakedrop"].includes(t.id) ? "levels" : "puzzles"}</span></span></button>`).join("");
+  $("arcade").innerHTML = ARCADE.map((t) => `<button class="tile" data-game="${t.id}" aria-label="Play ${t.name}">${gameIcon(LOOK[t.id], 38, 21)}<span><span class="name">${t.name}</span><span class="count">${t.note()}</span></span></button>`).join("");
   $("soon").hidden = !SOON.length;
   $("soon").innerHTML = `<b>Coming soon</b>${SOON.map(esc).join(" · ")}`;
   document.querySelectorAll("[data-game]").forEach((b) => (b.onclick = () => {
     const g = b.dataset.game;
-    if (g === "blocks" || g === "fiveletters" || g === "groups") { haptic("thud"); return openGame(g, ""); } // endless: straight into the game
+    if (g === "blocks" || g === "fiveletters" || g === "groups" || ARCADE.some((t) => t.id === g)) { haptic("thud"); return openGame(g, ""); } // endless: straight into the game
     go(GAMES[g].sets.length === 1 ? { g, set: 0 } : { g });
   }));
   renderView(false);

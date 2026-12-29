@@ -2,6 +2,13 @@
 
 Newest first.
 
+## 2026-12-28 — Arcade section, with Zombie Gates (early version)
+- Colin: put his action games in SolveBuddy so they're on his phone. The Library has an **Arcade** section under the puzzles.
+- The game lives in `Code/Personal/Games/ZombieGates`. Its `node build.mjs` writes `web/zombies.html`, `web/zombies.js` and
+  `web/three.js` here: **never edit those three by hand**. In the app it rides in the starbattle page, like the snakes.
+- Saves on the phone as `zombieSave` (not in iCloud sync). Doesn't count toward the week or Stats.
+- Check: `checks/zombies_page.mjs` (server running, site built). Next for the Arcade: the shop game.
+
 ## 2026-12-28 — Snakes: faces, Start over, Stuck card, frame
 - **Faces:** the mouth flipped when a snake pointed up. Now the face is always upright: smile = fine, frown + crossed eyes = hurt or stuck.
 - **Start over** sometimes took two tries: the twice-a-second save landed during the slide out and brought the old board back.

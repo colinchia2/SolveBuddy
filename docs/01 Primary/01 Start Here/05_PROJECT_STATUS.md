@@ -1,5 +1,6 @@
 # SolveBuddy — project status
 
+**2026-12-28:** The Library has an **Arcade** section with Zombie Gates (early version; source in Personal/Games/ZombieGates). Build log 12/28.
 **2026-12-28:** Snake Drop: the way out is solid until it opens, and hints work after a break. It says when you're stuck, faces are consistent, and Start over works first time (both snake games). Build log 12/28.
 **2026-12-27:** Two new games: Snake Burrows and Snake Drop, 30 levels each (pages only). Waiting on Colin's phone test. Build log 12/27.
 **2026-12-15:** Every list (packs, levels and Import, all games) opens at once: no tile pops in on its own; the whole screen slides in as one piece in 0.25 s and taps work right away (pages pushed + app OTA). Build log 12/15.

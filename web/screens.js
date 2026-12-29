@@ -63,6 +63,8 @@ export const LOOK = {
   shikaku: { bg: "#DDF1E4", ink: "#2E7D4F", path: "M4 4h16v16H4z M4 11h9 M13 4v16 M13 15h7", size: "8–12" },
   // Snake Burrows and Snake Drop (Colin 12/27): a snake winding into its hole; a snake dropping onto a ledge.
   burrows: { bg: "#F6E3D0", ink: "#A0561F", path: "M3 18h8a3.5 3.5 0 0 0 0-7H8a3.5 3.5 0 0 1 0-7h5 M18 7.5a3 3 0 1 0 0-6 3 3 0 0 0 0 6z", size: "Levels" },
+  // Zombie Gates (Arcade, Colin 12/28): a skull.
+  zombies: { bg: "#DCE6DF", ink: "#3E5A49", path: "M12 3a7.500 7.500 0 0 0-7.500 7.500c0 2.400 1.200 4.300 3 5.500V20h9v-4c1.800-1.200 3-3.100 3-5.500A7.500 7.500 0 0 0 12 3z M9 10.500v1 M15 10.500v1 M10.500 20v-2.500 M13.500 20v-2.500", size: "Early" },
   snakedrop: { bg: "#DCEAF6", ink: "#2C6FA8", path: "M4 4h7a3 3 0 0 1 3 3v7 M10.5 11l3.5 3.5 3.500-3.500 M4 20h16", size: "Levels" },
 };
 // Shikaku's patch colours (docs/design/shikaku_mockup.html): [soft fill, strong colour]; touching patches never share
