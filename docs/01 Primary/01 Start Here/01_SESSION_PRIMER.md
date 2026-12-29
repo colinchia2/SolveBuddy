@@ -5,8 +5,7 @@ Read this first in any new session ("pick up SolveBuddy"). Short on purpose.
 ## Right now (11/1: backlog triaged by Colin)
 - **12/28: Colin's four new games.** Snake Burrows and Snake Drop: live, played on his phone, his fixes shipped (names still
   placeholders). Zombie Gates: in the Library's new **Arcade** section, "good as of now", nothing open. **Lemonade**
-  ("a billion lemons"): added to the Arcade 12/28 ("initial version looks good", "lets add it"). Waiting on his phone
-  play: is it fun after 5 minutes, is the pace right, does it feel smooth.
+  ("a billion lemons"): in the Arcade since 12/28; version 2 (12/29) rebuilt it around his notes. Waiting on his play of v2.
 - **Arcade games live outside this repo:** `~/Code/Personal/Games/ZombieGates` and `.../Lemonade`, each with a README to read
   first. Never hand-edit `web/zombies.*`, `web/lemonade.*` or `web/three.js`; the game's `build.mjs` writes them.
 - **12/2–12/3 (contained build, all pushed; Colin happy, "this looks so good"):** his voice note is done: every game

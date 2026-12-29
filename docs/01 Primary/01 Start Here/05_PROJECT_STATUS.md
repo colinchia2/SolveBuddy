@@ -1,5 +1,6 @@
 # SolveBuddy — project status
 
+**2026-12-29:** Lemonade version 2: shop with workers, limits, customer moods, pause and 3 saves. Waiting on Colin's play. Build log 12/29.
 **2026-12-28:** Colin: "zombie game good as of now". Zombie Gates has fast forward, stars and a safer Start over, all live. Lemonade joined the Arcade (early version), waiting on his phone play. Build log 12/28.
 **2026-12-28:** The Library has an **Arcade** section with Zombie Gates (early version; source in Personal/Games/ZombieGates). Build log 12/28.
 **2026-12-28:** Snake Drop: the way out is solid until it opens, and hints work after a break. It says when you're stuck, faces are consistent, and Start over works first time (both snake games). Build log 12/28.

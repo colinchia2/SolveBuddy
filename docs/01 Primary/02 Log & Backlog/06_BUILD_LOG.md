@@ -2,6 +2,13 @@
 
 Newest first.
 
+## 2026-12-29 — Lemonade version 2
+- Colin played v1: helpers too fast and sharing his upgrades, no control over workers, no limits, waits too long, hard to pause.
+- Now: a Shop (You / Workers / Stand) instead of floor circles; workers start slow with their own upgrades and star levels; every
+  table has a limit; customers get happy or mad; small steps instead of x10; pause and three saves (`lemonSaves`). Plus his "do
+  them all": cashier, server, manager, new drinks, belts, cooler, umbrellas, music, Coffee break, Rush hour.
+- Version 1 progress doesn't carry over (different numbers). Details: `Code/Personal/Games/Lemonade/README.md`.
+
 ## 2026-12-28 — Lemonade in the Arcade (early version)
 - Colin's fourth idea: squeeze a billion lemons. Drag a guy around, pick, squeeze, sell to the line, build, upgrade.
 - Source and how-to: `Code/Personal/Games/Lemonade/README.md`. Link (private): https://claude.ai/artifact/3sGbhHrHCUGCnWPcfohn7S

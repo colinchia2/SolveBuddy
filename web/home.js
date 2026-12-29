@@ -25,7 +25,7 @@ const TILES = [
 ];
 // Arcade (Colin 12/28): action games, kept apart from the puzzles. They have no packs and don't count toward the week.
 const zombieLevel = () => { try { return (JSON.parse(localStorage.getItem("zombieSave") || "{}").best || 0) + 1; } catch { return 1; } };
-const squeezed = () => { try { const n = JSON.parse(localStorage.getItem("lemonSave") || "{}").done || 0; return n ? new Intl.NumberFormat("en-US", { notation: "compact", maximumFractionDigits: 1 }).format(n) : ""; } catch { return ""; } };
+const squeezed = () => { try { const q = JSON.parse(localStorage.getItem("lemonSaves") || "{}"), n = q.slots?.[q.cur]?.done || 0; return n ? new Intl.NumberFormat("en-US", { notation: "compact", maximumFractionDigits: 1 }).format(n) : ""; } catch { return ""; } };
 const ARCADE = [{ id: "zombies", name: "Zombie Gates", note: () => (zombieLevel() > 1 ? `Early version · Level ${zombieLevel()}` : "Early version") },
   { id: "lemonade", name: "Lemonade", note: () => (squeezed() ? `Early version · ${squeezed()} squeezed` : "Early version") }];
 // Games on the list but not built yet: one quiet line under the tiles (calmer screens, Colin 10/23). Never a game

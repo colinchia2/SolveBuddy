@@ -3,8 +3,8 @@
 Top item = what's next. Lists set by Colin's triage on 11/1 (priority High / Med / Low, blank = not set; size S / M / L).
 
 ## Next up
-1. **Lemonade: Colin's phone play** · High · S
-   - In the Arcade since 12/28 (build log). Fix what he finds: fun, pace, smoothness, sound.
+1. **Lemonade: Colin's play of version 2** · High · S
+   - Rebuilt 12/29 from his notes (build log). Fix what he finds: speeds, limits, number of choices.
    - Also open: final names for Snake Burrows, Snake Drop and Zombie Gates (all placeholders).
 - **Faster publishing (paused 12/28, half done)** · S
    - Colin said go, then had to close his computer. The work is on the local git branch `faster-publishing` (not pushed): the
