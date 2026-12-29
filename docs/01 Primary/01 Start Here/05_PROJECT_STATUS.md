@@ -1,5 +1,6 @@
 # SolveBuddy — project status
 
+**2026-12-29:** Lemonade shows circles on the floor for how close to stand. Checks run faster here; the GitHub part waits on a permission (branch `faster-publishing-ready`). Waiting on Colin's pick for a clearer shop. Build log 12/29.
 **2026-12-29:** Lemonade version 2: shop with workers, limits, customer moods, pause and 3 saves. Waiting on Colin's play. Build log 12/29.
 **2026-12-28:** Colin: "zombie game good as of now". Zombie Gates has fast forward, stars and a safer Start over, all live. Lemonade joined the Arcade (early version), waiting on his phone play. Build log 12/28.
 **2026-12-28:** The Library has an **Arcade** section with Zombie Gates (early version; source in Personal/Games/ZombieGates). Build log 12/28.

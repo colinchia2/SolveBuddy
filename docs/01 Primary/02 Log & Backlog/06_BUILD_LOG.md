@@ -2,12 +2,24 @@
 
 Newest first.
 
+## 2026-12-29 — Lemonade: circles on the floor
+- Colin: make it clear how close you need to be. The floor now shows the exact reach of the pile, squeezers, counters and cooler:
+  white = nothing to do there now, orange = go here, green = you're in it. Drawn from the same numbers the rules use (`REACH`).
+- The "Start fresh" check read a date in local time and failed on a computer in Sydney time. It reads UTC now.
+- Next: a clearer shop (two ideas for Colin to pick from) and maybe a slower ending: https://claude.ai/artifact/5DsyLzakp8prjK3ih4afUQ
+
 ## 2026-12-29 — Lemonade version 2
 - Colin played v1: helpers too fast and sharing his upgrades, no control over workers, no limits, waits too long, hard to pause.
 - Now: a Shop (You / Workers / Stand) instead of floor circles; workers start slow with their own upgrades and star levels; every
   table has a limit; customers get happy or mad; small steps instead of x10; pause and three saves (`lemonSaves`). Plus his "do
   them all": cashier, server, manager, new drinks, belts, cooler, umbrellas, music, Coffee break, Rush hour.
 - Version 1 progress doesn't carry over (different numbers). Details: `Code/Personal/Games/Lemonade/README.md`.
+
+## 2026-12-28 — Faster checks (publishing part waits on a GitHub permission)
+- One Star Battle hint check was 11 of the ~14 minutes. It now runs in 4 parts side by side, so `node checks/run_all.ts` takes about
+  3 minutes here. Nothing was dropped.
+- Spreading the checks over 10 GitHub machines is ready on the local branch `faster-publishing-ready` (`.github/workflows/pages.yml`),
+  but GitHub refuses it until Colin's sign-in has the "workflow" permission.
 
 ## 2026-12-28 — Lemonade in the Arcade (early version)
 - Colin's fourth idea: squeeze a billion lemons. Drag a guy around, pick, squeeze, sell to the line, build, upgrade.

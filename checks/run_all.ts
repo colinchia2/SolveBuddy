@@ -13,6 +13,12 @@ import { grade as sbGrade } from "../engine/starbattle/grade.ts";
 import { MIN_REGION, MAX_REGION } from "../engine/starbattle/makePuzzle.ts";
 import { hint as sbHint, EMPTY as SB_EMPTY, CROSS as SB_CROSS, STAR as SB_STAR } from "../engine/starbattle/hint.ts";
 
+// GitHub runs the slowest checks on their own machines (.github/workflows) and names them here, so this run leaves them out.
+// On this computer nothing is left out.
+const elsewhere = (process.env.CHECKS_ELSEWHERE ?? "").split(",").filter(Boolean);
+if (elsewhere.some((n) => !["double", "route"].includes(n))) throw new Error(`CHECKS_ELSEWHERE: unknown check in "${elsewhere}"`);
+const here = (name: string) => { if (elsewhere.includes(name)) console.log(`ELSEWHERE  ${name}: runs on its own machine`); return !elsewhere.includes(name); };
+
 let failed = 0;
 function check(name: string, ok: boolean) {
   console.log(`${ok ? "PASS" : "FAIL"}  ${name}`);
@@ -386,7 +392,7 @@ if (existsSync(sbExpertFile)) {
 }
 
 // Double Star Battle (10/22): every puzzle has one answer and Hint alone finishes it (details: starbattle_double.ts).
-{
+if (here("double")) {
   const { spawnSync } = await import("node:child_process");
   check("Double Star Battle: one answer each, Hint alone solves all 50",
     spawnSync(process.execPath, ["checks/starbattle_double.ts"], { encoding: "utf8" }).status === 0);
@@ -489,8 +495,8 @@ if (existsSync(sbExpertFile)) {
     b.logSolve({ g: "sudoku", pack: "easy", p: 2, ms: 1, hints: 0 });
     const shown = b.solves().length, kept = b.allSolves().length;
     (globalThis as any).localStorage = old;
-    check(`Start fresh: cutoff ${new Date(b.FRESH_AT).toDateString()}; old solve hidden but kept (${shown} shown, ${kept} kept); streak reads every solve`,
-      new Date(b.FRESH_AT).toDateString() === "Mon Nov 02 2026" && shown === 1 && kept === 2 && /streaks\(log = allSolves\(\)/.test(readFileSync("web/screens.js", "utf8")));
+    check(`Start fresh: cutoff ${new Date(b.FRESH_AT).toISOString().slice(0, 10)}; old solve hidden but kept (${shown} shown, ${kept} kept); streak reads every solve`,
+      new Date(b.FRESH_AT).toISOString().slice(0, 10) === "2026-11-02" && shown === 1 && kept === 2 && /streaks\(log = allSolves\(\)/.test(readFileSync("web/screens.js", "utf8")));
   }
   check(`hint detail saved by every game (${wired.join(", ")})`, wired.length === 5);
   // Hint replay (11/1): every game keeps a frame per hint and can open as a replay, after its own puzzle loads.
@@ -526,7 +532,7 @@ if (existsSync(sbExpertFile)) {
 check("Nonogram's iPad clue bar sits in the empty space, with bigger numbers", /html\.tablet \.cbar \{ left: calc\(32px \+ var\(--bw/.test(readFileSync("web/nonogram.html", "utf8")));
 
 // Star Battle route hints (Colin 11/6): every pack solved by hints that head for the next star (details: starbattle_route.ts).
-{
+if (here("route")) {
   const { spawnSync } = await import("node:child_process");
   check("Star Battle route hints: right stars, nothing true crossed out, plain words, long routes ask first",
     spawnSync(process.execPath, ["checks/starbattle_route.ts"], { encoding: "utf8" }).status === 0);
