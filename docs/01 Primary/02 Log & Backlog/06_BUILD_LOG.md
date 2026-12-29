@@ -2,6 +2,14 @@
 
 Newest first.
 
+## 2026-12-28 — Snake Drop: a solid way out, and hints that work after a break
+- Colin: two hard levels felt impossible, Hint didn't help, and his tail went into the exit and then didn't.
+- **Exit:** the head was blocked but a falling body passed through. Eight levels' stored answers needed that. Now it's a solid
+  stone block until the last fruit; once open, any part of the snake touching it finishes. All 30 levels are still possible
+  (`scripts/snake_resolve_drop.ts` stored new answers); `checks/snakes.ts` tries every reachable board.
+- **Hint:** a reopened level only remembered 20 moves, so Hint could send you "back" to a board that was still stuck, then
+  give the fresh-board answer. Snake Drop now saves every move; older saves get "Start again". Show me plays to the next fruit.
+
 ## 2026-12-27 — Two snake games: Snake Burrows and Snake Drop
 - Colin asked for both after playing the mockup (https://claude.ai/artifact/4a4PLFqqmEoyn2STwP7ygL, source in
   `docs/design/snakes/`): "Perfect, go". 30 levels each, 10 Easy / Medium / Hard. Names are placeholders he hasn't confirmed.

@@ -29,6 +29,7 @@ let ring = null, trail = null, afterPlay = null; // what the open hint shows on 
 const xy = (c) => { const w = S.w, x = ((c % w) + w) % w; return [ox + (x + .5) * u, oy + (Math.floor(c / w) + .5) * u]; };
 // Only what a saved game needs (the level brings the rest).
 const keep = (z) => (isB ? { gone: z.gone, holes: z.holes, snakes: z.snakes } : { snake: z.snake, fruit: z.fruit, crates: z.crates });
+const atStart = () => E.key(S) === E.key(E.start(level())); // not the same as "nothing to undo": a reopened level may have lost its first moves
 const back = (k) => E.copy({ ...E.start(level()), ...k });
 
 function size() { const box = $("stage"); W = box.clientWidth; H = box.clientHeight; if (!W || !H || !S) return; const d = Math.min((devicePixelRatio || 1) * (cv.getBoundingClientRect().width / W || 1), 4);
@@ -76,14 +77,14 @@ function follow() { const i = S.snakes.findIndex(k => k.id === drag.id); if (i <
   let c = best, len = 1; while (from.get(c) !== s0) { c = from.get(c); len++; } go(drag.e, c, len === 1 && !(drag.up && drag.flick), len > 2); }
 /* ---- Snake Drop ---- */
 function turn(d) { if (GAME !== 'snakedrop' || s.solved || S.won || frames.length || falling || going.length) return; const f = [], n = Drop.move(S, d, f); if (!n) { shake = calm ? 0 : 1; haptic("warn"); wake(); return; }
-  past.push(S); touched();
+  n.d = d; for (const z of f) z.d = d; past.push(S); touched();
   if (n.won && !f.length) { going.push({ path: [n.exit, ...S.snake], s0: 1, col: '#2F6FD6', ring: '#F0B411', p: 0, q: 0, hole: n.exit }); party0 = n.exit; S = n; return; }
   frames = f.map((s, i) => ({ s, k: i })); next(); }
 // k 0 = the slither itself; 1, 2, 3... = one row of falling each, quicker every row, like real gravity.
 function next() { const f = frames.shift(); if (!f) return; if (!f.k) haptic("tap"); const n = f.s, k = f.k, dur = k ? 150 * (Math.sqrt(k) - Math.sqrt(k - 1)) : 115, t = Math.min(.9, carry / dur);
   vis.s = { from: S.snake, e: k ? undefined : 0, dur, t, soft: !k && !frames.length, fell: k }; vis.b = { from: S.crates, dur, t }; S = n; }
 function landed() { if (frames.length) return next(); if (S.dead && !falling) { falling = true; haptic("warn"); shake = calm ? 0 : 1; setTimeout(() => { if (!S.dead) return; const was = S.snake; S = past.pop(); vis = {}; glide(was, S.snake, 's'); falling = false; toast("Ouch! Back one move."); render(); }, 550); }
-  else if (S.won) { if (!going.length && !s.solved) { going.push({ path: S.snake, s0: 0, col: '#2F6FD6', ring: '#F0B411', p: 0, q: 0, hole: S.exit }); party0 = S.exit; } }
+  else if (S.won) { if (!going.length && !s.solved) { const j = S.snake.indexOf(S.exit), a = S.snake.slice(j), z = S.snake.slice(0, j + 1).reverse(); going.push({ path: a.length >= z.length ? a : z, s0: 0, col: '#2F6FD6', ring: '#F0B411', p: 0, q: 0, hole: S.exit }); party0 = S.exit; } }
   else if (vis.s.fell) { haptic("tap"); if (calm) return; land = 1; for (const c of S.snake) if (S.ground.has(c + S.w)) { const [x, y] = xy(c); for (const d of [-1, 1]) bits.push({ x: x + d * u * .3, y: y + u * .42, vx: d * u * (.8 + Math.random()), vy: -u * (.5 + Math.random() * .8), r: 0, s: 0, w: u * .13, c: '#D9C3A5', t: 0, life: .35, round: true }); } } }
 const glide = (a, b, id) => { if (a && b && a.length === b.length && !calm) vis[id] = { from: [...a], dur: 190, soft: true, t: 0, back: true }; };
 
@@ -93,7 +94,10 @@ function load(i, name = packName, first = false) {
   past = []; play = []; going = []; pops = []; frames = []; falling = false; drag = null; vis = {}; party = null; bits = []; land = 0; carry = 0; shake = 0; afterPlay = null;
   s = { hint: null, hints: 0, started: Date.now(), elapsed: 0, solved: false, rules: false, settingsOpen: false };
   const saved = savedGame(GAME, name, i + 1); // pick up where you left off
-  if (saved?.board) { S = back(saved.board); past = (saved.undo ?? []).map(back); s.started = Date.now() - (saved.ms ?? 0); s.hints = saved.hints ?? 0; s.hd = saved.hd; }
+  if (saved?.board) { S = back(saved.board); past = (saved.undo ?? []).map(back);
+    // Snake Drop keeps every move, so Undo and Hint can go all the way back. If the moves don't lead to this board, use the last 20 steps.
+    if (saved.path && !saved.path.includes("x")) { const all = [E.start(level())]; for (const d of saved.path) { const n = Drop.move(all.at(-1), +d); if (!n || n.dead) break; n.d = +d; all.push(n); } if (E.key(all.at(-1)) === E.key(S)) { S = all.pop(); past = all; } }
+    s.started = Date.now() - (saved.ms ?? 0); s.hints = saved.hints ?? 0; s.hd = saved.hd; }
   $("sub").textContent = `${pack.difficulty} · #${i + 1}`; $("time").textContent = fmt(Date.now() - s.started);
   history.replaceState(null, "", `?${query.get("game") ? `game=${GAME}&` : ""}pack=${name}&p=${i + 1}`);
   // "View solved puzzle": the level as it starts (a finished board is empty), with your best time.
@@ -117,25 +121,27 @@ function win() { s.solved = true; s.elapsed = (s.pausedAt ?? Date.now()) - s.sta
 
 /* ---- Hint: Nudge (which snake / where to) → Explain (why, with the way drawn) → Show me (plays it) ---- */
 const inside = (cols) => (cols[1] ? ` The ${cols[1]} snake inside comes out next.` : "");
-function burrowHint() { const r = !past.length ? { log: level().solution } : Burrows.solve(S, 700, true) ?? Burrows.solve(S, 1500);
+function burrowHint() { const r = atStart() ? { log: level().solution } : Burrows.solve(S, 700, true) ?? Burrows.solve(S, 1500);
   if (!r) return { stuck: 1, k: "Go back", title: "Try going back a move", body: "I can't see a way to finish from here yet. Undo a move, then ask again.", level: 1 };
   const m = r.log[0], k = S.snakes.find((z) => z.id === m.id), name = k.cols[0], next = r.log[1], other = next && next.exit != null && next.id !== m.id ? S.snakes.find((z) => z.id === next.id)?.cols[0] : null;
   const out = m.exit != null; return { move: m, ring: { id: m.id, e: m.steps[0]?.[0] ?? m.e }, trail: [...m.steps.map((z) => z[1]), ...(out ? [m.exit] : [])], k: out ? "Clear way home" : "Move aside", level: 1,
     nudge: out ? `The ${name} snake can get home now.` : `The ${name} snake is in the way.`, title: out ? `Take the ${name} snake to its hole.` : `Move the ${name} snake over here.`,
     body: out ? `Its way is clear. Follow the dots.${inside(k.cols)}` : other ? `That clears the way for the ${other} snake.` : "That makes room for the next move.", after: out ? "Home!" : "Out of the way." }; }
 const WAY = ["up", "right", "down", "left"];
-function dropHint() { let b = 0, r = past.length ? Drop.solve(S) : [...level().solution].map(Number);
+function dropHint() { let b = 0, r = atStart() ? [...level().solution].map(Number) : Drop.solve(S);
   // Stuck: the fewest moves back to a board that can still be finished (if one can, every earlier one can too).
+  if (!r && !(past.length && Drop.solve(past[0]))) return { stuck: 1, restart: true, k: "Start again", title: "You can't finish from here", body: "The wrong turn was a long way back. Start this level again and Hint will help from the first move.", level: 1 };
   if (!r) { let lo = 0, hi = past.length - 1; while (lo < hi) { const mid = (lo + hi + 1) >> 1; if (Drop.solve(past[mid])) lo = mid; else hi = mid - 1; } b = past.length - lo;
     return { stuck: b, k: "Go back", title: "You can't finish from here", body: `Go back ${b === 1 ? "one move" : `${b} moves`} and it works again.`, level: 1 }; }
-  const dirs = [], dots = []; let z = S, ate = null; for (const d of r.slice(0, 7)) { const n = Drop.move(z, d); dirs.push(d); dots.push(n.snake[0]); if (n.fruit.length < z.fruit.length) ate = z.fruit.find((f) => !n.fruit.includes(f)); z = n; if (ate != null || n.won) break; }
+  const dirs = [], dots = []; let z = S, ate = null; for (const d of r) { const n = Drop.move(z, d); dirs.push(d); if (dots.length < 7) dots.push(n.snake[0]); if (n.fruit.length < z.fruit.length) ate = z.fruit.find((f) => !n.fruit.includes(f)); z = n; if (ate != null || n.won) break; }
   let q = z, goal = ate ?? (z.won ? S.exit : null); if (goal == null) for (const d of r.slice(dirs.length)) { const n = Drop.move(q, d); if (n.fruit.length < q.fruit.length) { goal = q.fruit.find((f) => !n.fruit.includes(f)); break; } q = n; } goal ??= S.exit;
   const isExit = goal === S.exit, there = ate != null || z.won; return { dirs, ring: { c: goal }, trail: dots, k: isExit ? "To the way out" : "Next fruit", level: 1,
     nudge: isExit ? "Head for the way out." : S.fruit.length > 1 ? "Go for this fruit next." : "Go for the last fruit.", title: `Start by going ${WAY[dirs[0]]}.`,
-    body: there ? `Follow the dots ${isExit ? "to the way out" : "to the fruit"}.` : "Follow the dots. They set up the rest of the way.", after: ate != null ? "Got it! You're longer now." : "That's the first part. Ask again for the rest." }; }
+    body: dirs.length > 7 ? `It takes ${dirs.length} moves. The dots show the first few; Show me plays them all.` : there ? `Follow the dots ${isExit ? "to the way out" : "to the fruit"}.` : "Follow the dots. They set up the rest of the way.", after: ate != null ? "Got it! You're longer now." : "That's the first part. Ask again for the rest." }; }
 function openHint() { if (s.solved || s.pausedAt || !idle()) return; if (s.hint) { s.hint = null; return render(); }
   s.hints = (s.hints ?? 0) + 1 / 3; s.hint = isB ? burrowHint() : dropHint(); hintStep(s, 1, s.hint.k); render(); }
 function advanceHint() { const h = s.hint; if (!h || play.length) return;
+  if (h.restart) { S = E.start(level()); past = []; vis = {}; s.hint = null; return render(); }
   if (h.stuck) { for (let i = 0; i < h.stuck; i++) undo(true); s.hint = null; return render(); }
   if (h.level === 3) { s.hint = null; return render(); }
   s.hints = (s.hints ?? 0) + 1 / 3;
@@ -150,7 +156,7 @@ function render() { showHintsUsed(s.solved ? 0 : s.hints); const h = s.hint;
   ring = h && h.level < 3 && !h.busy ? h.ring ?? null : null; trail = h && h.level === 2 && !h.busy ? h.trail ?? null : null;
   $("count").textContent = isB ? `${S.gone} of ${level().holes.length} home` : S.fruit.length ? `${S.fruit.length} fruit left` : "Way out is open";
   $("hintBtn").classList.toggle("pressed", !!h); $("hint").hidden = !h;
-  if (h) { const [title, body, next] = h.stuck ? [h.title, h.body, isB ? "Undo a move" : "Go back"] : h.level === 1 ? [h.nudge, "", "Explain"] : h.level === 2 ? [h.title, h.body, "Show me"] : [h.after, "", "Done"];
+  if (h) { const [title, body, next] = h.stuck ? [h.title, h.body, isB ? "Undo a move" : h.restart ? "Start again" : "Go back"] : h.level === 1 ? [h.nudge, "", "Explain"] : h.level === 2 ? [h.title, h.body, "Show me"] : [h.after, "", "Done"];
     $("hintStep").textContent = h.stuck ? "Hint" : ["Nudge", "Explain", "Show me"][h.level - 1]; $("hintChip").hidden = true; [1, 2, 3].forEach((k) => $("d" + k).classList.toggle("on", h.level >= k));
     $("hintTitle").textContent = title; $("hintBody").textContent = body; $("hintBody").hidden = !body; $("hintNextLabel").textContent = next; }
   $("rules").hidden = !s.rules; $("settings").hidden = !s.settingsOpen; document.querySelectorAll("[data-set]").forEach((b) => b.setAttribute("aria-checked", String(!!settings[b.dataset.set])));
@@ -217,7 +223,7 @@ function drawDrop() { const w = S.w, h = S.h, bw = u * w, bh = u * h; g.save(); 
   g.fillStyle = 'rgba(255,241,184,.6)'; g.beginPath(); g.arc(ox + bw * .84, oy + bh * .13, u * .6, 0, 7); g.fill();
   for (const [col, y, a] of [['#B9DFC4', .62, .1], ['#9ACFA6', .74, .07]]) { g.fillStyle = col; g.beginPath(); g.moveTo(ox - 4, oy + bh + 9); for (let i = 0; i <= 20; i++) g.lineTo(ox - 4 + (bw + 8) * i / 20, oy + bh * (y + Math.sin(i * .55 + y * 20) * a)); g.lineTo(ox + bw + 9, oy + bh + 9); g.fill(); }
   if (party && !calm) { const [x, y] = xy(party.c), k = Math.min(1, party.t * 1.1); g.globalAlpha = 1 - k; const gl = g.createRadialGradient(x, y, 0, x, y, u * (1 + k * 9)); gl.addColorStop(0, '#FFF3B0'); gl.addColorStop(.7, 'rgba(255,236,150,.75)'); gl.addColorStop(1, 'rgba(255,236,150,0)'); g.fillStyle = gl; g.fillRect(ox - 4, oy - 4, bw + 8, bh + 8); g.globalAlpha = 1; }
-  if (S.won) holes(); else if (S.exit >= 0) { const [x, y] = xy(S.exit), open = !S.fruit.length; hole([x, y], open ? '#F0B411' : '#A79C90', open ? 1 + Math.sin(now / 200) * .05 : 1); if (!open) { badge([x, y], S.fruit.length); } }
+  if (S.won) holes(); else if (S.exit >= 0) { const [x, y] = xy(S.exit), open = !S.fruit.length; if (open) hole([x, y], '#F0B411', 1 + Math.sin(now / 200) * .05); else { rr(x - u * .5, y - u * .5, u, u, u * .16, '#6F665C'); rr(x - u * .5, y - u * .5, u, u * .9, u * .16, '#A79C90'); rr(x - u * .36, y - u * .38, u * .72, u * .66, u * .1, '#948A7E'); badge([x, y - u * .05], S.fruit.length); } } // shut = a solid stone block
   for (const c of S.ground) { const x = ox + (c % w) * u, y = oy + (c / w | 0) * u - (S.ground.has(c - w) ? 0 : wave(c) * u * .1), low = oy + (c / w | 0) * u + u - y, top = !S.ground.has(c - w), lf = c % w > 0 && S.ground.has(c - 1), rt = c % w < w - 1 && S.ground.has(c + 1), bt = S.ground.has(c + w), r = u * .22;
     g.beginPath(); g.roundRect(x - .5, y - .5, u + 1, low + 1, [top && !lf ? r : 0, top && !rt ? r : 0, !bt && !rt ? r : 0, !bt && !lf ? r : 0]); g.fillStyle = '#A8714A'; g.fill();
     g.fillStyle = '#8F5C3A'; const k = c * 7 % 5; g.beginPath(); g.ellipse(x + u * (.25 + k * .1), y + u * .66, u * .1, u * .06, 0, 0, 7); g.fill();
@@ -274,10 +280,10 @@ document.querySelectorAll("[data-set]").forEach((b) => (b.onclick = () => { sett
 function pause() { if (s.solved || s.pausedAt || REPLAY) return; drag = null; s.pausedAt = Date.now(); persist(); render(); }
 $("timer").onclick = pause; $("resumeBtn").onclick = () => { if (!s.pausedAt) return; s.started += Date.now() - s.pausedAt; s.pausedAt = null; render(); };
 document.addEventListener("visibilitychange", () => document.hidden && pause());
-// The half-done level is saved twice a second, with the last 20 undo steps. Back at the start = nothing to save.
+// The half-done level is saved twice a second, with the last 20 undo steps (Snake Drop: every move). Back at the start = nothing to save.
 function persist() { if (!s || s.solved || REPLAY || S.dead || S.won || (isB && !S.snakes.length)) return;
-  if (!past.length) return void (savedGame(GAME, packName, idx + 1) && clearSaved(GAME, packName, idx + 1));
-  saveGame(GAME, packName, { p: idx + 1, board: keep(S), undo: past.slice(-20).map(keep), ms: (s.pausedAt ?? Date.now()) - s.started, hints: s.hints ?? 0, hd: s.hd }); }
+  if (atStart()) return void (savedGame(GAME, packName, idx + 1) && clearSaved(GAME, packName, idx + 1));
+  saveGame(GAME, packName, { p: idx + 1, board: keep(S), undo: past.slice(-20).map(keep), ...(isB ? {} : { path: [...past.slice(1), S].map((z) => z.d ?? "x").join("") }), ms: (s.pausedAt ?? Date.now()) - s.started, hints: s.hints ?? 0, hd: s.hd }); }
 setInterval(() => { if (s && !s.solved && !s.pausedAt && !REPLAY) $("time").textContent = fmt(Date.now() - s.started); persist(); }, 500);
 addEventListener("pagehide", persist);
 

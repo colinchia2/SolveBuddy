@@ -17,6 +17,8 @@ for (const lv of ["easy", "medium", "hard"]) {
       for (let i = 0; i < 60; i++) { const k = Math.floor(R() * s.snakes.length), e = R() < .5 ? 0 : 1, end = e ? s.snakes[k].cells.at(-1)! : s.snakes[k].cells[0], n = Burrows.nbrs(s, end); Burrows.step(s, k, e, n[Math.floor(R() * n.length)]); }
       tries++; const t = performance.now(), r = Burrows.solve(s, 700, true) ?? Burrows.solve(s, 1500); slow = Math.max(slow, performance.now() - t);
       if (!r) { lost++; continue; } if (!Burrows.replay({ ...s, snakes: s.snakes } as any, r.log)) fail(`${p.id}: a hint that doesn't work`); } }
+  // The way out is solid until the last fruit is gone (Colin 12/28): try every board you can reach and look for a snake inside it.
+  for (const p of D) { const q = [Drop.start(p)], met = new Set([Drop.key(q[0])]); let through = 0; for (let n = 0; n < q.length; n++) for (let d = 0; d < 4; d++) { const f: any[] = [], v = Drop.move(q[n], d, f); if (!v) continue; if ([v, ...f].some((z) => z.fruit.length && (z.snake.includes(z.exit) || z.crates.includes(z.exit)))) through++; if (v.dead || v.won) continue; const k = Drop.key(v); if (!met.has(k)) { met.add(k); q.push(v); } } if (through) fail(`${p.id}: goes through the closed way out`); if (p.solution.length !== p.moves) fail(`${p.id}: move count`); }
   for (const p of D) { const k = p.map.join(); if (seen.has(k)) fail(`${p.id} repeats`); seen.add(k);
     let s = Drop.start(p); for (const d of p.solution) { const n = Drop.move(s, Number(d)); if (!n) break; s = n; } if (!s.won) fail(`${p.id}: stored answer`);
     if (p.map.some((r: string) => r.includes("B")) && Drop.solve(Drop.start({ ...p, map: p.map.map((r: string) => r.replace("B", ".")) }), 60000) !== null) fail(`${p.id}: its crate isn't needed`);

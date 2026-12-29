@@ -1,5 +1,7 @@
 // Snake Drop (Colin 11/5, 12/27): the rules and the solver behind Hint. Playable mockup: docs/design/snakes/.
 // Steer a snake (up 0, right 1, down 2, left 3), eat all the fruit (each makes it longer), then reach the way out.
+// The way out is a solid block until the last fruit is eaten (Colin 12/28: your body used to fall through it). Once it's open,
+// touching it with any part of the snake finishes the level.
 // Gravity pulls the snake down when no part of it rests on something. Thorns hurt; crates can be pushed and stood on.
 export type State = { w: number; h: number; ground: Set<number>; thorn: Set<number>; exit: number; fruit: number[]; crates: number[]; snake: number[]; won: boolean; dead: boolean };
 export type Level = { map: string[]; snake: number[] };
@@ -23,14 +25,14 @@ export const Drop = {
     s.snake.unshift(c); if (eats) s.fruit = s.fruit.filter(f => f !== c); else s.snake.pop();
     if (c === s.exit) { s.won = true; return s; }
     if (frames) frames.push(this.copy(s));
-    for (;;) { const solid = (n: number) => s.ground.has(n) || s.fruit.includes(n); let snakeUp = false; const up = new Set<number>();
+    for (;;) { const solid = (n: number) => s.ground.has(n) || s.fruit.includes(n) || (n === s.exit && s.fruit.length > 0); let snakeUp = false; const up = new Set<number>();
       for (let ch = true; ch;) { ch = false;
         if (!snakeUp && s.snake.some(p => { const n = p + w; return solid(n) || up.has(n); })) { snakeUp = true; ch = true; }
         for (const k of s.crates) if (!up.has(k)) { const n = k + w; if (solid(n) || s.thorn.has(n) || up.has(n) || n === s.exit || (snakeUp && s.snake.includes(n))) { up.add(k); ch = true; } } }
       const lost = s.crates.filter(k => !up.has(k)); if (snakeUp && !lost.length) break;
       s.crates = s.crates.map(k => up.has(k) ? k : k + w).filter(k => k < w * h);
       if (!snakeUp) { s.snake = s.snake.map(p => p + w); if (s.snake.some(p => s.thorn.has(p)) || s.snake.every(p => p >= w * h)) s.dead = true;
-        else if (s.snake[0] === s.exit && !s.fruit.length) s.won = true; }
+        else if (s.snake.includes(s.exit) && !s.fruit.length) s.won = true; }
       if (frames) frames.push(this.copy(s)); if (s.dead || s.won) break; }
     s.crates.sort((a, b) => a - b); return s; },
   // Shortest way out. Returns moves, null = truly none, undefined = gave up.

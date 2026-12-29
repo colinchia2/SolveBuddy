@@ -1,0 +1,3 @@
+// After a rule change in Snake Drop: work out every level's shortest answer again and store it. Run: node scripts/snake_resolve_drop.ts
+import { readFileSync, writeFileSync } from "node:fs"; import { Drop } from "../engine/snakedrop/snakedrop.ts";
+for (const lv of ["easy", "medium", "hard"]) { const f = `packs/snakedrop-${lv}.json`, P = JSON.parse(readFileSync(f, "utf8")); for (const p of P.puzzles) { const r = Drop.solve(Drop.start(p)); if (!r) throw new Error(`${p.id} can't be finished`); p.moves = r.length; p.solution = r.join(""); } writeFileSync(f, JSON.stringify(P)); console.log(lv, P.puzzles.map((p: any) => p.moves).join(" ")); }
