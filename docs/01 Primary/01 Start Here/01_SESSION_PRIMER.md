@@ -3,13 +3,16 @@
 Read this first in any new session ("pick up SolveBuddy"). Short on purpose.
 
 ## Right now (11/1: backlog triaged by Colin)
-- **12/27: Snake Burrows + Snake Drop built (30 levels each, build log 12/27).** Waiting on Colin's phone test and his OK on
-  the names. After that: his two non-puzzle game ideas, each its own app, rough playable version first: a zombie shooter
-  (shoot through gates that multiply your guns or guys) and a shop builder (collect, sell, upgrade: farm / hotel / lemons).
+- **12/28: Colin's four new games.** Snake Burrows and Snake Drop: live, played on his phone, his fixes shipped (names still
+  placeholders). Zombie Gates: in the Library's new **Arcade** section, "good as of now", nothing open. **Lemonade**
+  ("a billion lemons"): added to the Arcade 12/28 ("initial version looks good", "lets add it"). Waiting on his phone
+  play: is it fun after 5 minutes, is the pace right, does it feel smooth.
+- **Arcade games live outside this repo:** `~/Code/Personal/Games/ZombieGates` and `.../Lemonade`, each with a README to read
+  first. Never hand-edit `web/zombies.*`, `web/lemonade.*` or `web/three.js`; the game's `build.mjs` writes them.
 - **12/2–12/3 (contained build, all pushed; Colin happy, "this looks so good"):** his voice note is done: every game
   counts toward the week, 100/50 Star Battles per level, tap the streak, Five Letters top buttons + Rapid fire + letter
   hint, three tabs (app OTA on build 4, fingerprint a8d890c0), and a streak pop-up before Solved on the week's first 3
-  puzzles. Nothing in progress, no OTA waiting. Next up = backlog "Next up" (the snake game first).
+  puzzles. Nothing in progress, no OTA waiting.
 - **12/3 (contained build, pushed + published):** level lists open at once: only the first 30 levels pop in, the rest
   are there and tappable right away (build log 12/3). Nothing in progress.
 - **Mockups live in `docs/design/` now.** The 12/3 cleanup deleted the old mockup and checklist artifacts, so

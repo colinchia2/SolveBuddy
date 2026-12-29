@@ -2,6 +2,14 @@
 
 Newest first.
 
+## 2026-12-28 — Lemonade in the Arcade (early version)
+- Colin's fourth idea: squeeze a billion lemons. Drag a guy around, pick, squeeze, sell to the line, build, upgrade.
+- Source and how-to: `Code/Personal/Games/Lemonade/README.md`. Link (private): https://claude.ai/artifact/3sGbhHrHCUGCnWPcfohn7S
+- Colin: "initial version looks good", then "lets add it, yes". Its `node build.mjs` writes `web/lemonade.html` and
+  `web/lemonade.js` (never edit those by hand); `web/three.js` is shared and written by ZombieGates. Rides in the starbattle page.
+- Saves as `lemonSave` on the phone only. The Library tile shows how many lemons are squeezed. Not in the week or Stats.
+- A test player reaches a billion in about 37 minutes. Check: `checks/lemonade_page.mjs`. Not tried on a real phone yet.
+
 ## 2026-12-28 — Zombie Gates: fast forward, stars, safer Start over
 - Fast forward button (double speed, tap on/off, back to normal when a boss arrives). Stars for how many people you finish
   with: 2 stars = 25% more coins, 3 = 50%. Start over is only on the opening card and takes a 3-second hold.

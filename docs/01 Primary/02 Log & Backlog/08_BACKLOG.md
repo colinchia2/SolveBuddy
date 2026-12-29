@@ -3,11 +3,12 @@
 Top item = what's next. Lists set by Colin's triage on 11/1 (priority High / Med / Low, blank = not set; size S / M / L).
 
 ## Next up
-1. **Snake Burrows + Snake Drop: Colin's phone test** · High · S
-   - Built 12/27 (build log). Left: fix what he finds, and settle the names (placeholders).
+1. **Lemonade: Colin's phone play** · High · S
+   - In the Arcade since 12/28 (build log). Fix what he finds: fun, pace, smoothness, sound.
+   - Also open: final names for Snake Burrows, Snake Drop and Zombie Gates (all placeholders).
 2. **Clean up old hosting code** · Low · S
    - Still needed for now: Five Letters and Groups (11/6) ride in the starbattle page. Only after an app update adds
-     "fiveletters", "groups", "burrows" and "snakedrop" to App.js GAMES can `bridge.js` HOSTED and the hosting in `scripts/build_site.ts` go.
+     "fiveletters", "groups", "burrows" "snakedrop", "zombies" and "lemonade" to App.js GAMES can `bridge.js` HOSTED and the hosting in `scripts/build_site.ts` go.
 3. **A daily puzzle for streaks (streaks already show)** · M
 4. **Stats tab still uses the older glass cards** · S
    - Bring it in line with the 10/23 calmer screens.

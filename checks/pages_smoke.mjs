@@ -25,7 +25,7 @@ page.on("pageerror", (e) => errors.push(`${page.url()}: ${e.message}`));
 let failed = 0;
 const check = (name, ok) => { console.log(`${ok ? "PASS" : "FAIL"}  ${name}`); if (!ok) failed++; };
 
-for (const p of ["home", "packs", "stats", "import", "sudoku", "starbattle", "watersort", "blocks", "nonogram", "shikaku", "burrows", "snakedrop", "zombies"]) {
+for (const p of ["home", "packs", "stats", "import", "sudoku", "starbattle", "watersort", "blocks", "nonogram", "shikaku", "burrows", "snakedrop", "zombies", "lemonade"]) {
   await page.goto(`${BASE}${p}.html`);
   await page.waitForTimeout(800);
   check(`${p} page opens with no errors`, !errors.some((e) => e.includes(`/${p}.html`)));

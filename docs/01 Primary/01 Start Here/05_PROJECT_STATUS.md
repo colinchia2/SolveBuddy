@@ -1,8 +1,9 @@
 # SolveBuddy — project status
 
+**2026-12-28:** Colin: "zombie game good as of now". Zombie Gates has fast forward, stars and a safer Start over, all live. Lemonade joined the Arcade (early version), waiting on his phone play. Build log 12/28.
 **2026-12-28:** The Library has an **Arcade** section with Zombie Gates (early version; source in Personal/Games/ZombieGates). Build log 12/28.
 **2026-12-28:** Snake Drop: the way out is solid until it opens, and hints work after a break. It says when you're stuck, faces are consistent, and Start over works first time (both snake games). Build log 12/28.
-**2026-12-27:** Two new games: Snake Burrows and Snake Drop, 30 levels each (pages only). Waiting on Colin's phone test. Build log 12/27.
+**2026-12-27:** Two new games: Snake Burrows and Snake Drop, 30 levels each (pages only). Colin played them on his phone; fixes shipped 12/28. Build log 12/27.
 **2026-12-15:** Every list (packs, levels and Import, all games) opens at once: no tile pops in on its own; the whole screen slides in as one piece in 0.25 s and taps work right away (pages pushed + app OTA). Build log 12/15.
 **2026-12-03:** Level lists open at once: only the first 30 levels pop in (under 1 s), the rest are there and tappable right away (pages only, pushed). Build log 12/3.
 **2026-12-03:** Streak pop-up before the Solved card on the week's first 3 puzzles ("1 of 3", "2 of 3", "Streak kept!") (pages only, pushed). Build log 12/3.
