@@ -6,6 +6,10 @@ Top item = what's next. Lists set by Colin's triage on 11/1 (priority High / Med
 1. **Lemonade: Colin's phone play** · High · S
    - In the Arcade since 12/28 (build log). Fix what he finds: fun, pace, smoothness, sound.
    - Also open: final names for Snake Burrows, Snake Drop and Zombie Gates (all placeholders).
+- **Faster publishing (paused 12/28, half done)** · S
+   - Colin said go, then had to close his computer. The work is on the local git branch `faster-publishing` (not pushed): the
+     11-minute Star Battle hint check is split over 8 GitHub machines. Left: run `checks/run_all.ts` on it, merge, push, and
+     time it. Publishing works as before until then (~15 minutes).
 2. **Clean up old hosting code** · Low · S
    - Still needed for now: Five Letters and Groups (11/6) ride in the starbattle page. Only after an app update adds
      "fiveletters", "groups", "burrows" "snakedrop", "zombies" and "lemonade" to App.js GAMES can `bridge.js` HOSTED and the hosting in `scripts/build_site.ts` go.
