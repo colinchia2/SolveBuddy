@@ -42,6 +42,14 @@ button{font:inherit;color:inherit;cursor:pointer;border:0}
 #shop .cost{grid-column:1/3;display:flex;align-items:center;justify-content:center;gap:5px;margin-top:7px;padding:5px;border-radius:9px;background:#172125;color:#8d9a98;font-size:17px}
 #shop .can .cost{background:#ffb13d;color:#24160a}#shop button:active{transform:scale(.97)}
 #card.shop h1{font-size:40px}#card.shop{padding:16px}#card.shop p{margin:6px 0 10px;font-size:15px}
+#stars{display:flex;justify-content:center;gap:6px;margin:8px 0 0}#stars i{width:38px;height:38px;color:#2c3a40}#stars i.on{color:var(--amber);animation:star .5s cubic-bezier(.2,1.6,.4,1) both}#stars i:nth-child(2){animation-delay:.16s}#stars i:nth-child(3){animation-delay:.32s}
+#stars svg,#levels .goal svg,#levels .mini svg{width:100%;height:100%;fill:currentColor;display:block}@keyframes star{from{transform:scale(0) rotate(-40deg)}}
+.mini{display:inline-flex;gap:2px;margin-left:8px;vertical-align:-1px}.mini i{width:15px;height:15px;color:#3b4b52}.mini i.on{color:var(--amber)}
+.goal{display:block;margin-top:3px;font:500 13px/1.2 system-ui,sans-serif;color:#b4c2bc}.goal i{display:inline-block;width:12px;height:12px;color:var(--amber);vertical-align:-1px}
+#fast{position:absolute;right:16px;bottom:40px;width:56px;height:56px;border-radius:50%;background:rgba(13,20,22,.72);color:var(--ink);padding:14px;opacity:.85}#fast svg{width:28px;height:28px;display:block}#fast[aria-pressed=true]{background:var(--amber);color:#24160a;opacity:1}
+#erase{position:absolute;inset:auto 16px 34px;background:#141d1f;border-radius:20px;padding:22px 20px;text-align:center;box-shadow:0 12px 40px rgba(0,0,0,.6)}#erase h1{margin:0;font:700 40px/1 'Grenze Gotisch',serif}#erase p{margin:10px 0 18px;font:500 16px/1.4 system-ui,sans-serif;color:#c5d0c6}
+#safe{width:100%;min-height:58px;border-radius:14px;background:var(--amber);color:#24160a;font-size:22px}
+#burn{position:relative;overflow:hidden;width:100%;min-height:48px;margin-top:28px;border-radius:14px;background:#26333a;color:#c5d0c6;font:500 15px system-ui,sans-serif;touch-action:none}#burn span{position:relative}#burn::before{content:'';position:absolute;inset:0;background:#a3281f;transform:scaleX(0);transform-origin:left}#burn.on::before{transform:none;transition:transform 3s linear}
 #wipe{background:none;color:#8d9a98;font:500 14px system-ui,sans-serif;padding:12px 12px 0;min-height:36px}
 button:focus-visible{outline:3px solid var(--ghost);outline-offset:3px}
 [hidden]{display:none!important}
@@ -58,7 +66,9 @@ button:focus-visible{outline:3px solid var(--ghost);outline-offset:3px}
   <button id="mute" aria-label="Sound" aria-pressed="true"></button><div id="purse"><i class="coin"></i><span id="cash">0</span></div>
   <div id="boss" hidden><span id="bname"></span><div><i></i></div></div><div id="tip"></div>
   <div id="count">1</div><div id="pops"></div>
-  <div id="card"><h1 id="h">Loading</h1><div id="won" hidden><i class="coin"></i><span id="got"></span></div><p id="p"></p><div id="shop"></div><div id="levels"></div><button id="go">Play</button><button id="wipe">Start over from zero</button></div>
+  <div id="card"><h1 id="h">Loading</h1><div id="stars" hidden></div><div id="won" hidden><i class="coin"></i><span id="got"></span></div><p id="p"></p><div id="shop"></div><div id="levels"></div><button id="go">Play</button><button id="wipe">Start over from zero</button></div>
+  <div id="erase" hidden><h1>Erase everything?</h1><p id="lose"></p><button id="safe">Keep my progress</button><button id="burn"><span>Hold for 3 seconds to erase</span></button></div>
+  <button id="fast" aria-label="Fast forward" aria-pressed="false" hidden><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.500v13l8.500-6.500zM12.500 5.500v13L21 12z"/></svg></button>
 </div>
 <script type="module" src="zombies.js"></script>
 </body>

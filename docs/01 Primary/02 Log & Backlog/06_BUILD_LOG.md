@@ -2,6 +2,11 @@
 
 Newest first.
 
+## 2026-12-28 — Zombie Gates: fast forward, stars, safer Start over
+- Fast forward button (double speed, tap on/off, back to normal when a boss arrives). Stars for how many people you finish
+  with: 2 stars = 25% more coins, 3 = 50%. Start over is only on the opening card and takes a 3-second hold.
+- Found while rebalancing: just missing the shotgun made level 5 a wall. Levels are now set for a player one shopping trip behind.
+
 ## 2026-12-28 — Arcade section, with Zombie Gates (early version)
 - Colin: put his action games in SolveBuddy so they're on his phone. The Library has an **Arcade** section under the puzzles.
 - The game lives in `Code/Personal/Games/ZombieGates`. Its `node build.mjs` writes `web/zombies.html`, `web/zombies.js` and
