@@ -1,5 +1,6 @@
 # SolveBuddy — project status
 
+**2026-12-30:** Library has a live headline and a Resume card; Stats draws itself, with calmer cards; Reduce Motion followed everywhere (pages only, live, Colin: "looks good"). Build log 12/30.
 **2026-12-30:** Lemonade rebuilt around Colin's notes: tile shop, hire-or-train workers, 1 to 3 lines, stronger vibrations, a 30-minute game. Waiting on his play. Build log 12/30.
 **2026-12-29:** Lemonade shows circles on the floor for how close to stand. Checks run faster here; the GitHub part waits on a permission (branch `faster-publishing-ready`). Waiting on Colin's pick for a clearer shop. Build log 12/29.
 **2026-12-29:** Lemonade version 2: shop with workers, limits, customer moods, pause and 3 saves. Waiting on Colin's play. Build log 12/29.
