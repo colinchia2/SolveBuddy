@@ -1984,7 +1984,7 @@ for (const u of ["starbattle.html?pack=double&p=3", "starbattle.html?pack=triple
     tips: document.getElementById("tips").innerText,
   }));
   await page.click('.st-chip[data-f="sudoku"]');
-  await page.waitForTimeout(200);
+  await page.waitForTimeout(1300); // the total counts to its new value (12/30)
   const one = await page.evaluate(() => ({ on: document.querySelector(".st-chip.on").dataset.f, games: document.getElementById("games").innerText, big: document.querySelector(".play .st-big").textContent }));
   check(`Stats empty: every game listed (${["Sudoku", "Star Battle", "Water Sort", "Nonogram", "Shikaku"].every((g) => empty.games.includes(g))}), "${empty.streak.split("\n")[0]}"`,
     ["Sudoku", "Star Battle", "Water Sort", "Nonogram", "Shikaku"].every((g) => empty.games.includes(g)) && /No streak/.test(empty.streak));
@@ -2069,7 +2069,7 @@ for (const u of ["starbattle.html?pack=double&p=3", "starbattle.html?pack=triple
   const cloudBlocks = JSON.parse(JSON.parse(cloud["solvebuddy.blocks"] ?? "{}").v ?? "{}");
   const before = await ph.evaluate(() => document.querySelector(".play .st-big")?.textContent);
   await ph.evaluate((c) => window.sbCloud(c), up2); // the app passes the iPad's changes to the open phone page
-  await ph.waitForTimeout(300);
+  await ph.waitForTimeout(1400); // the total counts up (12/30)
   const after = await ph.evaluate(() => ({ big: document.querySelector(".play .st-big")?.textContent,
     n: JSON.parse(localStorage.getItem("solvebuddy.solves")).length, best: JSON.parse(localStorage.getItem("solvebuddy.blocks") || "{}").best,
     line: document.getElementById("syncLine")?.textContent ?? "" }));

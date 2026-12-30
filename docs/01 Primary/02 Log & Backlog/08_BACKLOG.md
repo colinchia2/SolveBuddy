@@ -10,8 +10,7 @@ Top item = what's next. Lists set by Colin's triage on 11/1 (priority High / Med
    - Still needed for now: Five Letters and Groups (11/6) ride in the starbattle page. Only after an app update adds
      "fiveletters", "groups", "burrows" "snakedrop", "zombies" and "lemonade" to App.js GAMES can `bridge.js` HOSTED and the hosting in `scripts/build_site.ts` go.
 3. **A daily puzzle for streaks (streaks already show)** · M
-4. **Stats tab still uses the older glass cards** · S
-   - Bring it in line with the 10/23 calmer screens.
+4. ~~Stats tab still uses the older glass cards~~ · done 12/30
 5. **Make Shikaku puzzles by hand in Import** · M
    - Today only Claude adds them from a screenshot.
 6. **Remove the old packs.html page** · Low · S · only once both devices have the 12/3 three-tabs OTA

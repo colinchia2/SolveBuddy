@@ -166,6 +166,13 @@ export function weekCounts(log = allSolves()) {
   for (const e of log) n[weekKey(e.at)] = (n[weekKey(e.at)] ?? 0) + 1;
   return n;
 }
+// The Library's headline: the one thing that matters this week, in plain words (rule: the headline is live).
+export function weekLine(log = allSolves(), now = Date.now()) {
+  const n = weekCounts(log)[weekKey(now)] ?? 0, { current } = streaks(log, now), left = WEEK_GOAL - n;
+  if (left <= 0) return current > 1 ? ["Streak kept.", `${current} weeks in a row`] : ["That's week one.", "Your streak has started"];
+  const some = `${["", "One", "Two", "Three"][left]}${n ? " more" : ""} puzzle${left === 1 ? "" : "s"}`;
+  return current ? [some, `keep${left === 1 ? "s" : ""} your ${current}-week streak`] : [some, `start${left === 1 ? "s" : ""} a streak`];
+}
 export function streaks(log = allSolves(), now = Date.now()) {
   const n = weekCounts(log), done = (t) => (n[weekKey(t)] ?? 0) >= WEEK_GOAL;
   let current = 0;

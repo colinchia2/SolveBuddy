@@ -3,6 +3,7 @@
 Read this first in any new session ("pick up SolveBuddy"). Short on purpose.
 
 ## Right now (11/1: backlog triaged by Colin)
+- **12/30: new Library top and livelier Stats (Colin liked the mock-up), pushed, waiting on his phone look.** Live headline, one Resume card, Stats draws itself, calmer Stats cards, Reduce Motion followed everywhere. Check: `checks/library_stats_page.mjs`. Build log 12/30.
 - **12/28: Colin's four new games.** Snake Burrows and Snake Drop: live, played on his phone, his fixes shipped (names still
   placeholders). Zombie Gates: in the Library's new **Arcade** section, "good as of now", nothing open. **Lemonade**
   ("a billion lemons"): in the Arcade since 12/28; version 2 (12/29) rebuilt it around his notes. Waiting on his play of v2.

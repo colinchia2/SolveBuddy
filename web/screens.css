@@ -401,3 +401,23 @@ html.tablet .phone[data-tablet="wide"] .gameview:has(> .gp-head) { width: 100%; 
 .sd-steps { display: flex; gap: 4px; margin-top: 5px; }
 .sd-steps i { font-style: normal; font: 700 10.5px Inter, sans-serif; padding: 2px 7px; border-radius: 99px; background: rgba(42,33,27,0.07); color: var(--muted); }
 .sd-steps i.on { background: var(--brand); color: #fff; }
+
+/* ---- 12/30: live headline + Resume card on the Library, calmer Stats cards, and how Stats draws itself ---- */
+.lead-line { margin: 10px 0 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 22px; line-height: 1.18; letter-spacing: -0.01em; color: var(--body); text-wrap: balance; }
+.lead-line b { font-weight: 800; color: var(--brand-dark); }
+#resume:empty { margin-top: -14px; }
+.resume { width: 100%; display: flex; align-items: center; gap: 14px; padding: 12px; border: 0; border-radius: 16px; background: #fff; box-shadow: 0 6px 18px rgba(30,30,30,0.08); text-align: left; color: var(--ink); }
+.resume:active { transform: scale(0.98); }
+.rs-pic { flex: none; width: 76px; height: 76px; position: relative; overflow: hidden; }
+.rs-pic > .pv { position: absolute; left: 50%; top: 50%; margin: 0; box-shadow: none; max-width: none; }
+.rs-pic > .pv-ws { width: max-content; max-width: 160px; }
+.rs-t { flex: 1; min-width: 0; }
+.rs-t b { display: block; font-weight: 600; font-size: 15px; line-height: 1.25; }
+.rs-t small { display: block; margin-top: 3px; font-size: 12px; line-height: 1.35; color: var(--muted); font-variant-numeric: tabular-nums; }
+.rs-go { flex: none; display: flex; align-items: center; gap: 5px; min-height: 40px; padding: 0 14px 0 11px; border-radius: 12px; background: var(--brand); color: #fff; font-weight: 700; font-size: 14px; }
+@keyframes sbArrive { from { opacity: 0; transform: translateY(18px); } }
+.arrive { animation: sbArrive 0.35s cubic-bezier(.2,.8,.2,1) backwards; }
+
+.st.card-glass { background: rgba(255,255,255,0.6); -webkit-backdrop-filter: none; backdrop-filter: none; border: 0; box-shadow: 0 1px 2px rgba(30,30,30,0.04); }
+.st-chip { transform-origin: left; white-space: nowrap; }
+.sd.enter { animation: sbSlideIn 0.25s cubic-bezier(0.33,1,0.68,1) both; }

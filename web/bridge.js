@@ -282,6 +282,7 @@ function allSaved() {
   for (const [k, v] of Object.entries(all)) if ((v?.at ?? 0) < FRESH_AT) delete all[k]; // started before Start fresh
   return all;
 }
+export const savedAll = allSaved; // every half-done puzzle, by "game/pack/p" (the Library's Resume card)
 export const savedGame = (game, pack, p) => allSaved()[`${game}/${pack}/${p}`] ?? null;
 export function saveGame(game, pack, data) {
   if (REPLAY) return;

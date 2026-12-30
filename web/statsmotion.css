@@ -1,0 +1,26 @@
+/* How the Stats cards draw themselves (12/30, web/statsmotion.js puts .wait then .go on each card). Stats only: lists elsewhere open at once. */
+.wk, .hw rect, .st-clock line { transform-box: fill-box; }
+.wk { transform-origin: bottom; } .hw rect { transform-origin: center; }
+.wait .wk, .wait .st-bar i, .wait .hw rect, .wait :is(.rung, .st-tip, .st-trick, .st-spark), .wait .st-clock line, .wait .pod, .wait .st-steps, .wait .sp-row, .wait .st-big { opacity: 0; } /* not visibility: VoiceOver still reads it */
+@keyframes stGrow { from { transform: scaleY(var(--from, 0)); } }
+@keyframes stWide { from { transform: scaleX(0); } }
+@keyframes stPop { from { opacity: 0; transform: scale(0.4); } }
+@keyframes stRise { from { opacity: 0; transform: translateY(12px); } }
+@keyframes stWipe { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+@keyframes stFade { from { opacity: 0; } }
+.go .wk { animation: stGrow 0.75s calc(var(--i) * 35ms) cubic-bezier(.3,1.25,.45,1) backwards; }
+.go .hw rect { animation: stPop 0.4s calc(var(--i) * 40ms) cubic-bezier(.3,1.45,.45,1) backwards; }
+.go .st-clock line { animation: stFade 0.3s calc(var(--i) * 28ms) backwards; }
+.go .st-bar i { transform-origin: left; animation: stWide 0.8s calc(var(--i) * 60ms) cubic-bezier(.2,.8,.2,1) backwards; }
+.go .st-steps { animation: stWipe 0.8s cubic-bezier(.2,.8,.2,1) backwards; }
+.go .st-spark svg { animation: stWipe 1.1s calc(var(--i) * 90ms) cubic-bezier(.2,.8,.2,1) backwards; }
+.go .rung { animation: stPop 0.4s calc(var(--i) * 22ms) cubic-bezier(.3,1.45,.45,1) backwards; }
+.go :is(.st-tip, .st-trick) { animation: stRise 0.5s calc(var(--i) * 70ms) cubic-bezier(.2,.8,.2,1) backwards; }
+.go .pod { animation: stRise 0.6s calc(0.12s * (2 - var(--i))) cubic-bezier(.3,1.45,.45,1) backwards; }
+.go .hd-goal svg path { animation: stFade 0.35s backwards; } .go .hd-goal svg path:nth-child(2) { animation-delay: 0.16s; } .go .hd-goal svg path:nth-child(3) { animation-delay: 0.32s; }
+.go .hd-goal svg circle, .go .hd-goal svg circle + path { transform-box: fill-box; transform-origin: center; animation: stPop 0.5s 0.55s cubic-bezier(.3,1.45,.45,1) backwards; }
+.go .hd-day svg { animation: stPop 0.45s calc(0.15s + var(--i) * 45ms) cubic-bezier(.3,1.45,.45,1) backwards; }
+.go .hd-weeks > svg { animation: stPop 0.45s calc(0.45s + var(--i) * 60ms) cubic-bezier(.3,1.45,.45,1) backwards; }
+/* How fast you are: each line draws out from your best time (the star), then the rest settles in. */
+.go .sp-row line, .go .sp-row circle { transform-box: fill-box; } 
+.go .sp-row { animation: stWipe 0.9s calc(var(--i) * 110ms) cubic-bezier(.2,.8,.2,1) backwards; }

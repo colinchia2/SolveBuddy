@@ -1,9 +1,10 @@
 // Home (Library tab): the face top left, the streak, and the games. Tap a game → pick a pack (skipped when the game
 // has one) → the pack's levels with numbered puzzles → tap one: new ones start, solved ones offer View or Restart,
 // half-done ones offer Resume or Restart (approved mockup, canvas row "Game page", Colin 10/21).
-import { GAMES, OPEN_PACK_KEY, blockScores, clearSaved, finalBoard, haptic, hopToStats, inApp, openStatsView, loadPack, openGame, post, savedGame, smoothClose, solves, solvedIn } from "./bridge.js";
+import { GAMES, OPEN_PACK_KEY, blockScores, clearSaved, finalBoard, haptic, hopToStats, inApp, openStatsView, loadPack, openGame, post, savedAll, savedGame, smoothClose, solves, solvedIn } from "./bridge.js";
 import { boardPreview } from "./preview.js";
-import { $, CHEVRON, FLAME, LOOK, esc, fmt, gameIcon, headerLogo, ring, setParts, streaks, tabs } from "./screens.js";
+import { $, CHEVRON, FLAME, LOOK, esc, fmt, gameIcon, headerLogo, ring, setParts, streaks, tabs, weekLine } from "./screens.js";
+import { allImports } from "./importdata.js";
 
 const data = {}; // "sudoku/easy" → the pack file (its puzzles draw the little preview)
 for (const [g, game] of Object.entries(GAMES))
@@ -99,6 +100,56 @@ const setBoard = (g, set) => {
 };
 
 $("streak").onclick = () => { haptic("pick"); openStatsView("week"); };
+// The puzzle you left most recently, one tap away. Only from the last two weeks: an old one isn't nagged about.
+const imports = await loadPack("imports.json");
+function lastOpen() {
+  const all = Object.entries(savedAll()).sort((a, b) => (b[1].at ?? 0) - (a[1].at ?? 0));
+  for (const [key, saved] of all) {
+    const [g, k, p] = key.split("/");
+    if (!GAMES[g] || Date.now() - (saved.at ?? 0) > 14 * 864e5) continue;
+    if (k === "import") {
+      const it = allImports(imports.puzzles).find((x) => String(x.id) === p && x.game === g);
+      if (it) return { g, k, p, saved, puzzle: it, stars: it.stars ?? 1, title: `${GAMES[g].name} · Imported` };
+    } else if (data[`${g}/${k}`]?.puzzles[p - 1]) {
+      const set = GAMES[g].sets.find((s) => s.levels.includes(k)), name = setParts(set?.name ?? "").short, lv = label(g, k);
+      return { g, k, p, saved, puzzle: data[`${g}/${k}`].puzzles[p - 1], stars: data[`${g}/${k}`].stars ?? 1, title: `${GAMES[g].name} · ${name === "Starter" || name === lv ? "" : `${name} `}${lv} #${p}` };
+    }
+  }
+  return null;
+}
+const calm = matchMedia("(prefers-reduced-motion: reduce)");
+let said = null, resumeKey = null;
+function top() {
+  const [strong, rest] = weekLine(), line = `${strong} ${rest}`, el = $("lead");
+  if (line !== said) {
+    el.innerHTML = `<b>${esc(strong)}</b> ${esc(rest)}`;
+    if (said !== null && !calm.matches) el.animate([{ opacity: 0, transform: "translateY(14px)" }, { opacity: 1, transform: "none" }], { duration: 520, easing: "cubic-bezier(.3,1.45,.45,1)" });
+    said = line;
+  }
+  const o = lastOpen(), box = $("resume"), key = o ? `${o.g}/${o.k}/${o.p}` : "";
+  const was = box.offsetHeight;
+  box.innerHTML = o ? `<button class="resume" aria-label="Resume ${esc(o.title)}"><span class="rs-pic" aria-hidden="true">${boardPreview(o.g, o.puzzle, o.saved)}</span>
+      <span class="rs-t"><b>${esc(o.title)}</b><small>${esc(farNote(o.g, o.puzzle, o.saved, o.stars))}</small></span><span class="rs-go">${ICON.play(14, "#fff")}Resume</span></button>` : "";
+  if (o) {
+    const pic = box.querySelector(".rs-pic"), pv = pic.firstElementChild;
+    if (pv) pv.style.transform = `translate(-50%, -50%) scale(${Math.min(76 / pv.offsetWidth, 76 / pv.offsetHeight)})`;
+    box.firstElementChild.onclick = () => { haptic("thud"); openGame(o.g, o.k === "import" ? `?import=${encodeURIComponent(o.p)}` : `?pack=${o.k}&p=${o.p}`); };
+  }
+  if (resumeKey !== null && key !== resumeKey && !calm.matches) { // finished: the space closes up; a new one: it opens
+    const now = box.offsetHeight;
+    if (now !== was) box.animate([{ height: `${was}px` }, { height: `${now}px` }], { duration: 420, easing: "cubic-bezier(.2,.8,.2,1)" });
+    box.firstElementChild?.animate([{ opacity: 0, transform: "translateY(12px)" }, { opacity: 1, transform: "none" }], { duration: 480, easing: "cubic-bezier(.3,1.45,.45,1)" });
+  }
+  resumeKey = key;
+}
+// The first time the Library shows, it rises as one quick piece (Colin 12/15: one-by-one felt slow). Not on the way back from a game.
+function arrive() {
+  const m = document.querySelector(".home-main");
+  if (calm.matches || m.classList.contains("arrive")) return;
+  m.classList.add("arrive");
+  setTimeout(() => m.classList.remove("arrive"), 600);
+}
+
 function render() {
   const { current } = streaks();
   $("streak").hidden = current < 1;
@@ -115,6 +166,7 @@ function render() {
   $("arcade").innerHTML = ARCADE.map((t) => `<button class="tile" data-game="${t.id}" aria-label="Play ${t.name}">${gameIcon(LOOK[t.id], 38, 21)}<span><span class="name">${t.name}</span><span class="count">${t.note()}</span></span></button>`).join("");
   $("soon").hidden = !SOON.length;
   $("soon").innerHTML = `<b>Coming soon</b>${SOON.map(esc).join(" · ")}`;
+  top();
   document.querySelectorAll("[data-game]").forEach((b) => (b.onclick = () => {
     const g = b.dataset.game;
     if (g === "blocks" || g === "fiveletters" || g === "groups" || ARCADE.some((t) => t.id === g)) { haptic("thud"); return openGame(g, ""); } // endless: straight into the game
@@ -205,6 +257,15 @@ function renderView(moved) {
 }
 
 
+// How far a half-done puzzle has got, in its own words ("4:20 so far · 41 of 81 filled").
+const farNote = (g, puzzle, saved, stars) => g === "watersort" ? `${fmt(saved.ms ?? 0)} so far · ${saved.moves ?? 0} moves`
+    : g === "burrows" ? `${fmt(saved.ms ?? 0)} so far · ${saved.board?.gone ?? 0} of ${puzzle.holes.length} snakes home`
+    : g === "snakedrop" ? `${fmt(saved.ms ?? 0)} so far · ${saved.board?.fruit?.length ?? 0} fruit left`
+    : g === "nonogram" ? `${fmt(saved.ms ?? 0)} so far · ${Object.values(saved.marks ?? {}).filter((v) => v === 1).length} filled`
+    : g === "shikaku" ? `${fmt(saved.ms ?? 0)} so far · ${(saved.patches ?? []).length} of ${puzzle.clues.length} patches drawn`
+    : g === "starbattle" ? `${fmt(saved.ms ?? 0)} so far · ${Object.values(saved.marks ?? {}).filter((v) => v === 2).length} of ${puzzle.regions.length * stars} stars`
+    : `${fmt(saved.ms ?? 0)} so far · ${puzzle.givens.flat().filter(Boolean).length + Object.keys(saved.entries ?? {}).length} of 81 filled`;
+
 function tapTile(g, k, p, state) {
   const q = `?pack=${k}&p=${p}`;
   if (state === "new") { haptic("thud"); return openGame(g, q); }
@@ -214,14 +275,7 @@ function tapTile(g, k, p, state) {
   const puzzle = data[`${g}/${k}`].puzzles[p - 1];
   const setName = GAMES[g].sets.find((s) => s.levels.includes(k)).name;
   const title = setName === label(g, k) ? `${setName} #${p}` : `${setName} · ${label(g, k)} #${p}`;
-  const note = state === "solved" ? `Your best time: ${fmt(t.ms)}`
-    : g === "watersort" ? `${fmt(saved.ms ?? 0)} so far · ${saved.moves ?? 0} moves`
-    : g === "burrows" ? `${fmt(saved.ms ?? 0)} so far · ${saved.board?.gone ?? 0} of ${puzzle.holes.length} snakes home`
-    : g === "snakedrop" ? `${fmt(saved.ms ?? 0)} so far · ${saved.board?.fruit?.length ?? 0} fruit left`
-    : g === "nonogram" ? `${fmt(saved.ms ?? 0)} so far · ${Object.values(saved.marks ?? {}).filter((v) => v === 1).length} squares filled`
-    : g === "shikaku" ? `${fmt(saved.ms ?? 0)} so far · ${(saved.patches ?? []).length} of ${puzzle.clues.length} patches drawn`
-    : g === "starbattle" ? `${fmt(saved.ms ?? 0)} so far · ${Object.values(saved.marks ?? {}).filter((v) => v === 2).length} of ${puzzle.regions.length * (data[`${g}/${k}`].stars ?? 1)} stars`
-    : `${fmt(saved.ms ?? 0)} so far · ${puzzle.givens.flat().filter(Boolean).length + Object.keys(saved.entries ?? {}).length} of 81 filled`;
+  const note = state === "solved" ? `Your best time: ${fmt(t.ms)}` : farNote(g, puzzle, saved, data[`${g}/${k}`].stars ?? 1);
   $("tile").querySelector(".sheet").innerHTML = `
     <div class="tile-top">${gameIcon(LOOK[g], 64, 34)}
       <div class="tile-text"><h2>${esc(title)}</h2>
@@ -316,7 +370,9 @@ openAsked();
 
 // The app's opening animation lands its logo exactly on this one, so tell it where it is. Ours shows once it lands
 // (the app calls sbLanded), or after a few seconds whatever happens.
-globalThis.sbLanded = () => document.documentElement.classList.remove("splash");
+const covered = document.documentElement.classList.contains("splash");
+if (!covered) arrive();
+globalThis.sbLanded = () => { if (document.documentElement.classList.contains("splash")) arrive(); document.documentElement.classList.remove("splash"); };
 setTimeout(globalThis.sbLanded, 6000); // the app reveals anyway after 5s
 if (inApp) {
   const r = $("logoBtn").querySelector(".logo").getBoundingClientRect();

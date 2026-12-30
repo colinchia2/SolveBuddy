@@ -2,6 +2,7 @@
 // changes everything below: how much you play, how fast you are, what you're good at, hints, and tips.
 // Everything comes from the solve log on this phone (bridge.js). The tips are plain rules run here, no AI.
 import { GAMES, OPEN_SOLVE_KEY, inApp, openGame, post, allSolves, solves } from "./bridge.js";
+import { play, remember } from "./statsmotion.js";
 import { syncStatus } from "./sync.js";
 import { detail, loadSizes, openTip } from "./statsdetail.js";
 import { $, LOOK, WEEK_GOAL, dayKey, esc, fmt, headerLogo, streaks, tabs, weekCounts, weekKey, weekStart } from "./screens.js";
@@ -84,11 +85,13 @@ function playCard(F, now) {
   let bars = "";
   per.forEach((p, w) => {
     let y = H; const x = 24 + w * (bw + gap);
+    bars += `<g class="wk" data-h="${((p.length / max) * (H - 8)).toFixed(1)}" style="--i:${w}">`;
     for (const g of Object.keys(GAMES)) {
       const k = p.filter((e) => e.g === g).length; if (!k) continue;
       const h = (k / max) * (H - 8);
       bars += `<rect x="${x}" y="${(y - h + 1).toFixed(1)}" width="${bw}" height="${Math.max(h - 2, 2).toFixed(1)}" rx="3" fill="${LOOK[g].ink}"/>`; y -= h;
     }
+    bars += "</g>";
     if (w % 3 === 2 || w === 11) bars += `<text x="${w === 11 ? x + bw : x + bw / 2}" y="${H + 14}" text-anchor="${w === 11 ? "end" : "middle"}" font-size="9.5" fill="var(--muted)">${w === 11 ? "This wk" : new Date(start + w * 7 * DAY).toLocaleDateString("en-US", { month: "short", day: "numeric" })}</text>`;
   });
   const games = Object.keys(GAMES).filter((g) => recent.some((e) => e.g === g));
@@ -104,11 +107,11 @@ function heatCard(F, now) {
   const SH = ["rgba(42,33,27,0.07)", "#B9CFF2", "#7EA6E8", "#2F6FD6"];
   const cs = 22, g = 4; let o = "";
   ["M", "", "W", "", "F", "", "S"].forEach((d, i) => { if (d) o += `<text x="0" y="${i * (cs + g) + cs * 0.7}" font-size="10" fill="var(--muted)">${d}</text>`; });
-  for (let w = 0; w < 12; w++) for (let d = 0; d < 7; d++) {
+  for (let w = 0; w < 12; w++) { o += `<g class="hw" style="--i:${w}">`; for (let d = 0; d < 7; d++) {
     const t = start + (w * 7 + d) * DAY + 3 * 36e5, later = t > now;
     o += later ? `<rect x="${24 + w * (cs + g) + 0.5}" y="${d * (cs + g) + 0.5}" width="${cs - 1}" height="${cs - 1}" rx="5" fill="none" stroke="rgba(42,33,27,0.12)" stroke-dasharray="2 2"/>`
       : `<rect x="${24 + w * (cs + g)}" y="${d * (cs + g)}" width="${cs}" height="${cs}" rx="5" fill="${SH[Math.min(per[dayKey(t)] ?? 0, 3)]}"/>`;
-  }
+  } o += "</g>"; }
   return card(`${head("Days you played", "Darker = more puzzles that day")}<svg viewBox="0 0 ${24 + 12 * (cs + g)} ${7 * (cs + g)}" width="100%" role="img" aria-label="Days you played, last 12 weeks">${o}</svg>
     <div class="st-legend">${SH.map((c, i) => `<span><i style="background:${c}"></i>${i === 3 ? "3+" : i}</span>`).join("")}</div>`, "", "heat");
 }
@@ -157,11 +160,11 @@ function speedCard(F, one) {
     const y0 = i * rowH, y = y0 + 34, ms = r.ss.map((e) => e.ms), lo = Math.min(...ms), hi = Math.max(...ms), avg = ms.reduce((a, b) => a + b, 0) / ms.length;
     const X = (v) => L + 14 + ((R - L - 28) * (v - lo)) / (hi - lo || 1), ink = LOOK[r.g].ink;
     const name = one ? r.label : `${GAMES[r.g].name}${r.level ? ` · ${r.level}` : ""}`;
-    return `<text x="${L}" y="${y0 + 14}" font-size="12.5" font-weight="600" fill="var(--ink)">${esc(name)}</text>
+    return `<g class="sp-row" style="--i:${i}"><text x="${L}" y="${y0 + 14}" font-size="12.5" font-weight="600" fill="var(--ink)">${esc(name)}</text>
       <text x="${R}" y="${y0 + 14}" font-size="11.5" text-anchor="end" fill="var(--muted)"><tspan fill="${ink}" font-weight="700">best ${fmt(lo)}</tspan>  ·  avg ${fmt(avg)}</text>
       <line x1="${X(lo)}" x2="${X(hi)}" y1="${y}" y2="${y}" stroke="${LOOK[r.g].bg}" stroke-width="12" stroke-linecap="round"/>
       ${ms.map((m) => `<circle cx="${X(m).toFixed(1)}" cy="${y}" r="2.6" fill="${ink}" opacity="0.45"/>`).join("")}
-      <line x1="${X(avg).toFixed(1)}" x2="${X(avg).toFixed(1)}" y1="${y - 10}" y2="${y + 10}" stroke="var(--ink)" stroke-width="2.5" stroke-linecap="round"/>${STAR(X(lo), y, 10, ink)}`;
+      <line x1="${X(avg).toFixed(1)}" x2="${X(avg).toFixed(1)}" y1="${y - 10}" y2="${y + 10}" stroke="var(--ink)" stroke-width="2.5" stroke-linecap="round"/>${STAR(X(lo), y, 10, ink)}</g>`;
   }).join("");
   return card(`${head("How fast you are", sub)}<svg viewBox="0 0 ${W} ${rows.length * rowH}" width="100%" role="img" aria-label="Your best and average times">${o}</svg>
     <div class="st-legend"><span><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.9 7.1.6-5.4 4.7 1.7 7.3L12 17.8 5.7 21.5l1.7-7.3L2 9.5l7.1-.6z" fill="var(--body)"/></svg>your best</span><span><i style="width:3px;height:12px;background:var(--ink)"></i>your average</span><span><i style="width:16px;background:rgba(42,33,27,0.1)"></i>fastest to slowest</span></div>
@@ -296,6 +299,8 @@ async function open(kind) {
   backY = scrollY; view = kind;
   if (kind === "good") await loadSizes();
   render(); scrollTo(0, 0);
+  document.querySelector(".sd")?.classList.add("enter");
+  play(document.querySelector(".sd"));
 }
 function back() {
   if (view === "solve" && solveFrom === "hints") { view = "hints"; solveFrom = null; render(); scrollTo(0, hintsY); return; }
@@ -333,10 +338,12 @@ $("stats").addEventListener("click", (ev) => {
   const so = ev.target.closest("[data-solve]"); if (so) { hintsY = scrollY; solveFrom = view; solveAt = Number(so.dataset.solve); view = "solve"; render(); scrollTo(0, 0); return; }
   const op = ev.target.closest("[data-open]"); if (op) return open(op.dataset.open);
   const b = ev.target.closest(".st-chip"); if (!b) return;
+  const was = remember($("stats"));
   filter = b.dataset.f;
   const x = document.querySelector(".st-chips")?.scrollLeft ?? 0;
   render();
   const c = document.querySelector(".st-chips"); if (c) c.scrollLeft = x;
+  play($("stats"), was);
 });
 
 // The header face: tap = hello, and back to Library (Buddy standard §2); it also winks when idle.
@@ -347,9 +354,16 @@ let noteWatch = 0;
 globalThis.sbRefresh = () => {
   clearInterval(noteWatch);
   if (openFromNote()) return;
+  const was = seen && !view ? remember($("stats")) : null; // a new solve: the total moves on from where it was
   render();
+  // In the app this runs each time you come to the tab: play it for new solves, or the first time you really see it.
+  const now = solves().length;
+  if (!view && (now !== shown || (!seen && Date.now() - born > 1500))) play($("stats"), was);
+  shown = now; seen = true;
   const until = Date.now() + 3000;
   noteWatch = setInterval(() => { if (Date.now() > until || openFromNote()) clearInterval(noteWatch); }, 150);
 };
 globalThis.sbHome = () => (view ? back() : scrollTo({ top: 0, behavior: "smooth" })); // tapping this tab again (Colin 10/24); on a detail screen = back to Stats
-if (!openFromNote()) render();
+let shown = solves().length, seen = false;
+const born = Date.now();
+if (!openFromNote()) { render(); play($("stats")); }

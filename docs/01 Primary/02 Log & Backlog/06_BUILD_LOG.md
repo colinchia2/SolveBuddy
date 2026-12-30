@@ -2,6 +2,14 @@
 
 Newest first.
 
+## 2026-12-30: live Library headline, Resume card, Stats that draws itself (pages only, no OTA)
+- From the Buddy motion project (`00 Family/BUDDY_MOTION.md`, rules 15 to 21). Mock-up: `00 Family/design/dashboard-inspiration/solvebuddy-mockup/`. Games and the Solved screen left alone on purpose.
+- **Library:** "What are we solving?" is now a live line about the week (`weekLine` in screens.js). Under it, one card for the puzzle you left most recently, imports too (`lastOpen` in home.js); hidden after 14 days. It rises once as one quick piece (0.35 s; never tile by tile, Colin 12/15), never on the way back from a game.
+- **Stats:** `web/statsmotion.js` plays each card once as it scrolls into view, over a page that is already finished. A filter slides the highlight and moves the bars from their old height. Cards match the calmer screens (closes that backlog item).
+- **Reduce Motion:** one rule at the end of common.css covers every page.
+- Trap: imported puzzles open with `?import=<id>`, not `?pack=import&p=`.
+- Check: `checks/library_stats_page.mjs` (needs `node web/server.ts` running).
+
 ## 2026-12-30 — Lemonade: tile shop, simpler workers, lines, 30-minute plan
 - Colin picked idea B (big tiles) with one-word names. Each tile: name, a few plain words, now → next, one price.
 - Workers were confusing (stars vs "faster" vs "carry"). Now only two choices: hire, or train. A star = faster AND carries more.
