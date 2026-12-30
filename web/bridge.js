@@ -116,6 +116,9 @@ export function haptic(kind = "tap") {
   if (kind === "warn") return buzzOut("thud", "pick", 140, kind, false, [30, 110, 10]);
   level(KIND_LEVEL[kind] ?? 1, kind, kind === "tap" || kind === "pick"); // as before 10/24: only tap and pick are throttled
 }
+// Lemonade (12/30): one single tick for a thing changing hands, and one step up for walking into a circle.
+export const tick = () => buzzOut("pick", null, 0, "tick", true, 8);
+export const nudge = () => buzzOut("tap", null, 0, "nudge", false, 18);
 export const buzz = (ms = 10) => haptic(ms >= 30 ? "thud" : "tap");
 
 // The phone app's offline pages carry the packs inside them (SB_PACKS); otherwise fetch them.

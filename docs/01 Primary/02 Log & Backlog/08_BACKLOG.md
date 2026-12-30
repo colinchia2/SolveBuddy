@@ -4,8 +4,7 @@ Top item = what's next. Lists set by Colin's triage on 11/1 (priority High / Med
 
 ## Next up
 1. **Lemonade: Colin's play of version 2** · High · S
-   - Rebuilt 12/29 from his notes, circles added (build log). Open: he picks shop idea A or B, and whether to stretch the ending
-     (https://claude.ai/artifact/5DsyLzakp8prjK3ih4afUQ).
+   - Tile shop, lines and 30-minute pace built 12/30 (build log). Open: how it feels on his phone.
    - Also open: final names for Snake Burrows, Snake Drop and Zombie Gates (all placeholders).
 2. **Clean up old hosting code** · Low · S
    - Still needed for now: Five Letters and Groups (11/6) ride in the starbattle page. Only after an app update adds

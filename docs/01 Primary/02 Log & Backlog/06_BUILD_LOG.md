@@ -2,6 +2,14 @@
 
 Newest first.
 
+## 2026-12-30 — Lemonade: tile shop, simpler workers, lines, 30-minute plan
+- Colin picked idea B (big tiles) with one-word names. Each tile: name, a few plain words, now → next, one price.
+- Workers were confusing (stars vs "faster" vs "carry"). Now only two choices: hire, or train. A star = faster AND carries more.
+  Old saves get the money back for the upgrades that went away (`mend`).
+- Counters can have 2, then 3 lines, all served at once. The crowd and the orders grow by themselves as you squeeze more.
+- Vibrations: a tick when something changes hands, one step up when you walk into a circle (`tick`, `nudge` in bridge.js), firmer for money.
+- Pace: about 1% at 15 min, 10% at 20, 37% at 25, done at about 30. `tune.mjs` finds the prices, `pace.mjs` checks them.
+
 ## 2026-12-29 — Lemonade: circles on the floor
 - Colin: make it clear how close you need to be. The floor now shows the exact reach of the pile, squeezers, counters and cooler:
   white = nothing to do there now, orange = go here, green = you're in it. Drawn from the same numbers the rules use (`REACH`).
@@ -18,8 +26,8 @@ Newest first.
 ## 2026-12-28 — Faster checks (publishing part waits on a GitHub permission)
 - One Star Battle hint check was 11 of the ~14 minutes. It now runs in 4 parts side by side, so `node checks/run_all.ts` takes about
   3 minutes here. Nothing was dropped.
-- Spreading the checks over 10 GitHub machines is ready on the local branch `faster-publishing-ready` (`.github/workflows/pages.yml`),
-  but GitHub refuses it until Colin's sign-in has the "workflow" permission.
+- That alone took publishing from ~14 minutes to ~6. Spreading the checks over 10 GitHub machines is also ready (local branch
+  `faster-publishing-ready`), but needs Colin's sign-in to have the "workflow" permission. Optional now.
 
 ## 2026-12-28 — Lemonade in the Arcade (early version)
 - Colin's fourth idea: squeeze a billion lemons. Drag a guy around, pick, squeeze, sell to the line, build, upgrade.
