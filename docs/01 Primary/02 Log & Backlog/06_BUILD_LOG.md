@@ -10,6 +10,10 @@ Newest first.
 - Trap: imported puzzles open with `?import=<id>`, not `?pack=import&p=`.
 - Check: `checks/library_stats_page.mjs` (needs `node web/server.ts` running).
 
+## 2027-01-02 — Crowd Cannon coins, stars, upgrades (step 3)
+- Colin: "great, keep going". Coins each level (some even on a loss), 1 to 3 stars for keeping the reds far back, four upgrades: fire speed, strength, armor (survive a hit), coin bonus. Bought on the card between levels.
+- Levels retuned for what an ordinary player owns by then (step 4's work, done here). Later fresh levels grow with your upgrades so they stay a fight.
+
 ## 2027-01-02 — Crowd Cannon levels (step 2)
 - Colin on his phone: "it looks good! lets keep going". Nine levels, each with one new thing: sliding gates, red gates that halve your crowd, orange runners, two crates, three bosses (calls for help, ice shield, both). Three places: canyon, snowy forest, volcano. Level 10 and up are made fresh every play.
 - Crate prizes: gold plane (air strike), lightning (fires faster), big guy (counts double). It remembers your level, and arrows go back to old ones. The Library tile shows the level.

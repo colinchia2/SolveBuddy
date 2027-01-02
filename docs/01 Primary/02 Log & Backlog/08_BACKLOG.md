@@ -6,8 +6,8 @@ Top item = what's next. Lists set by Colin's triage on 11/1 (priority High / Med
 0. **Crowd Cannon: Colin's 5-step plan (said "do it" 1/2/2027)** · he plays and sends notes after each step
    - Step 1, on his phone: done 1/2, he likes it.
    - Step 2, levels: built 1/2, waiting on his play. Nine hand-made (each teaches one thing: moving gates, bad gates, two crates, faster reds; boss every third), then fresh ones each play; three places (canyon, snowy forest, volcano).
-   - Step 3, coins, 1 to 3 stars, four upgrades: fire speed, stronger guys, tougher cannon, coin bonus.
-   - Step 4, fair difficulty: test players on every level, a good player wins in one or two tries.
+   - Step 3, built 1/2, waiting on his play: coins, 1 to 3 stars, four upgrades: fire speed, stronger guys, tougher cannon, coin bonus.
+   - Step 4, done with step 3 (retune again if his notes say so): fair difficulty: test players on every level, a good player wins in one or two tries.
    - Step 5, sound, vibrations, three saves, a safe start over.
 1. **Final names for the five new games** · S
    - Snake Burrows, Snake Drop, Zombie Gates, Lemonade and Crowd Cannon are all placeholders. Colin picks.

@@ -7,9 +7,18 @@ document.getElementById("backBtn").onclick = goHome;
 const Core = (() => {
   const W = 4.6, GAP = .5, FENCE = -13, SPEED = 9, GLIDE = 5, CAP = 600, REDCAP = 900, BASEZ = -58, LANE = 2.55, FULL = 4.1;
   // How tough each of the nine levels is. Written by tune.mjs, never by hand.
-  const TOUGH = /*TOUGH*/[0.54,0.72,0.76,1.09,1.35,0.87,1.13,0.83,0.61]/*END*/;
+  const TOUGH = /*TOUGH*/[0.55,0.75,0.85,1.11,2.12,1.16,1.41,1.21,0.91]/*END*/;
   const rng = seed => () => { seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  // Upgrades, bought with coins between levels. step = what one buys, max = how many, cost = the first price, grow = how prices rise.
+  const UPS = { rate: { name: 'Fire speed', what: 'Shoots faster', step: .05, max: 10, cost: 40, grow: 1.35 }, power: { name: 'Strength', what: 'Guys hit harder', step: .06, max: 10, cost: 50, grow: 1.35 },
+    armor: { name: 'Armor', what: 'Survive a hit', step: 1, max: 3, cost: 120, grow: 2.4 }, bonus: { name: 'Coins', what: 'Earn more', step: .1, max: 10, cost: 60, grow: 1.4 } };
+  const bare = () => ({ rate: 0, power: 0, armor: 0, bonus: 0 }), price = (k, n) => Math.round(UPS[k].cost * UPS[k].grow ** n / 5) * 5;
+  // Stars are for keeping them far away. Losing armor means one star.
+  const stars = s => s.hurt || s.near > -8 ? 1 : s.near > -14 ? 2 : 3;
+  const reward = (s, up) => { const pay = (45 + 8 * Math.min(s.lv, 30)) * (1 + UPS.bonus.step * up.bonus), goal = s.boss || s.base; return Math.round(s.over > 0 ? pay * [1, 1.25, 1.5][stars(s) - 1] : pay * .35 * (1 - Math.max(0, goal.hp) / goal.max)); };
+  // What an ordinary player owns on reaching a level: two stars each time, always buying the cheapest. The nine levels are tuned to this.
+  const expected = lv => { const up = bare(); let coins = 0; for (let i = 0; i < lv; i++) { coins += (45 + 8 * i) * 1.25 * (1 + UPS.bonus.step * up.bonus); for (;;) { const k = Object.keys(UPS).filter(k => up[k] < UPS[k].max).sort((a, b) => price(a, up[a]) - price(b, up[b]))[0]; if (!k || price(k, up[k]) > coins) break; coins -= price(k, up[k]); up[k]++; } } return up; };
   // A gate: side (-1 left, 1 right), how far up, its number. bad = halves your guys. w = width, amp and sp = how far and fast it slides.
   const L = (z, n, o) => ({ side: -1, z, n, ...o }), G = (z, n, o) => ({ side: 1, z, n, ...o }), LONG = [G(-24, 2), G(-30, 3), G(-36, 4), G(-42, 5)], ROW = [L(-4, 2), L(-7, 3), L(-10, 4)];
   const slide = (w, amp, sp, ph = 0) => ({ w, amp, sp, ph }), halves = (z, n, flip, f) => [f(z, n, { w: 1.95, c: flip ? 1.05 : -1.05 }), f(z, 2, { w: 1.95, c: flip ? -1.05 : 1.05, bad: 1 })];
@@ -30,13 +39,14 @@ const Core = (() => {
     const pick = a => a[Math.floor(r() * a.length)], mix = a => a.map(v => [r(), v]).sort((p, q) => p[0] - q[0]).map(p => p[1]), boss = lv % 3 === 2;
     const row = (f, zs, ns) => { const out = [], kind = pick(['plain', 'slide', 'halves', 'guard']), N = mix(ns); zs.forEach((z, i) => { if (i) out.push(f(z, N[i])); else if (kind === 'slide') out.push(f(z, 4, slide(2.1, .95, .9 + r() * .5))); else if (kind === 'halves') out.push(...halves(z, 4, r() < .5, f)); else if (kind === 'guard') out.push(f(z + .7, 2, { bad: 1, ...slide(1.5, 1.25, 1 + r() * .4) }), f(z - 1.2, N[0])); else out.push(f(z, N[0])); }); return out; };
     const two = r() < .5, prizes = mix(['plane', 'fast', 'big']), crates = two ? [[prizes[0], -14.5, 45], [prizes[1], -20, 75]] : [[prizes[0], -16, 60]], top = two ? -26 : -23;
-    const d = { tip: boss ? 'Boss level.' : 'A new level every time you play.', gates: [...row(L, [-4.3, -7.8, -10.8], [2, 3, 4]), ...row(G, boss ? [top, top - 5, top - 10] : [top, top - 6, top - 12, top - 17], boss ? [2, 3, 4] : [2, 3, 4, 5])], crates, runners: r() < .5 ? 10 : 0, base: 30000, giants: boss ? [[-27, 450]] : [[-26, 400 + r() * 200], [-37, 800 + r() * 300], [-49, 1500 + r() * 300]] };
+    const d = { tip: boss ? 'Boss level.' : 'A new level every time you play.', gates: [...row(L, [-4.3, -7.8, -10.8], [2, 3, 4]), ...row(G, boss ? [top, top - 5, top - 10] : [top, top - 6, top - 12, top - 17], boss ? [2, 3, 4] : [2, 3, 4, 5])], crates, runners: r() < .5 ? 10 : 0, base: 42000, giants: boss ? [[-27, 450]] : [[-26, 400 + r() * 200], [-37, 800 + r() * 300], [-49, 1500 + r() * 300]] };
     if (boss) Object.assign(d, { red: .6, runners: 0, boss: { name: pick(['Big Boss', 'Ice Boss', 'Lava Boss']), hp: 3600, call: r() < .6 ? 9 : 0, fast: r() < .4, shield: r() < .6 ? 350 : 0, every: 13 } }); if (boss && !d.boss.call && !d.boss.shield) d.boss.call = 7;
     return d;
   };
-  const start = (lv = 0, seed = 7, tough) => {
-    const rnd = rng(seed), d = LEVELS[lv] || fresh(lv, rnd), K = tough ?? (LEVELS[lv] ? TOUGH[lv] : (d.boss ? .62 : .8) + Math.min(d.boss ? .05 : .15, (lv - 9) * .007)), hp = v => Math.round(v * K);
-    const s = { lv, d, K, t: 0, cx: -2.5, gx: -2.5, id: 0, blues: [], reds: [], giants: [], fire: 0, spawn: 0, nextGiant: 16, nextRun: d.runners || 1e9, ng: 0, over: 0, ev: [], strike: null, kills: 0, rnd, rate: 7, might: 1, march: 1.1 * (d.march || 1), boss: null,
+  const start = (lv = 0, seed = 7, tough, up = bare()) => {
+    const rate = 1 + UPS.rate.step * up.rate, might = 1 + UPS.power.step * up.power;
+    const rnd = rng(seed), d = LEVELS[lv] || fresh(lv, rnd), K = tough ?? (LEVELS[lv] ? TOUGH[lv] : ((d.boss ? .62 : .8) + Math.min(d.boss ? .05 : .15, (lv - 9) * .007)) * (rate * might) ** 1.1), hp = v => Math.round(v * K);
+    const s = { lv, d, K, t: 0, cx: -2.5, gx: -2.5, id: 0, blues: [], reds: [], giants: [], fire: 0, spawn: 0, nextGiant: 16, nextRun: d.runners || 1e9, ng: 0, over: 0, ev: [], strike: null, kills: 0, rnd, rate: 7 * rate, might, armor: up.armor, hurt: 0, near: -99, march: 1.1 * (d.march || 1), boss: null,
       gates: d.gates.map(g => ({ w: FULL, c: 0, amp: 0, sp: 0, ph: 0, ...g, x: g.side * LANE + (g.c || 0), hit: -9, count: 0 })), crates: d.crates.map(([prize, z, n]) => ({ prize, x: LANE, w: FULL, z, hp: n, max: n })), base: { z: BASEZ, hp: d.boss ? 1 : hp(d.base), max: d.boss ? 1 : hp(d.base) } };
     for (const [z, v] of d.giants) s.giants.push({ x: -2.5 + (rnd() - .5) * .3, z, hp: hp(v), max: hp(v), size: v, r: 1.2, sh: 0 });
     if (d.boss) { const b = d.boss; s.boss = { boss: b, x: 0, z: -50, hp: hp(b.hp), max: hp(b.hp), size: 1500, r: 2, sh: hp(b.shield || 0), shMax: hp(b.shield || 0), call: b.call || 1e9, back: b.every || 1e9 }; s.giants.push(s.boss); }
@@ -61,7 +71,7 @@ const Core = (() => {
       if (b.z <= BASEZ + 2.5) { if (!B) s.base.hp -= b.w; b.w = 0; s.ev.push({ k: 'base' }); continue; }
       if (b.x > 0 && !B) continue;
       for (const g of s.giants) if (g.hp > 0 && Math.abs(b.z - g.z) < g.r && Math.abs(b.x - g.x) < g.r) { if (g.sh > 0) { const d = Math.min(b.w, g.sh); g.sh -= d; b.w -= d; if (g.sh <= 0) s.ev.push({ k: 'shield', x: g.x, z: g.z }); } const d = Math.min(b.w, g.hp); g.hp -= d; b.w -= d; g.ouch = s.t; if (g.hp <= 0) s.ev.push({ k: 'giant', x: g.x, z: g.z, boss: g.boss }); if (b.w <= 0) break; }
-      if (b.x < 0) for (let k = Math.floor(b.z - .5); b.w > 0 && k <= Math.floor(b.z + .5); k++) for (const r of rows.get(k) || []) if (r.hp > 0 && Math.abs(r.x - b.x) < .5 && Math.abs(r.z - b.z) < .5) { r.hp = 0; s.kills++; s.ev.push({ k: 'hit', x: r.x, z: r.z, v: r.v }); if (--b.w <= 0) break; }
+      if (b.x < 0) for (let k = Math.floor(b.z - .5); b.w > 0 && k <= Math.floor(b.z + .5); k++) for (const r of rows.get(k) || []) if (r.hp > 0 && Math.abs(r.x - b.x) < .5 && Math.abs(r.z - b.z) < .5) { if (b.w < 1 && s.rnd() >= b.w) { b.w = 0; break; } r.hp = 0; s.kills++; s.ev.push({ k: 'hit', x: r.x, z: r.z, v: r.v }); if (--b.w <= 0) break; }
     }
     s.blues = s.blues.filter(b => b.w > 0).concat(born);
     if (s.strike) { const k = s.strike; k.z -= 28 * dt; for (const r of s.reds) if (r.z > k.z) { r.hp = 0; s.ev.push({ k: 'hit', x: r.x, z: r.z, v: r.v }); } for (const g of s.giants) if (g.z > k.z && g.struck !== k) { g.struck = k; if (g.sh > 0) { g.sh = 0; s.ev.push({ k: 'shield', x: g.x, z: g.z }); } g.hp -= g.boss ? g.max * .12 : 400 * s.K; g.ouch = s.t; if (g.hp <= 0) s.ev.push({ k: 'giant', x: g.x, z: g.z, boss: g.boss }); } if (k.z < -54) s.strike = null; }
@@ -77,9 +87,10 @@ const Core = (() => {
       for (const g of s.gates) if (!g.gone && g.z < B.z + 1.2) { g.gone = 1; s.ev.push({ k: 'smash', x: g.x, z: g.z }); } for (const c of s.crates) if (c.hp > 0 && c.z < B.z + 2) { c.hp = 0; s.ev.push({ k: 'smash', x: c.x, z: c.z }); }
     }
     s.front = Math.max(-99, ...s.reds.map(r => r.z), ...s.giants.map(g => g.z + (g.boss ? 1 : 0)));
-    if (B ? B.hp <= 0 : s.base.hp <= 0) { s.base.hp = 0; won(s); } else if (s.front > -1.6) s.over = -1;
+    if (B ? B.hp <= 0 : s.base.hp <= 0) { s.base.hp = 0; won(s); } else { s.near = Math.max(s.near, s.front); if (s.front > -1.6) {
+      if (s.armor > 0) { s.armor--; s.hurt++; s.ev.push({ k: 'hurt' }); for (const r of s.reds) if (r.z > -10) { r.hp = 0; s.ev.push({ k: 'hit', x: r.x, z: r.z, v: r.v }); } s.reds = s.reds.filter(r => r.hp > 0); for (const g of s.giants) if (g.z > -10) g.z -= 10; } else s.over = -1; } }
   };
-  return { start, step, W, GAP, FENCE, BASEZ, CAP, REDCAP, LEVELS, TOUGH, FULL, LANE };
+  return { start, step, UPS, bare, price, stars, reward, expected, W, GAP, FENCE, BASEZ, CAP, REDCAP, LEVELS, TOUGH, FULL, LANE };
 })();
 
 
@@ -87,8 +98,8 @@ const Core = (() => {
 {
 const $ = id => document.getElementById(id), T = THREE, calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const buzz = ms => { try { globalThis.HUB ? HUB.buzz(ms) : navigator.vibrate && navigator.vibrate(ms); } catch {} };
-const fresh = () => ({ best: 0 }); let me = fresh(); try { me = { ...me, ...JSON.parse(localStorage.crowdSave || '{}') }; } catch {} const keep = () => { try { localStorage.crowdSave = JSON.stringify(me); } catch {} };
-let level = me.best, s = Core.start(level), playing = false, W = 0, H = 0, shake = 0, recoil = 0, moved = false, lastPop = 0, lastBuzz = 0;
+const fresh = () => ({ best: 0, coins: 0, stars: [], up: Core.bare() }); let me = fresh(); try { const q = JSON.parse(localStorage.crowdSave || '{}'); me = { ...me, ...q, stars: q.stars || [], up: { ...me.up, ...q.up } }; } catch {} const keep = () => { try { localStorage.crowdSave = JSON.stringify(me); } catch {} };
+let level = me.best, s = Core.start(level, 7, undefined, me.up), playing = false, W = 0, H = 0, shake = 0, recoil = 0, moved = false, lastPop = 0, lastBuzz = 0;
 const R = new T.WebGLRenderer({ canvas: $('cv'), antialias: true, powerPreference: 'high-performance' }), scene = new T.Scene(), cam = new T.PerspectiveCamera(56, 1, 1, 420);
 R.outputEncoding = T.sRGBEncoding;
 const col = c => new T.Color(c).convertSRGBToLinear(), rand = (seed => () => (seed = (seed * 16807) % 2147483647) / 2147483647)(77), rnd = (a, b) => a + rand() * (b - a);
@@ -173,7 +184,7 @@ const v = new T.Vector3(), at = (el, x, y, z) => { v.set(x, y, z).project(cam); 
 const pop = (text, x, z) => { const el = document.createElement('div'); el.className = 'pop'; el.textContent = text; at(el, x, 3, z); $('pops').appendChild(el); const a = el.animate([{ opacity: 0, translate: '0 8px' }, { opacity: 1, translate: '0 0', offset: .15 }, { opacity: 1, offset: .6 }, { opacity: 0, translate: '0 -40px' }], { duration: 900, easing: 'ease-out' }); a.onfinish = () => el.remove(); };
 const size = () => { const g = $('game'); W = g.clientWidth; H = g.clientHeight; R.setPixelRatio(Math.min(devicePixelRatio, 2)); R.setSize(W, H, false); cam.aspect = W / H; cam.fov = Math.max(56, 2 * Math.atan(.245 / cam.aspect) * 57.3); cam.updateProjectionMatrix(); };
 addEventListener('resize', size); size();
-let camX = s.gx, lean = 0, hitAt = -9, turbo = 1; const ease = (k, dt) => 1 - Math.exp(-k * dt);
+let hearts = -1, camX = s.gx, lean = 0, hitAt = -9, turbo = 1; const ease = (k, dt) => 1 - Math.exp(-k * dt);
 const draw = (dt, now) => {
   // Camera: drifts a little after the cannon, never snaps.
   camX += (s.gx - camX) * ease(3.2, dt); shake = Math.max(0, shake - dt * 2.2); const j = calm ? 0 : shake * shake * .16; cam.position.set(camX * .22 + Math.sin(now * 31) * j, 15 + Math.sin(now * 37) * j, 17); cam.lookAt(camX * .14, 0, -24);
@@ -192,28 +203,34 @@ const draw = (dt, now) => {
   for (; t < tags.length; t++) tags[t].hidden = true;
   plane.visible = holder >= 0 || !!s.strike; if (s.strike) { plane.scale.setScalar(1.5); plane.position.set(-2.6, 4, s.strike.z); plane.rotation.set(0, 0, Math.sin(now * 5) * .18); } else if (holder >= 0) { plane.scale.setScalar(1); plane.position.set(s.crates[holder].x, 3.05 + Math.sin(now * 2) * .1, s.crates[holder].z); plane.rotation.set(.1, now * .7, 0); }
   const glow = Math.max(0, 1 - (s.t - hitAt) * 5) * .16; tower.material.emissive.setRGB(glow, glow * .6, glow * .4); tower.position.y += ((s.over > 0 && !s.boss ? -11 : 0) - tower.position.y) * ease(s.over > 0 && !s.boss ? 1.6 : 20, dt); const goal = s.boss || s.base, left = Math.max(0, goal.hp); $('bar').firstChild.style.transform = `scaleX(${left / goal.max})`; $('hp').textContent = (s.boss ? s.boss.boss.name + ' ' : '') + Math.ceil(left).toLocaleString();
+  if (hearts !== s.armor) { hearts = s.armor; $('hearts').innerHTML = `<svg viewBox="0 0 24 24">${ICON.armor}</svg>`.repeat(hearts); }
   R.render(scene, cam);
 };
-const card = (title, text, go) => { $('h').textContent = title; $('p').textContent = text; $('go').textContent = go; $('pick').hidden = !me.best; $('at').textContent = 'Level ' + (level + 1); $('prev').disabled = !level; $('next').disabled = level >= me.best; $('card').hidden = false; };
-const load = (n, seed = 7) => { level = n; s = Core.start(n, seed); for (const o of giants.values()) scene.remove(o); giants.clear(); parts.length = 0; hitAt = -9; tower.position.y = 0; goTo(Math.floor(n / 3) % 3); setStage(); $('lv').textContent = 'Level ' + (n + 1); };
+const ICON = { rate: '<path d="M13 2L4 14h6l-1 8 9-12h-6z"/>', power: '<path d="M12 3l3 6 6 1-4.500 4.500 1 6.500-5.500-3-5.500 3 1-6.500L3 10l6-1z"/>', armor: '<path d="M12 2l8 3v6c0 5-3.500 9-8 11-4.500-2-8-6-8-11V5z"/>', bonus: '<circle cx="12" cy="12" r="9"/>' };
+const STAR = on => `<svg viewBox="0 0 24 24" class="${on ? 'on' : ''}"><path d="M12 2l3 6.500 7 .8-5.200 4.800 1.400 7L12 17.500 5.800 21l1.400-7L2 9.300l7-.8z"/></svg>`;
+const drawShop = () => { const show = me.best > 0 || me.coins > 0; $('purse').hidden = $('shop').hidden = !show; $('card').classList.toggle('small', show); $('cash').textContent = me.coins.toLocaleString();
+  $('shop').innerHTML = Object.entries(Core.UPS).map(([k, u]) => { const n = me.up[k], full = n >= u.max, cost = Core.price(k, n); return `<button id="u-${k}" data-k="${k}" class="${!full && me.coins >= cost ? 'can' : ''}" ${full || me.coins < cost ? 'aria-disabled="true"' : ''}><svg viewBox="0 0 24 24">${ICON[k]}</svg><b>${u.name}</b><small>${u.what} · ${n} of ${u.max}</small><span>${full ? 'Full' : '<i class="coin"></i>' + cost}</span></button>`; }).join(''); };
+const buy = e => { const b = e.target.closest('button'); if (!b) return; const k = b.dataset.k, n = me.up[k], cost = Core.price(k, n); if (n >= Core.UPS[k].max || me.coins < cost) return; me.coins -= cost; me.up[k]++; keep(); buzz(30); if (!playing) { const text = [$('h').textContent, $('p').textContent, $('go').textContent, $('stars').innerHTML]; load(level); card(...text); } };
+const card = (title, text, go, stars = '') => { $('stars').innerHTML = stars; $('stars').hidden = !stars; drawShop(); $('h').textContent = title; $('p').textContent = text; $('go').textContent = go; $('pick').hidden = !me.best; $('at').textContent = 'Level ' + (level + 1); $('prev').disabled = !level; $('next').disabled = level >= me.best; $('card').hidden = false; };
+const load = (n, seed = 7) => { level = n; s = Core.start(n, seed, undefined, me.up); for (const o of giants.values()) scene.remove(o); giants.clear(); parts.length = 0; hitAt = -9; tower.position.y = 0; goTo(Math.floor(n / 3) % 3); setStage(); $('lv').textContent = 'Level ' + (n + 1); };
 const intro = n => { load(n); card(n ? (s.boss ? s.boss.boss.name : 'Level ' + (n + 1)) : 'Crowd Cannon', n ? s.d.tip : 'Drag to aim. Your guys are the bullets. Send them through the gates to grow the crowd, and knock down the red tower.', 'Play'); };
-const end = () => { playing = false; const won = s.over > 0, was = level, sec = `${Math.floor(s.t / 60)}:${String(Math.floor(s.t % 60)).padStart(2, '0')}`; buzz(won ? [30, 60, 30] : 60); if (won && level === me.best) { me.best++; keep(); }
-  if (won) { nextUp = level + 1; card(s.boss ? 'Boss down!' : 'Tower down!', `Level ${was + 1} done in ${sec}. You cleared ${s.kills.toLocaleString()} red guys.`, 'Next level'); } else { nextUp = level; card('They got through', s.d.tip, 'Try again'); } };
+const end = () => { playing = false; const won = s.over > 0, was = level, sec = `${Math.floor(s.t / 60)}:${String(Math.floor(s.t % 60)).padStart(2, '0')}`; buzz(won ? [30, 60, 30] : 60); const got = Core.reward(s, me.up), n = won ? Core.stars(s) : 0; me.coins += got; if (won) me.stars[level] = Math.max(me.stars[level] || 0, n); if (won && level === me.best) me.best++; keep();
+  if (won) { nextUp = level + 1; card(s.boss ? 'Boss down!' : 'Tower down!', `You earned ${got} coins. ${n < 3 ? 'Keep them further back for 3 stars.' : 'They never got close.'}`, 'Next level', [1, 2, 3].map(i => STAR(i <= n)).join('')); } else { nextUp = level; card('They got through', got ? `You earned ${got} coins. Buy an upgrade and try again.` : s.d.tip, 'Try again'); } };
 let last = 0; const loop = ms => { const now = ms / 1000, dt = Math.min(.05, now - last || .016); last = now;
   if (playing) for (let i = 0; i < turbo && playing; i++) { Core.step(s, dt); let puffs = 0; for (const e of s.ev) {
-    if (e.k === 'fire') recoil = 1; else if (e.k === 'hit') { if (puffs++ < 10) puff(e.x, .6, e.z, e.v > 1.5 ? '#ffa63a' : '#ff5a4d', 2, 2.4, .13); } else if (e.k === 'lost') { if (puffs++ < 10) puff(e.x, .6, e.z, '#4aaeff', 2, 2.4, .13); } else if (e.k === 'shield') { shake = .7; buzz(30); pop('Shield down!', e.x, e.z); puff(e.x, 3, e.z, '#c9f1ff', 40, 9, .3); } else if (e.k === 'smash') { shake = .6; puff(e.x, 1, e.z, '#b77cf0', 22, 7, .25); } else if (e.k === 'runners') tip('Runners!'); else if (e.k === 'gate') { if (now - lastBuzz > .12) { lastBuzz = now; buzz(8); } }
+    if (e.k === 'fire') recoil = 1; else if (e.k === 'hit') { if (puffs++ < 10) puff(e.x, .6, e.z, e.v > 1.5 ? '#ffa63a' : '#ff5a4d', 2, 2.4, .13); } else if (e.k === 'lost') { if (puffs++ < 10) puff(e.x, .6, e.z, '#4aaeff', 2, 2.4, .13); } else if (e.k === 'shield') { shake = .7; buzz(30); pop('Shield down!', e.x, e.z); puff(e.x, 3, e.z, '#c9f1ff', 40, 9, .3); } else if (e.k === 'smash') { shake = .6; puff(e.x, 1, e.z, '#b77cf0', 22, 7, .25); } else if (e.k === 'runners') tip('Runners!'); else if (e.k === 'hurt') { shake = 1.2; buzz(60); tip('Armor saved you!'); puff(s.gx, 1, -1, '#ffd02e', 40, 9, .35); } else if (e.k === 'gate') { if (now - lastBuzz > .12) { lastBuzz = now; buzz(8); } }
     else if (e.k === 'giant') { shake = 1; buzz(30); pop(e.boss ? 'Boss down!' : 'Giant down!', e.x, e.z); puff(e.x, 2, e.z, '#ffd02e', e.boss ? 120 : 26, e.boss ? 13 : 7, e.boss ? .5 : .32); } else if (e.k === 'crate') { shake = 1; buzz(40); pop({ plane: 'Air strike!', fast: 'Faster fire!', big: 'Big guys!' }[e.c.prize], e.c.x, e.c.z); puff(e.c.x, 1.2, e.c.z, '#3f6bd6', 34, 8, .4); } else if (e.k === 'base') { hitAt = s.t; if (Math.random() < .12) puff(.5 + Math.random() * 4, 1, Core.BASEZ + 1.4, '#ffb199', 1, 3, .2); } }
     if (s.over) end(); }
   draw(dt, now); requestAnimationFrame(loop); };
 const tip = text => { const el = $('tip'); el.textContent = text; el.style.opacity = 1; clearTimeout(tip.t); tip.t = setTimeout(() => el.style.opacity = 0, 2200); };
 let nextUp = level; const play = n => { load(n, Date.now() % 9999); playing = true; $('card').hidden = true; tip(n || moved ? s.d.tip : 'Drag left and right'); };
-$('go').onclick = () => play(nextUp); $('prev').onclick = () => intro(nextUp = level - 1); $('next').onclick = () => intro(nextUp = level + 1);
+$('shop').onclick = buy; $('go').onclick = () => play(nextUp); $('prev').onclick = () => intro(nextUp = level - 1); $('next').onclick = () => intro(nextUp = level + 1);
 document.fonts && document.fonts.load("40px 'Lilita One'").then(() => { for (const k in signs) delete signs[k]; setStage(); }); intro(level);
 // One finger: the cannon follows your drag.
 let px = null; const g = $('game'); g.addEventListener('pointerdown', e => { if (e.target.closest('button')) return; px = e.clientX; g.setPointerCapture(e.pointerId); });
 g.addEventListener('pointermove', e => { if (px === null || !playing) return; s.cx = Math.max(-Core.W, Math.min(Core.W, s.cx + (e.clientX - px) / W * 13)); px = e.clientX; moved = true; });
 g.addEventListener('pointerup', () => px = null); g.addEventListener('pointercancel', () => px = null);
 addEventListener('keydown', e => { if (!playing) return; if (e.key === 'ArrowLeft') s.cx = Math.max(-Core.W, s.cx - .7); if (e.key === 'ArrowRight') s.cx = Math.min(Core.W, s.cx + .7); });
-globalThis.__c = { get s() { return s; }, get playing() { return playing; }, set turbo(n) { turbo = n; }, get cam() { return camX; }, get level() { return level; }, play, load };
+globalThis.__c = { get s() { return s; }, get playing() { return playing; }, set turbo(n) { turbo = n; }, get cam() { return camX; }, get level() { return level; }, get me() { return me; }, play, load, intro };
 requestAnimationFrame(loop);
 }
