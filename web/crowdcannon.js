@@ -1,9 +1,9 @@
-// Crowd Cannon (Arcade, Colin 1/2/2027). Made by Personal/Games/CrowdCannon/build.mjs. Change it there, not here.
+// Tower Topplers (Arcade, Colin 1/2/2027). Made by Personal/Games/CrowdCannon/build.mjs. Change it there, not here.
 import THREE from "./three.js";
 import { goHome, haptic, tick } from "./bridge.js";
 globalThis.HUB = { buzz: (ms) => Array.isArray(ms) ? haptic("success") : ms >= 50 ? haptic("warn") : ms >= 25 ? haptic("thud") : tick() };
 document.getElementById("backBtn").onclick = goHome;
-// Crowd Cannon: the rules and levels, with no drawing. page.html draws it, bot.mjs plays it to test the numbers.
+// Tower Topplers: the rules and levels, with no drawing. page.html draws it, bot.mjs plays it to test the numbers.
 const Core = (() => {
   const W = 4.6, GAP = .5, FENCE = -13, SPEED = 9, GLIDE = 5, CAP = 600, REDCAP = 900, BASEZ = -58, LANE = 2.55, FULL = 4.1;
   // How tough each of the nine levels is. Written by tune.mjs, never by hand.
@@ -259,7 +259,7 @@ const drawShop = () => { const show = me.best > 0 || me.coins > 0; $('purse').hi
 const buy = e => { const b = e.target.closest('button'); if (!b) return; const k = b.dataset.k, n = me.up[k], cost = Core.price(k, n); if (n >= Core.UPS[k].max || me.coins < cost) return play_('no'); me.coins -= cost; me.up[k]++; keep(); buzz(30); play_('buy'); if (!playing) { const text = [$('h').textContent, $('p').textContent, $('go').textContent, $('stars').innerHTML]; load(level); card(...text); } };
 const card = (title, text, go, stars = '') => { $('stars').innerHTML = stars; $('stars').hidden = !stars; drawShop(); $('h').textContent = title; $('p').textContent = text; $('go').textContent = go; $('pick').hidden = !me.best; $('at').textContent = 'Level ' + (level + 1); $('prev').disabled = !level; $('next').disabled = level >= me.best; $('card').hidden = false; };
 const load = (n, seed = 7) => { level = n; s = Core.start(n, seed, undefined, me.up); for (const o of giants.values()) scene.remove(o); giants.clear(); parts.length = 0; hitAt = -9; tower.position.y = 0; goTo(Math.floor(n / 3) % 3); setStage(); $('lv').textContent = 'Level ' + (n + 1); };
-const intro = n => { load(n); card(n ? (s.boss ? s.boss.boss.name : 'Level ' + (n + 1)) : 'Crowd Cannon', n ? s.d.tip : 'Drag to aim. Your guys are the bullets. Send them through the gates to grow the crowd, and knock down the red tower.', 'Play'); };
+const intro = n => { load(n); card(n ? (s.boss ? s.boss.boss.name : 'Level ' + (n + 1)) : 'Tower Topplers', n ? s.d.tip : 'Drag to aim. Your guys are the bullets. Send them through the gates to grow the crowd, and knock down the red tower.', 'Play'); };
 const end = () => { playing = false; const won = s.over > 0, was = level, sec = `${Math.floor(s.t / 60)}:${String(Math.floor(s.t % 60)).padStart(2, '0')}`; buzz(won ? [30, 60, 30] : 60); play_(won ? 'won' : 'lost'); const got = Core.reward(s, me.up), n = won ? Core.stars(s) : 0; me.coins += got; if (won) me.stars[level] = Math.max(me.stars[level] || 0, n); if (won && level === me.best) me.best++; keep();
   if (won) { nextUp = level + 1; card(s.boss ? 'Boss down!' : 'Tower down!', `You earned ${got} coins. ${n < 3 ? 'Keep them further back for 3 stars.' : 'They never got close.'}`, 'Next level', [1, 2, 3].map(i => STAR(i <= n)).join('')); } else { nextUp = level; card('They got through', got ? `You earned ${got} coins. Buy an upgrade and try again.` : s.d.tip, 'Try again'); } };
 let last = 0; const loop = ms => { const now = ms / 1000, dt = Math.min(.05, now - last || .016); last = now;

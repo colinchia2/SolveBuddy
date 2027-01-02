@@ -63,7 +63,7 @@ export const LOOK = {
   shikaku: { bg: "#DDF1E4", ink: "#2E7D4F", path: "M4 4h16v16H4z M4 11h9 M13 4v16 M13 15h7", size: "8–12" },
   // Snake Burrows and Snake Drop (Colin 12/27): a snake winding into its hole; a snake dropping onto a ledge.
   burrows: { bg: "#F6E3D0", ink: "#A0561F", path: "M3 18h8a3.5 3.5 0 0 0 0-7H8a3.5 3.5 0 0 1 0-7h5 M18 7.5a3 3 0 1 0 0-6 3 3 0 0 0 0 6z", size: "Levels" },
-  // Crowd Cannon (Arcade, Colin 1/2/2027): a cannon on its wheel, firing.
+  // Tower Topplers (Arcade, Colin 1/2/2027): a cannon on its wheel, firing.
   crowdcannon: { bg: "#DCEBFB", ink: "#1F66C1", path: "M5 15.500L14 6l4 4-9 9 M8.500 21a4 4 0 1 0 0-8 4 4 0 0 0 0 8z M19 5.500l1.500-1.500 M16.500 4V2.500 M20.500 8H22", size: "Early" },
   // Zombie Gates (Arcade, Colin 12/28): a skull.
   lemonade: { bg: "#FBEFB8", ink: "#8A6A00", path: "M5.500 8h13l-1.600 12.500H7.100z M6.200 12.500h11.600 M12 8l2.200-5H17", size: "Early" },

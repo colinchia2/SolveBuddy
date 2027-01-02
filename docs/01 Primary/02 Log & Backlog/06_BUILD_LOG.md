@@ -10,6 +10,9 @@ Newest first.
 - Trap: imported puzzles open with `?import=<id>`, not `?pack=import&p=`.
 - Check: `checks/library_stats_page.mjs` (needs `node web/server.ts` running).
 
+## 2027-01-02 — Crowd Cannon is now "Tower Topplers"
+- Colin picked the name. Only what he sees changed; files, folder (`CrowdCannon`) and saves keep the old name.
+
 ## 2027-01-02 — Crowd Cannon sound and saves (step 5)
 - Sound effects and music made in code, a sound button, three saved games, erase behind "Keep my progress" and a 3-second hold. Earlier progress became game 1. Vibrations were already there.
 - Claude can't hear it: how it sounds is Colin's call.
