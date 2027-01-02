@@ -3,7 +3,7 @@
 Read this first in any new session ("pick up SolveBuddy"). Short on purpose.
 
 ## Right now (11/1: backlog triaged by Colin)
-- **1/2/2027: Crowd Cannon, a new Arcade game. In progress:** steps 1 to 4 of 5 (on his phone, levels, upgrades, fairness) built, waiting on Colin's play. Plan: backlog "Next up" 0. Source: `~/Code/Personal/Games/CrowdCannon` (README first); never hand-edit `web/crowdcannon.*`.
+- **1/2/2027: Crowd Cannon, a new Arcade game. In progress:** all 5 steps built, waiting on Colin's play. Plan: backlog "Next up" 0. Source: `~/Code/Personal/Games/CrowdCannon` (README first); never hand-edit `web/crowdcannon.*`.
 - **12/30: new Library top and livelier Stats (Colin liked the mock-up), live; Colin 12/30: "looks good".** Live headline, one Resume card, Stats draws itself, calmer Stats cards, Reduce Motion followed everywhere. Check: `checks/library_stats_page.mjs`. Build log 12/30.
 - **12/28: Colin's four new games.** Snake Burrows and Snake Drop: live, played on his phone, his fixes shipped (names still
   placeholders). Zombie Gates and **Lemonade** ("a billion lemons"): live in the Library's new **Arcade** section.

@@ -94,11 +94,57 @@ const Core = (() => {
 })();
 
 
+// Every sound is made here from tones and noise: no files to load. Bright and bouncy, to match the game.
+const Sfx = { make(ctx) {
+  const out = ctx.createGain(), squash = ctx.createDynamicsCompressor(), tune = ctx.createGain(); squash.threshold.value = -16; squash.ratio.value = 8; squash.attack.value = .003; squash.release.value = .16; out.gain.value = .8; tune.gain.value = .3; tune.connect(squash); squash.connect(out); out.connect(ctx.destination);
+  const noise = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate), d = noise.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+  const env = (v, t, dur, to, soft = .004) => { const g = ctx.createGain(); g.gain.setValueAtTime(.0001, t); g.gain.linearRampToValueAtTime(v, t + soft); g.gain.exponentialRampToValueAtTime(.0001, t + dur); g.connect(to); return g; };
+  const tone = (type, a, b, dur, v, wait = 0, to = squash, soft) => { const t = ctx.currentTime + wait, o = ctx.createOscillator(); o.type = type; o.frequency.setValueAtTime(a, t); o.frequency.exponentialRampToValueAtTime(b, t + dur); o.connect(env(v, t, dur, to, soft)); o.start(t); o.stop(t + dur + .02); };
+  const hiss = (kind, a, b, q, dur, v, wait = 0, to = squash) => { const t = ctx.currentTime + wait, s = ctx.createBufferSource(), f = ctx.createBiquadFilter(); s.buffer = noise; f.type = kind; f.Q.value = q; f.frequency.setValueAtTime(a, t); f.frequency.exponentialRampToValueAtTime(b, t + dur); s.connect(f); f.connect(env(v, t, dur, to)); s.start(t, Math.random() * .5); s.stop(t + dur + .02); };
+  const any = k => 1 + (Math.random() - .5) * k, run = (notes, step, dur, v, type = 'triangle') => notes.forEach((f, i) => tone(type, f, f, dur, v, i * step));
+  const S = {
+    fire: () => tone('sine', 420 * any(.15), 150, .07, .16),
+    gate: () => tone('triangle', 880 * any(.08), 1320, .08, .3),
+    bad: () => tone('sawtooth', 220, 110, .14, .25),
+    hit: () => hiss('bandpass', 900 * any(.5), 250, .8, .08, 1),
+    thump: () => { tone('sine', 190 * any(.2), 70, .09, .3); hiss('lowpass', 1200, 300, .8, .06, .2); },
+    base: () => tone('sine', 130 * any(.2), 55, .11, .35),
+    crate: () => { hiss('lowpass', 2400, 200, .8, .3, .6); run([523, 659, 784, 1047], .07, .22, .3); },
+    giant: () => { tone('sine', 140, 40, .45, .8); hiss('lowpass', 2000, 120, .8, .4, .6); run([392, 587], .1, .2, .25); },
+    boss: () => { [0, .18, .36].forEach(w => { tone('sine', 130, 30, .6, .8, w); hiss('lowpass', 2600, 100, .7, .55, .6, w); }); },
+    shield: () => { hiss('highpass', 2000, 5000, .7, .4, .5); run([1568, 1175, 880], .05, .18, .22); },
+    smash: () => { hiss('lowpass', 1800, 200, .8, .25, .6); tone('triangle', 120, 50, .18, .4); },
+    runners: () => [0, .18].forEach(w => { tone('square', 740, 740, .1, .12, w); tone('square', 555, 555, .1, .12, w + .08); }),
+    call: () => { tone('sawtooth', 110, 75, .5, .2); tone('sawtooth', 116, 72, .5, .2); },
+    hurt: () => { hiss('lowpass', 2600, 150, .7, .5, .8); run([330, 247, 165], .09, .25, .25, 'square'); },
+    buy: () => { tone('square', 988, 988, .07, .12); tone('square', 1319, 1319, .26, .12, .07); },
+    no: () => tone('square', 160, 120, .12, .26),
+    won: () => run([523, 659, 784, 1047, 784, 1047], .12, .4, .35),
+    lost: () => run([392, 349, 311, 233], .22, .5, .16, 'sawtooth'),
+  };
+  // Never stack the same sound more often than the ear can tell apart.
+  const gap = { fire: .11, gate: .07, bad: .09, hit: .06, thump: .08, base: .1, smash: .12 }, last = {};
+  // Music: a skipping tune over a two-note bass. A boss makes it quicker and adds a drum.
+  const LEAD = [523, 0, 659, 784, 0, 659, 587, 0, 523, 0, 587, 659, 0, 523, 440, 0, 523, 0, 659, 784, 0, 880, 784, 0, 659, 0, 587, 523, 0, 587, 523, 0], BASS = [131, 196, 131, 196, 110, 165, 110, 165, 175, 262, 175, 262, 196, 294, 196, 294]; let step = 0, next = 0;
+  const beat = (t, boss) => { const w = Math.max(0, t - ctx.currentTime), i = step++ % 32, n = LEAD[i]; if (n) tone('square', n, n, .14, .11, w, tune, .008); if (i % 2 === 0) { const b = BASS[i / 2]; tone('triangle', b, b, .22, .5, w, tune, .01); } if (i % 4 === 2) hiss('highpass', 5000, 5000, .7, .05, .18, w, tune); if (boss && i % 2 === 0) tone('sine', 130, 48, .14, .7, w, tune); };
+  return { names: Object.keys(S), play(n) { const t = ctx.currentTime; if (!S[n] || last[n] != null && t - last[n] < (gap[n] || .02)) return; last[n] = t; S[n](); },
+    music(boss) { const t = ctx.currentTime; if (next < t - .5) next = t + .05; while (next < t + .2) { beat(next, boss); next += boss ? .14 : .18; } },
+    mute(m) { out.gain.setTargetAtTime(m ? 0 : .8, ctx.currentTime, .03); } };
+} };
+
 
 {
 const $ = id => document.getElementById(id), T = THREE, calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const buzz = ms => { try { globalThis.HUB ? HUB.buzz(ms) : navigator.vibrate && navigator.vibrate(ms); } catch {} };
-const fresh = () => ({ best: 0, coins: 0, stars: [], up: Core.bare() }); let me = fresh(); try { const q = JSON.parse(localStorage.crowdSave || '{}'); me = { ...me, ...q, stars: q.stars || [], up: { ...me.up, ...q.up } }; } catch {} const keep = () => { try { localStorage.crowdSave = JSON.stringify(me); } catch {} };
+const fresh = () => ({ best: 0, coins: 0, stars: [], up: Core.bare() }); // Three saved games. Progress from before there were three (crowdSave) becomes game 1.
+const KEY = 'crowdSaves'; let saves = { cur: 0, slots: [null, null, null] }; try { const q = JSON.parse(localStorage[KEY] || 'null'); if (q && q.slots) saves = q; else { const old = JSON.parse(localStorage.crowdSave || 'null'); if (old) saves.slots[0] = old; } } catch {}
+const read = i => { const q = saves.slots[i] || {}; return { ...fresh(), ...q, stars: [...(q.stars || [])], up: { ...Core.bare(), ...q.up } }; }; let me = read(saves.cur);
+const store = () => { try { localStorage[KEY] = JSON.stringify(saves); } catch {} }, keep = () => { saves.slots[saves.cur] = me; store(); };
+// Sound starts with the first touch (phones insist), and stops when you leave.
+let ctx = null, sfx = null, quiet = false; try { quiet = localStorage.crowdQuiet === '1'; } catch {}
+const wake = () => { if (!ctx) { const A = window.AudioContext || window.webkitAudioContext; if (!A) return; ctx = new A(); sfx = Sfx.make(ctx); sfx.mute(quiet); } if (ctx.state !== 'running') ctx.resume().catch(() => {}); };
+for (const n of ['pointerdown', 'pointerup', 'keydown']) addEventListener(n, wake, true); document.addEventListener('visibilitychange', () => { if (ctx) document.hidden ? ctx.suspend() : ctx.resume().catch(() => {}); }); addEventListener('pagehide', () => { ctx?.suspend(); });
+const play_ = n => { if (sfx && !quiet && ctx.state === 'running') sfx.play(n); }, hear = e => play_(e.k === 'gate' && e.bad ? 'bad' : e.k === 'giant' && e.boss ? 'boss' : e.k === 'lost' ? 'bad' : e.k);
 let level = me.best, s = Core.start(level, 7, undefined, me.up), playing = false, W = 0, H = 0, shake = 0, recoil = 0, moved = false, lastPop = 0, lastBuzz = 0;
 const R = new T.WebGLRenderer({ canvas: $('cv'), antialias: true, powerPreference: 'high-performance' }), scene = new T.Scene(), cam = new T.PerspectiveCamera(56, 1, 1, 420);
 R.outputEncoding = T.sRGBEncoding;
@@ -210,20 +256,34 @@ const ICON = { rate: '<path d="M13 2L4 14h6l-1 8 9-12h-6z"/>', power: '<path d="
 const STAR = on => `<svg viewBox="0 0 24 24" class="${on ? 'on' : ''}"><path d="M12 2l3 6.500 7 .8-5.200 4.800 1.400 7L12 17.500 5.800 21l1.400-7L2 9.300l7-.8z"/></svg>`;
 const drawShop = () => { const show = me.best > 0 || me.coins > 0; $('purse').hidden = $('shop').hidden = !show; $('card').classList.toggle('small', show); $('cash').textContent = me.coins.toLocaleString();
   $('shop').innerHTML = Object.entries(Core.UPS).map(([k, u]) => { const n = me.up[k], full = n >= u.max, cost = Core.price(k, n); return `<button id="u-${k}" data-k="${k}" class="${!full && me.coins >= cost ? 'can' : ''}" ${full || me.coins < cost ? 'aria-disabled="true"' : ''}><svg viewBox="0 0 24 24">${ICON[k]}</svg><b>${u.name}</b><small>${u.what} · ${n} of ${u.max}</small><span>${full ? 'Full' : '<i class="coin"></i>' + cost}</span></button>`; }).join(''); };
-const buy = e => { const b = e.target.closest('button'); if (!b) return; const k = b.dataset.k, n = me.up[k], cost = Core.price(k, n); if (n >= Core.UPS[k].max || me.coins < cost) return; me.coins -= cost; me.up[k]++; keep(); buzz(30); if (!playing) { const text = [$('h').textContent, $('p').textContent, $('go').textContent, $('stars').innerHTML]; load(level); card(...text); } };
+const buy = e => { const b = e.target.closest('button'); if (!b) return; const k = b.dataset.k, n = me.up[k], cost = Core.price(k, n); if (n >= Core.UPS[k].max || me.coins < cost) return play_('no'); me.coins -= cost; me.up[k]++; keep(); buzz(30); play_('buy'); if (!playing) { const text = [$('h').textContent, $('p').textContent, $('go').textContent, $('stars').innerHTML]; load(level); card(...text); } };
 const card = (title, text, go, stars = '') => { $('stars').innerHTML = stars; $('stars').hidden = !stars; drawShop(); $('h').textContent = title; $('p').textContent = text; $('go').textContent = go; $('pick').hidden = !me.best; $('at').textContent = 'Level ' + (level + 1); $('prev').disabled = !level; $('next').disabled = level >= me.best; $('card').hidden = false; };
 const load = (n, seed = 7) => { level = n; s = Core.start(n, seed, undefined, me.up); for (const o of giants.values()) scene.remove(o); giants.clear(); parts.length = 0; hitAt = -9; tower.position.y = 0; goTo(Math.floor(n / 3) % 3); setStage(); $('lv').textContent = 'Level ' + (n + 1); };
 const intro = n => { load(n); card(n ? (s.boss ? s.boss.boss.name : 'Level ' + (n + 1)) : 'Crowd Cannon', n ? s.d.tip : 'Drag to aim. Your guys are the bullets. Send them through the gates to grow the crowd, and knock down the red tower.', 'Play'); };
-const end = () => { playing = false; const won = s.over > 0, was = level, sec = `${Math.floor(s.t / 60)}:${String(Math.floor(s.t % 60)).padStart(2, '0')}`; buzz(won ? [30, 60, 30] : 60); const got = Core.reward(s, me.up), n = won ? Core.stars(s) : 0; me.coins += got; if (won) me.stars[level] = Math.max(me.stars[level] || 0, n); if (won && level === me.best) me.best++; keep();
+const end = () => { playing = false; const won = s.over > 0, was = level, sec = `${Math.floor(s.t / 60)}:${String(Math.floor(s.t % 60)).padStart(2, '0')}`; buzz(won ? [30, 60, 30] : 60); play_(won ? 'won' : 'lost'); const got = Core.reward(s, me.up), n = won ? Core.stars(s) : 0; me.coins += got; if (won) me.stars[level] = Math.max(me.stars[level] || 0, n); if (won && level === me.best) me.best++; keep();
   if (won) { nextUp = level + 1; card(s.boss ? 'Boss down!' : 'Tower down!', `You earned ${got} coins. ${n < 3 ? 'Keep them further back for 3 stars.' : 'They never got close.'}`, 'Next level', [1, 2, 3].map(i => STAR(i <= n)).join('')); } else { nextUp = level; card('They got through', got ? `You earned ${got} coins. Buy an upgrade and try again.` : s.d.tip, 'Try again'); } };
 let last = 0; const loop = ms => { const now = ms / 1000, dt = Math.min(.05, now - last || .016); last = now;
-  if (playing) for (let i = 0; i < turbo && playing; i++) { Core.step(s, dt); let puffs = 0; for (const e of s.ev) {
+  if (playing) for (let i = 0; i < turbo && playing; i++) { Core.step(s, dt); let puffs = 0; for (const e of s.ev) { hear(e);
     if (e.k === 'fire') recoil = 1; else if (e.k === 'hit') { if (puffs++ < 10) puff(e.x, .6, e.z, e.v > 1.5 ? '#ffa63a' : '#ff5a4d', 2, 2.4, .13); } else if (e.k === 'lost') { if (puffs++ < 10) puff(e.x, .6, e.z, '#4aaeff', 2, 2.4, .13); } else if (e.k === 'shield') { shake = .7; buzz(30); pop('Shield down!', e.x, e.z); puff(e.x, 3, e.z, '#c9f1ff', 40, 9, .3); } else if (e.k === 'smash') { shake = .6; puff(e.x, 1, e.z, '#b77cf0', 22, 7, .25); } else if (e.k === 'runners') tip('Runners!'); else if (e.k === 'hurt') { shake = 1.2; buzz(60); tip('Armor saved you!'); puff(s.gx, 1, -1, '#ffd02e', 40, 9, .35); } else if (e.k === 'gate') { if (now - lastBuzz > .12) { lastBuzz = now; buzz(8); } }
     else if (e.k === 'giant') { shake = 1; buzz(30); pop(e.boss ? 'Boss down!' : 'Giant down!', e.x, e.z); puff(e.x, 2, e.z, '#ffd02e', e.boss ? 120 : 26, e.boss ? 13 : 7, e.boss ? .5 : .32); } else if (e.k === 'crate') { shake = 1; buzz(40); pop({ plane: 'Air strike!', fast: 'Faster fire!', big: 'Big guys!' }[e.c.prize], e.c.x, e.c.z); puff(e.c.x, 1.2, e.c.z, '#3f6bd6', 34, 8, .4); } else if (e.k === 'base') { hitAt = s.t; if (Math.random() < .12) puff(.5 + Math.random() * 4, 1, Core.BASEZ + 1.4, '#ffb199', 1, 3, .2); } }
     if (s.over) end(); }
+  if (playing && sfx && !quiet && ctx.state === 'running') sfx.music(!!s.boss);
   draw(dt, now); requestAnimationFrame(loop); };
 const tip = text => { const el = $('tip'); el.textContent = text; el.style.opacity = 1; clearTimeout(tip.t); tip.t = setTimeout(() => el.style.opacity = 0, 2200); };
 let nextUp = level; const play = n => { load(n, Date.now() % 9999); playing = true; $('card').hidden = true; tip(n || moved ? s.d.tip : 'Drag left and right'); };
+// Sound button, saved games, and erasing one (a safe screen of its own and a 3-second hold: Colin's rule).
+const horn = () => { $('mute').innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z"/>${quiet ? '<path d="M16 9.500l5 5M21 9.500l-5 5"/>' : '<path d="M15.500 9a4.200 4.200 0 0 1 0 6M18.300 6.500a8 8 0 0 1 0 11"/>'}</svg>`; $('mute').setAttribute('aria-pressed', String(!quiet)); }; horn();
+$('mute').onclick = () => { quiet = !quiet; try { localStorage.crowdQuiet = quiet ? '1' : '0'; } catch {} sfx?.mute(quiet); horn(); };
+const about = q => q && (q.best || q.coins) ? `Level ${q.best + 1} · ${(q.coins || 0).toLocaleString()} coins · ${(q.stars || []).reduce((a, b) => a + (b || 0), 0)} stars` : 'Empty: start a new game';
+const drawSlots = () => { $('slots').innerHTML = saves.slots.map((q, i) => `<div class="slot"><button data-s="${i}" aria-current="${i === saves.cur}"><b>Game ${i + 1}</b><small>${about(q)}</small></button>${q && (q.best || q.coins) ? `<button class="wipe" data-w="${i}" aria-label="Erase game ${i + 1}">Erase</button>` : ''}</div>`).join(''); };
+const show = id => { for (const k of ['card', 'saves', 'erase']) $(k).hidden = k !== id; };
+const open = i => { saves.cur = i; me = read(i); store(); intro(nextUp = me.best); show('card'); };
+let doomed = 0, holding = 0; const unhold = () => { clearTimeout(holding); $('burn').classList.remove('on'); };
+$('games').onclick = () => { drawSlots(); show('saves'); }; $('done').onclick = () => show('card');
+$('slots').onclick = e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.w) { doomed = +b.dataset.w; $('etitle').textContent = `Erase game ${doomed + 1}?`; $('lose').textContent = `You would lose: ${about(saves.slots[doomed])}, and its upgrades. This can't be undone.`; return show('erase'); } const i = +b.dataset.s; if (i === saves.cur) return show('card'); open(i); };
+$('safe').onclick = () => { unhold(); show('saves'); };
+$('burn').addEventListener('pointerdown', () => { unhold(); $('burn').classList.add('on'); holding = setTimeout(() => { unhold(); buzz(40); saves.slots[doomed] = null; store(); if (doomed === saves.cur) open(doomed); drawSlots(); show('saves'); }, 3000); });
+for (const n of ['pointerup', 'pointercancel', 'pointerleave']) $('burn').addEventListener(n, unhold);
 $('shop').onclick = buy; $('go').onclick = () => play(nextUp); $('prev').onclick = () => intro(nextUp = level - 1); $('next').onclick = () => intro(nextUp = level + 1);
 document.fonts && document.fonts.load("40px 'Lilita One'").then(() => { for (const k in signs) delete signs[k]; setStage(); }); intro(level);
 // One finger: the cannon follows your drag.
@@ -231,6 +291,6 @@ let px = null; const g = $('game'); g.addEventListener('pointerdown', e => { if 
 g.addEventListener('pointermove', e => { if (px === null || !playing) return; s.cx = Math.max(-Core.W, Math.min(Core.W, s.cx + (e.clientX - px) / W * 13)); px = e.clientX; moved = true; });
 g.addEventListener('pointerup', () => px = null); g.addEventListener('pointercancel', () => px = null);
 addEventListener('keydown', e => { if (!playing) return; if (e.key === 'ArrowLeft') s.cx = Math.max(-Core.W, s.cx - .7); if (e.key === 'ArrowRight') s.cx = Math.min(Core.W, s.cx + .7); });
-globalThis.__c = { get s() { return s; }, get playing() { return playing; }, set turbo(n) { turbo = n; }, get cam() { return camX; }, get level() { return level; }, get me() { return me; }, play, load, intro };
+globalThis.__c = { get s() { return s; }, get playing() { return playing; }, set turbo(n) { turbo = n; }, get cam() { return camX; }, get level() { return level; }, get me() { return me; }, get saves() { return saves; }, get sound() { return ctx && ctx.state; }, get quiet() { return quiet; }, play, load, intro };
 requestAnimationFrame(loop);
 }

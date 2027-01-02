@@ -35,6 +35,12 @@ button{font:inherit;color:inherit;cursor:pointer;border:0}
 #shop{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 12px}#shop button{display:grid;grid-template-columns:24px 1fr;column-gap:8px;align-items:center;text-align:left;padding:8px;border-radius:14px;background:#e8ecf7;font-size:16px;line-height:1.15}
 #shop button>svg{width:24px;height:24px;grid-row:1/3;fill:var(--blue)}#shop b{font-weight:400}#shop small{font:600 11px/1.2 system-ui,sans-serif;color:#4c5670}#shop span{grid-column:1/3;display:flex;justify-content:center;align-items:center;gap:5px;margin-top:6px;padding:4px;border-radius:9px;background:#d5dbea;color:#6b7390}#shop .can span{background:var(--gold);color:var(--dark)}
 #card.small{padding:14px 16px}#card.small h1{font-size:34px}#card.small p{margin:6px 0 10px;font-size:15px}#card.small #pick{margin-bottom:8px}#card.small #pick button{height:40px}#card.small #go{min-height:52px}
+#mute{position:absolute;left:16px;top:calc(var(--safetop,0px) + 62px);width:44px;height:44px;border-radius:14px;background:var(--dark);padding:10px;z-index:2}#mute svg{width:24px;height:24px;display:block;fill:none;stroke:#fff;stroke-width:2.400;stroke-linecap:round;stroke-linejoin:round}
+#games{background:none;color:#4c5670;font:600 15px system-ui,sans-serif;min-height:36px;margin-top:8px;padding:0 12px}
+.sheet{position:absolute;inset:auto 16px 28px;background:#fff;color:var(--dark);border-radius:24px;padding:20px 16px;text-align:center;box-shadow:0 10px 0 rgba(0,0,0,.18);z-index:4}.sheet h2{margin:0 0 14px;font-size:32px;font-weight:400}.sheet p{margin:0 0 16px;font:600 16px/1.4 system-ui,sans-serif;color:#4c5670}
+.slot{display:flex;gap:8px;margin-bottom:8px}.slot button{min-height:62px;border-radius:14px;background:#e8ecf7}.slot button[data-s]{flex:1;text-align:left;padding:8px 14px}.slot button[aria-current=true]{box-shadow:inset 0 0 0 3px var(--purple)}.slot b{display:block;font-weight:400;font-size:20px}.slot small{font:600 13px system-ui,sans-serif;color:#4c5670}.slot .wipe{padding:0 12px;font:600 14px system-ui,sans-serif;color:#8a93ad}
+#done,#safe{width:100%;min-height:56px;border-radius:16px;background:var(--purple);color:#fff;font-size:22px;margin-top:4px}
+#burn{position:relative;overflow:hidden;width:100%;min-height:48px;margin-top:28px;border-radius:14px;background:#e8ecf7;color:#4c5670;font:600 15px system-ui,sans-serif;touch-action:none}#burn span{position:relative}#burn::before{content:'';position:absolute;inset:0;background:#ff8a80;transform:scaleX(0);transform-origin:left}#burn.on::before{transform:none;transition:transform 3s linear}
 button:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
 [hidden]{display:none!important}
 @keyframes up{from{transform:translateY(120px);opacity:0}}
@@ -42,14 +48,16 @@ button:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
 
 #backBtn{position:absolute;left:16px;top:calc(var(--safetop,0px) + 12px);width:44px;height:44px;border-radius:14px;background:var(--dark);color:#fff;display:grid;place-items:center;z-index:3}
 #backBtn svg{width:22px;height:22px}html.nativeback #backBtn{visibility:hidden}
-#top{left:72px;top:calc(var(--safetop,0px) + 16px)}#card{bottom:34px}</style>
+#top{left:72px;top:calc(var(--safetop,0px) + 16px)}#mute{top:calc(var(--safetop,0px) + 66px)}.sheet{bottom:34px}#card{bottom:34px}</style>
 </head>
 <body>
 <div id="game" class="phone"><button id="backBtn" aria-label="Back to library"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5 M11 6l-6 6 6 6"/></svg></button><canvas id="cv" aria-label="Crowd Cannon. Drag left and right to aim the cannon."></canvas>
   <div id="top"><b id="lv">Level 1</b><div id="bar"><i></i><span id="hp"></span></div></div>
-  <div id="hearts"></div>
+  <div id="hearts"></div><button id="mute" aria-label="Sound"></button>
   <div id="tags"></div><div id="pops"></div><div id="tip"></div>
-  <div id="card"><div id="purse" hidden><i class="coin"></i><span id="cash">0</span></div><div id="stars" hidden></div><h1 id="h">Crowd Cannon</h1><p id="p">Drag to aim. Your guys are the bullets. Send them through the gates to grow the crowd, and knock down the red tower.</p><div id="shop" hidden></div><div id="pick" hidden><button id="prev" aria-label="Level before"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><span id="at"></span><button id="next" aria-label="Level after"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div><button id="go">Play</button></div>
+  <div id="card"><div id="purse" hidden><i class="coin"></i><span id="cash">0</span></div><div id="stars" hidden></div><h1 id="h">Crowd Cannon</h1><p id="p">Drag to aim. Your guys are the bullets. Send them through the gates to grow the crowd, and knock down the red tower.</p><div id="shop" hidden></div><div id="pick" hidden><button id="prev" aria-label="Level before"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><span id="at"></span><button id="next" aria-label="Level after"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div><button id="go">Play</button><button id="games">Saved games</button></div>
+  <div id="saves" class="sheet" hidden><h2>Saved games</h2><div id="slots"></div><button id="done">Done</button></div>
+  <div id="erase" class="sheet" hidden><h2 id="etitle">Erase this game?</h2><p id="lose"></p><button id="safe">Keep my progress</button><button id="burn"><span>Hold for 3 seconds to erase</span></button></div>
 </div>
 <script type="module" src="crowdcannon.js"></script>
 </body>

@@ -1,5 +1,6 @@
 # SolveBuddy — project status
 
+**2027-01-02 (night):** Crowd Cannon has sound, music, three saved games and a safe erase. All five steps of the plan are built; waiting on Colin's play. Build log 1/2.
 **2027-01-02 (evening):** Crowd Cannon has coins, 1 to 3 stars and four upgrades, and levels were retuned around them. Step 3 of 5 (step 4, fair difficulty, done with it); waiting on Colin's play. Left: sound, saves, safe start over. Build log 1/2.
 **2027-01-02 (later):** Crowd Cannon has levels: nine hand-made in three places, a boss every third, then endless fresh ones. Step 2 of 5; waiting on Colin's play. Build log 1/2.
 **2027-01-02:** New Arcade game, Crowd Cannon (one level, early version). Colin approved a 5-step plan (backlog "Crowd Cannon"); step 1 = on his phone. Waiting on his play. Build log 1/2.

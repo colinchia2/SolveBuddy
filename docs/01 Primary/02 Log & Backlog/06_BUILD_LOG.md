@@ -10,6 +10,10 @@ Newest first.
 - Trap: imported puzzles open with `?import=<id>`, not `?pack=import&p=`.
 - Check: `checks/library_stats_page.mjs` (needs `node web/server.ts` running).
 
+## 2027-01-02 — Crowd Cannon sound and saves (step 5)
+- Sound effects and music made in code, a sound button, three saved games, erase behind "Keep my progress" and a 3-second hold. Earlier progress became game 1. Vibrations were already there.
+- Claude can't hear it: how it sounds is Colin's call.
+
 ## 2027-01-02 — Crowd Cannon coins, stars, upgrades (step 3)
 - Colin: "great, keep going". Coins each level (some even on a loss), 1 to 3 stars for keeping the reds far back, four upgrades: fire speed, strength, armor (survive a hit), coin bonus. Bought on the card between levels.
 - Levels retuned for what an ordinary player owns by then (step 4's work, done here). Later fresh levels grow with your upgrades so they stay a fight.
