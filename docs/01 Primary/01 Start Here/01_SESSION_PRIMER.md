@@ -3,10 +3,12 @@
 Read this first in any new session ("pick up SolveBuddy"). Short on purpose.
 
 ## Right now (11/1: backlog triaged by Colin)
+- **1/2/2027: Crowd Cannon, a new Arcade game (one level). In progress:** step 1 of 5 done, waiting on Colin's play. Plan: backlog "Next up" 0. Source: `~/Code/Personal/Games/CrowdCannon` (README first); never hand-edit `web/crowdcannon.*`.
 - **12/30: new Library top and livelier Stats (Colin liked the mock-up), live; Colin 12/30: "looks good".** Live headline, one Resume card, Stats draws itself, calmer Stats cards, Reduce Motion followed everywhere. Check: `checks/library_stats_page.mjs`. Build log 12/30.
 - **12/28: Colin's four new games.** Snake Burrows and Snake Drop: live, played on his phone, his fixes shipped (names still
-  placeholders). Zombie Gates: in the Library's new **Arcade** section, "good as of now", nothing open. **Lemonade**
-  ("a billion lemons"): in the Arcade since 12/28; version 2 (12/29) rebuilt it around his notes. Waiting on his play of v2.
+  placeholders). Zombie Gates and **Lemonade** ("a billion lemons"): live in the Library's new **Arcade** section.
+  **Save point 12/30: Colin is happy with where Lemonade is; nothing in progress.** He'll probably come back with more on
+  Lemonade or Zombies; wait for his notes. To pick up either one: its README (next line), then backlog "Arcade games".
 - **Arcade games live outside this repo:** `~/Code/Personal/Games/ZombieGates` and `.../Lemonade`, each with a README to read
   first. Never hand-edit `web/zombies.*`, `web/lemonade.*` or `web/three.js`; the game's `build.mjs` writes them.
 - **12/2–12/3 (contained build, all pushed; Colin happy, "this looks so good"):** his voice note is done: every game

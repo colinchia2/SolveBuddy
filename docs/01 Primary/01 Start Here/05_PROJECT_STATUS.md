@@ -1,5 +1,7 @@
 # SolveBuddy — project status
 
+**2027-01-02:** New Arcade game, Crowd Cannon (one level, early version). Colin approved a 5-step plan (backlog "Crowd Cannon"); step 1 = on his phone. Waiting on his play. Build log 1/2.
+**2026-12-30 (save point):** Lemonade's tile shop version is live; Colin: "happy with where this game is at this point". Nothing in progress on Lemonade or Zombie Gates; more ideas later. Build log 12/30.
 **2026-12-30:** Library has a live headline and a Resume card; Stats draws itself, with calmer cards; Reduce Motion followed everywhere (pages only, live, Colin: "looks good"). Build log 12/30.
 **2026-12-30:** Lemonade rebuilt around Colin's notes: tile shop, hire-or-train workers, 1 to 3 lines, stronger vibrations, a 30-minute game. Waiting on his play. Build log 12/30.
 **2026-12-29:** Lemonade shows circles on the floor for how close to stand. Checks run faster here; the GitHub part waits on a permission (branch `faster-publishing-ready`). Waiting on Colin's pick for a clearer shop. Build log 12/29.

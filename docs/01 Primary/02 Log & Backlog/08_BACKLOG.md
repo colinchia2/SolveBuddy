@@ -3,12 +3,17 @@
 Top item = what's next. Lists set by Colin's triage on 11/1 (priority High / Med / Low, blank = not set; size S / M / L).
 
 ## Next up
-1. **Lemonade: Colin's play of version 2** · High · S
-   - Tile shop, lines and 30-minute pace built 12/30 (build log). Open: how it feels on his phone.
-   - Also open: final names for Snake Burrows, Snake Drop and Zombie Gates (all placeholders).
+0. **Crowd Cannon: Colin's 5-step plan (said "do it" 1/2/2027)** · he plays and sends notes after each step
+   - Step 1, on his phone: built 1/2. Then wait for his notes.
+   - Step 2, levels: nine hand-made (each teaches one thing: moving gates, bad gates, two crates, faster reds; boss every third), then fresh ones each play; three places (canyon, snowy forest, one more).
+   - Step 3, coins, 1 to 3 stars, four upgrades: fire speed, stronger guys, tougher cannon, coin bonus.
+   - Step 4, fair difficulty: test players on every level, a good player wins in one or two tries.
+   - Step 5, sound, vibrations, three saves, a safe start over.
+1. **Final names for the five new games** · S
+   - Snake Burrows, Snake Drop, Zombie Gates, Lemonade and Crowd Cannon are all placeholders. Colin picks.
 2. **Clean up old hosting code** · Low · S
    - Still needed for now: Five Letters and Groups (11/6) ride in the starbattle page. Only after an app update adds
-     "fiveletters", "groups", "burrows" "snakedrop", "zombies" and "lemonade" to App.js GAMES can `bridge.js` HOSTED and the hosting in `scripts/build_site.ts` go.
+     "fiveletters", "groups", "burrows" "snakedrop", "zombies", "lemonade" and "crowdcannon" to App.js GAMES can `bridge.js` HOSTED and the hosting in `scripts/build_site.ts` go.
 3. **A daily puzzle for streaks (streaks already show)** · M
 4. ~~Stats tab still uses the older glass cards~~ · done 12/30
 5. **Make Shikaku puzzles by hand in Import** · M
@@ -19,6 +24,10 @@ Top item = what's next. Lists set by Colin's triage on 11/1 (priority High / Med
    - app.json `fallbackToCacheTimeout` 3000 makes launch wait up to 3 s for an update. Set it to 0. (Fonts part shipped 11/10.)
 
 ## Backlog
+0. **Arcade games: when Colin comes back to them** · no date (12/30: happy with both for now)
+   - Lemonade: he hasn't said yet if the vibrations are too much, too light or right. Ideas: egg farm and hotel as later places.
+   - Zombie Gates: nothing asked for. Ideas: more bosses. Either game could become its own app if it gets really good.
+   - Optional: faster publishing. Branch `faster-publishing-ready` needs the GitHub sign-in to have "workflow" permission.
 1. **FactPack: next cards** · High · M
    - Review card batches 2 and 3.
    - Re-run the Denver roads card.

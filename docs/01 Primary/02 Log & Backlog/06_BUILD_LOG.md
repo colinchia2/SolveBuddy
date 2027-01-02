@@ -10,6 +10,11 @@ Newest first.
 - Trap: imported puzzles open with `?import=<id>`, not `?pack=import&p=`.
 - Check: `checks/library_stats_page.mjs` (needs `node web/server.ts` running).
 
+## 2027-01-02 — Crowd Cannon in the Arcade (early version)
+- Colin sent phone-game ad screenshots and asked for a version of Zombies like them. You drag a cannon, your guys are the bullets, gates multiply them. Colin on the canyon look: "this looks so much better. get it on my phone".
+- Source and how-to: `Code/Personal/Games/CrowdCannon/README.md`. Its `node build.mjs` writes `web/crowdcannon.html` and `web/crowdcannon.js` (never edit those by hand). Rides in the starbattle page like the others.
+- One level, no saves, upgrades or sound yet. Check: `checks/crowdcannon_page.mjs` (server running, site built).
+
 ## 2026-12-30 — Lemonade: tile shop, simpler workers, lines, 30-minute plan
 - Colin picked idea B (big tiles) with one-word names. Each tile: name, a few plain words, now → next, one price.
 - Workers were confusing (stars vs "faster" vs "carry"). Now only two choices: hire, or train. A star = faster AND carries more.
@@ -17,6 +22,8 @@ Newest first.
 - Counters can have 2, then 3 lines, all served at once. The crowd and the orders grow by themselves as you squeeze more.
 - Vibrations: a tick when something changes hands, one step up when you walk into a circle (`tick`, `nudge` in bridge.js), firmer for money.
 - Pace: about 1% at 15 min, 10% at 20, 37% at 25, done at about 30. `tune.mjs` finds the prices, `pace.mjs` checks them.
+- Live the same day (172064a; GitHub took about 8 minutes). Save point: Colin is happy with it for now, and may come back to Lemonade or Zombies.
+- Trap: run `checks/pages_smoke.mjs` (about 10 minutes) by itself. With other heavy checks going it stopped at 180 of 190; alone, all 190 passed.
 
 ## 2026-12-29 — Lemonade: circles on the floor
 - Colin: make it clear how close you need to be. The floor now shows the exact reach of the pile, squeezers, counters and cooler:
