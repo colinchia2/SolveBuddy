@@ -10,6 +10,11 @@ Newest first.
 - Trap: imported puzzles open with `?import=<id>`, not `?pack=import&p=`.
 - Check: `checks/library_stats_page.mjs` (needs `node web/server.ts` running).
 
+## 2027-01-02 — Crowd Cannon levels (step 2)
+- Colin on his phone: "it looks good! lets keep going". Nine levels, each with one new thing: sliding gates, red gates that halve your crowd, orange runners, two crates, three bosses (calls for help, ice shield, both). Three places: canyon, snowy forest, volcano. Level 10 and up are made fresh every play.
+- Crate prizes: gold plane (air strike), lightning (fires faster), big guy (counts double). It remembers your level, and arrows go back to old ones. The Library tile shows the level.
+- Each level's toughness is set by test players (`node tune.mjs write`): a good player wins in one or two tries.
+
 ## 2027-01-02 — Crowd Cannon in the Arcade (early version)
 - Colin sent phone-game ad screenshots and asked for a version of Zombies like them. You drag a cannon, your guys are the bullets, gates multiply them. Colin on the canyon look: "this looks so much better. get it on my phone".
 - Source and how-to: `Code/Personal/Games/CrowdCannon/README.md`. Its `node build.mjs` writes `web/crowdcannon.html` and `web/crowdcannon.js` (never edit those by hand). Rides in the starbattle page like the others.

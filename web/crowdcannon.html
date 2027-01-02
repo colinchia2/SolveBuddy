@@ -18,7 +18,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 #top b{font-weight:400;background:var(--dark);border-radius:12px;padding:6px 12px}
 #bar{position:relative;flex:1;height:26px;border-radius:13px;background:var(--dark);overflow:hidden;text-align:center;font-size:17px;line-height:26px}
 #bar i{position:absolute;inset:0;background:linear-gradient(#ff6a55,#f0352f);transform-origin:left;transition:transform .25s}#bar span{position:relative}
-.tag{position:absolute;left:0;top:0;pointer-events:none;white-space:nowrap;will-change:transform;text-align:center;font-size:22px;-webkit-text-stroke:5px #2a1a2e;paint-order:stroke fill}
+.tag{position:absolute;left:0;top:0;pointer-events:none;white-space:nowrap;will-change:transform;text-align:center;font-size:22px;-webkit-text-stroke:5px #2a1a2e;paint-order:stroke fill}.tag.ice u i{background:#6fd0ff}
 .tag u{display:block;width:84px;height:9px;margin:1px auto 0;border-radius:3px;background:#111;overflow:hidden;border:2px solid #111}.tag u i{display:block;height:100%;background:var(--red)}
 .tag.big{font-size:40px;-webkit-text-stroke-width:7px}
 .pop{position:absolute;left:0;top:0;font-size:30px;color:var(--gold);-webkit-text-stroke:6px #111;paint-order:stroke fill;pointer-events:none;white-space:nowrap}
@@ -27,6 +27,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 #card h1{margin:0;font-size:44px;font-weight:400;line-height:1;text-wrap:balance}#card p{margin:10px 0 16px;font:600 17px/1.4 system-ui,sans-serif;color:#4c5670;text-wrap:pretty}
 button{font:inherit;color:inherit;cursor:pointer;border:0}
 #go{width:100%;min-height:60px;border-radius:16px;background:var(--purple);color:#fff;font-size:26px;box-shadow:0 5px 0 #7a1fae}#go:active{transform:translateY(3px);box-shadow:0 2px 0 #7a1fae}
+#pick{display:flex;align-items:center;justify-content:space-between;margin:0 0 14px;font-size:22px}#pick button{width:52px;height:48px;border-radius:14px;background:#e8ecf7}#pick button:disabled{opacity:.35}#pick svg{width:22px;height:22px;display:block;margin:auto;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 button:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
 [hidden]{display:none!important}
 @keyframes up{from{transform:translateY(120px);opacity:0}}
@@ -38,9 +39,9 @@ button:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
 </head>
 <body>
 <div id="game" class="phone"><button id="backBtn" aria-label="Back to library"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5 M11 6l-6 6 6 6"/></svg></button><canvas id="cv" aria-label="Crowd Cannon. Drag left and right to aim the cannon."></canvas>
-  <div id="top"><b>Level 1</b><div id="bar"><i></i><span id="hp"></span></div></div>
+  <div id="top"><b id="lv">Level 1</b><div id="bar"><i></i><span id="hp"></span></div></div>
   <div id="tags"></div><div id="pops"></div><div id="tip"></div>
-  <div id="card"><h1 id="h">Crowd Cannon</h1><p id="p">Drag to aim. Your guys are the bullets. Send them through the gates to grow the crowd, and knock down the red tower.</p><button id="go">Play</button></div>
+  <div id="card"><h1 id="h">Crowd Cannon</h1><p id="p">Drag to aim. Your guys are the bullets. Send them through the gates to grow the crowd, and knock down the red tower.</p><div id="pick" hidden><button id="prev" aria-label="Level before"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><span id="at"></span><button id="next" aria-label="Level after"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div><button id="go">Play</button></div>
 </div>
 <script type="module" src="crowdcannon.js"></script>
 </body>
